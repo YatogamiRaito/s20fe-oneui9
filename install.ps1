@@ -10,11 +10,10 @@
   This script never formats, wipes or erases anything.
 
 .EXAMPLE
-  powershell -ExecutionPolicy Bypass -File install.ps1 -Zip .\S20FE-OneUI9-2026.11.15-b4bb0a3e.zip
+  powershell -ExecutionPolicy Bypass -File install.ps1 -Zip .\S20FE-OneUI9-2026.12.07.zip
 #>
 param(
-    [Parameter(Mandatory = $true)][string]$Zip,
-    [switch]$SkipModelCheck
+    [Parameter(Mandatory = $true)][string]$Zip
 )
 
 $ErrorActionPreference = 'Stop'
@@ -50,27 +49,28 @@ if ($actual -ne $expected) { Fail "Checksum mismatch. The download is corrupt; d
 Say "Checksum OK"
 
 # 3. device
-function Get-State { (& $adb get-state 2>$null) -join '' }
+# Windows PowerShell turns redirected stderr of a program into an error; that must not stop the script
+# while the phone is rebooting.
+function Adb-Text {
+    $ErrorActionPreference = 'SilentlyContinue'
+    ((& $adb @args 2>$null) -join '').Trim()
+}
+function Get-State { Adb-Text get-state }
 $state = Get-State
 if (-not $state) { Fail "No phone found. Enable USB debugging (Android) or boot into OrangeFox, connect the cable and try again." }
 Say "Phone state: $state"
 
-if (-not $SkipModelCheck) {
-    $model = ''
-    foreach ($p in 'ro.product.vendor.model', 'ro.boot.em.model', 'ro.product.model') {
-        $v = ((& $adb shell getprop $p 2>$null) -join '').Trim()
-        if ($v -like 'SM-G780G*') { $model = $v; break }
-        if (-not $model -and $v) { $model = $v }
-    }
-    $device = ((& $adb shell getprop ro.product.vendor.device 2>$null) -join '').Trim()
-    if ($model -notlike 'SM-G780G*' -and $device -ne 'r8q') {
-        Fail "This phone reports '$model' / '$device'. Only SM-G780G (r8q) is supported. Do not flash other models."
-    }
-    Say "Model OK: $model $device"
+# The 5G models (SM-G781x) are also called r8q, so check the bootloader version, which names the real
+# model in Android and in recovery. Nothing can be read in sideload mode.
+if ($state -eq 'sideload') { Fail "The phone is already in sideload mode, so its model cannot be checked. Go back to the OrangeFox main screen and run this script again." }
+$bootloader = Adb-Text shell getprop ro.boot.bootloader
+if ($bootloader -notlike 'G780G*') {
+    Fail "This phone reports bootloader '$bootloader'. Only SM-G780G is supported. Do not flash other models."
 }
+Say "Model OK: SM-G780G ($bootloader)"
 
 # 4. recovery + sideload
-if ($state -ne 'recovery' -and $state -ne 'sideload') {
+if ($state -ne 'recovery') {
     Say "Rebooting to recovery"
     & $adb reboot recovery
     $deadline = (Get-Date).AddMinutes(3)
@@ -88,4 +88,5 @@ if ($state -ne 'sideload') {
 Say "Sending $([IO.Path]::GetFileName($Zip))"
 Write-Host "    Progress may stop around 47% with 'Total xfer: 1.00x'. That is normal: the phone keeps installing."
 & $adb sideload $Zip
+if ($LASTEXITCODE -ne 0) { Write-Host "adb ended with code $LASTEXITCODE. Check the OrangeFox screen before you restart the phone." -ForegroundColor Yellow }
 Say "Done. Check the OrangeFox screen for 'Install complete', then choose Reboot > System."
