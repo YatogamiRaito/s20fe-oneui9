@@ -1,0 +1,5 @@
+platform-tools/
+*.zip
+*.zip.sha256
+*.tar
+*.img

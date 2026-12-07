@@ -1,0 +1,91 @@
+<#
+.SYNOPSIS
+  Installs a One UI 9 for Galaxy S20 FE (SM-G780G) release zip from Windows.
+
+.DESCRIPTION
+  - Downloads Google's official Android platform-tools (adb) if adb is not found.
+  - Checks that the connected phone is an SM-G780G (r8q).
+  - Verifies the zip against its .sha256 file.
+  - Reboots to recovery (OrangeFox) and sideloads the zip.
+  This script never formats, wipes or erases anything.
+
+.EXAMPLE
+  powershell -ExecutionPolicy Bypass -File install.ps1 -Zip .\S20FE-OneUI9-2026.11.15-b4bb0a3e.zip
+#>
+param(
+    [Parameter(Mandatory = $true)][string]$Zip,
+    [switch]$SkipModelCheck
+)
+
+$ErrorActionPreference = 'Stop'
+$Here = Split-Path -Parent $MyInvocation.MyCommand.Path
+$ToolsDir = Join-Path $Here 'platform-tools'
+$PlatformToolsUrl = 'https://dl.google.com/android/repository/platform-tools-latest-windows.zip'
+
+function Say($msg) { Write-Host "==> $msg" -ForegroundColor Cyan }
+function Fail($msg) { Write-Host "ERROR: $msg" -ForegroundColor Red; exit 1 }
+
+# 1. adb
+$adb = (Get-Command adb -ErrorAction SilentlyContinue).Source
+if (-not $adb) {
+    $adb = Join-Path $ToolsDir 'adb.exe'
+    if (-not (Test-Path $adb)) {
+        Say "Downloading Android platform-tools from Google ($PlatformToolsUrl)"
+        $tmp = Join-Path $env:TEMP 'platform-tools.zip'
+        Invoke-WebRequest -Uri $PlatformToolsUrl -OutFile $tmp -UseBasicParsing
+        Expand-Archive -Path $tmp -DestinationPath $Here -Force
+        Remove-Item $tmp
+    }
+}
+Say "Using adb: $adb"
+
+# 2. zip + checksum
+$Zip = (Resolve-Path $Zip).Path
+$shaFile = "$Zip.sha256"
+if (-not (Test-Path $shaFile)) { Fail "Checksum file not found: $shaFile (download it from the same release)" }
+$expected = ((Get-Content $shaFile -Raw).Trim() -split '\s+')[0].ToLower()
+Say "Verifying checksum (this takes a minute for the full ROM)"
+$actual = (Get-FileHash -Algorithm SHA256 $Zip).Hash.ToLower()
+if ($actual -ne $expected) { Fail "Checksum mismatch. The download is corrupt; download it again." }
+Say "Checksum OK"
+
+# 3. device
+function Get-State { (& $adb get-state 2>$null) -join '' }
+$state = Get-State
+if (-not $state) { Fail "No phone found. Enable USB debugging (Android) or boot into OrangeFox, connect the cable and try again." }
+Say "Phone state: $state"
+
+if (-not $SkipModelCheck) {
+    $model = ''
+    foreach ($p in 'ro.product.vendor.model', 'ro.boot.em.model', 'ro.product.model') {
+        $v = ((& $adb shell getprop $p 2>$null) -join '').Trim()
+        if ($v -like 'SM-G780G*') { $model = $v; break }
+        if (-not $model -and $v) { $model = $v }
+    }
+    $device = ((& $adb shell getprop ro.product.vendor.device 2>$null) -join '').Trim()
+    if ($model -notlike 'SM-G780G*' -and $device -ne 'r8q') {
+        Fail "This phone reports '$model' / '$device'. Only SM-G780G (r8q) is supported. Do not flash other models."
+    }
+    Say "Model OK: $model $device"
+}
+
+# 4. recovery + sideload
+if ($state -ne 'recovery' -and $state -ne 'sideload') {
+    Say "Rebooting to recovery"
+    & $adb reboot recovery
+    $deadline = (Get-Date).AddMinutes(3)
+    do { Start-Sleep 3; $state = Get-State } until ($state -eq 'recovery' -or (Get-Date) -gt $deadline)
+    if ($state -ne 'recovery') { Fail "Phone did not come up in recovery. Boot into OrangeFox manually and run this script again." }
+}
+if ($state -ne 'sideload') {
+    Say "Starting ADB sideload mode in OrangeFox"
+    & $adb shell twrp sideload | Out-Null
+    $deadline = (Get-Date).AddMinutes(1)
+    do { Start-Sleep 2; $state = Get-State } until ($state -eq 'sideload' -or (Get-Date) -gt $deadline)
+    if ($state -ne 'sideload') { Fail "Could not start sideload. In OrangeFox open Menu > ADB & Sideload > swipe, then run this script again." }
+}
+
+Say "Sending $([IO.Path]::GetFileName($Zip))"
+Write-Host "    Progress may stop around 47% with 'Total xfer: 1.00x'. That is normal: the phone keeps installing."
+& $adb sideload $Zip
+Say "Done. Check the OrangeFox screen for 'Install complete', then choose Reboot > System."

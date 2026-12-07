@@ -1,0 +1,54 @@
+# What this build changes, and why
+
+The system comes from the Galaxy S23 (SM-S911B) One UI 9 / Android 17 firmware. The vendor side (drivers, HALs) is the S20 FE
+SM-G780G stock Android 11 vendor. Android 17 dropped several "legacy" paths that an Android 11 vendor still relies on, so a number of
+changes are **required** just to boot and keep hardware working. Others are fixes or improvements. All of them are in
+[`rom/un1ca-r8q.patch`](rom/un1ca-r8q.patch) (ROM) and the kernel source repository.
+
+## Required to boot / unlock
+
+| Change | Why it is needed |
+|---|---|
+| Vendor `ueventd.rc` path | Android 17 `ueventd` only reads `/vendor/etc/ueventd.rc`. Without the old `/vendor/ueventd.rc` rules, device nodes get wrong permissions, StrongBox fails and the phone bootloops. |
+| SELinux 30.0 mapping | Android 17 removed the policy mapping for Android 11 (API 30) vendors. Restored so the vendor policy loads. |
+| `/dev/ion` SELinux label | Restores a label Android 17 dropped; the Android 11 graphics/camera stack still uses ION. |
+| Credential-encrypted storage unlock | Android 17 `vold` rejects the auth token format used by Android 11 vendors. Without this the phone cannot unlock user data after the first boot. |
+| KnoxGuard off | The Android 17 framework looks for a newer KnoxGuard vendor service that the S20 FE does not have, and blocks. |
+| FCM level, VINTF fixes | Declares what the S20 FE vendor actually provides so the framework does not wait for missing services. |
+| Remove S23-only QCC app / system HAL / location daemon | They depend on Qualcomm services that exist on the S23 but not on the S20 FE; they ANR, wait forever or restart in a loop. |
+| Vendor wakelocks | Android 11 vendor libraries take wakelocks through an interface Android 17 no longer serves. |
+| foreground-boost cgroups | Android 17 task profiles expect cgroups the S20 FE init does not create. |
+| Samsung C2 codec seccomp policy | The Android 11 codec service is killed by Android 17's syscall filter without this. |
+
+## Hardware fixes
+
+| Change | Why |
+|---|---|
+| Optical in-display fingerprint | The S20 FE display driver only enables high-brightness mode for a specific buffer flag; the S23 framework does not set it. |
+| Video playback (`libgui` generation fix, OMX detached-surface off) | Android 17 changed surface reconnection in a way that breaks the S20 FE's legacy OMX video decoders ("Decoder init failed"). |
+| Screen recording (`libstagefright` read fix) | A buffer size mismatch aborted screen recording. |
+| Smart View | The Wi-Fi Display library calls an audio API whose signature changed in Android 17; a small compatibility shim is added. |
+| GPS (`loc_launcher`) | Starts the location launcher with the rights it needs on Android 17. |
+| GPU driver packages | One UI 9 skipped the S20 FE GPU driver packages as "not allowed" preloads. |
+| Battery information page | Shows health/cycle count without the battery authentication chip the S23 has. |
+| Adaptive refresh rate | Adds the 60/120 Hz idle timers for the S20 FE panel. |
+| Power HAL with hint sessions | Lets apps and SurfaceFlinger use performance hint sessions (smoother frames). |
+
+## Memory and storage
+
+| Change | Why |
+|---|---|
+| Dalvik heap for 6–8 GB RAM | The vendor shipped low-RAM values. |
+| lmkd tuning from S23 | Matches the ported memory killer. |
+| zram lz4 + recompression | Faster app switching; Samsung RAM Plus keeps working. |
+| RAM Plus up to 12 GB | The size list was rounded down on the 8 GB S20 FE. |
+| App compaction on | Off by default in the S23 firmware. |
+| SSG I/O scheduler, APEX loop mounting | Matches the kernel's storage stack; fixes Play system updates. |
+
+## Not included
+- Root. Release builds are never rooted.
+
+## Kernel
+The kernel is the [UN1CA](https://github.com/salvogiangri/UN1CA) S20 FE kernel (Linux 4.19) with many subsystems brought forward
+from newer upstream Linux and the Android Common Kernel. Every backported change keeps a reference to the upstream commit it comes from.
+See the kernel repository for the full source.
