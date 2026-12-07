@@ -61,6 +61,7 @@ tabanlıdır ve büyük ölçüde güncellenmiş özel bir çekirdekle gelir.
 
 ### İlk kurulum (stok yazılımdan)
 1. **Her şeyi yedekleyin.** Bu işlem telefonu siler.
+   Telefon Android 13 stok yazılımında olmalı (önyükleyici `G780GXXU3DVK5` ya da daha yeni); değilse önce güncelleyin.
 2. Bootloader kilidini açın: Geliştirici seçenekleri → OEM kilidi açma; sonra indirme (download) modunda Ses Açma tuşuna uzun basın.
    Telefon sıfırlanır.
 3. İndirme modunda Odin'i açın, "Auto Reboot" işaretini kaldırın. `OrangeFox-R12.0_3-Unofficial-r8q.tar` dosyasını **AP**,

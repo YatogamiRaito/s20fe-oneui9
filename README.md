@@ -103,6 +103,7 @@ The ROM is installed with ADB sideload from a TWRP-based recovery. The release i
 
 ### First-time install (from stock)
 1. **Back up everything.** This process erases the phone.
+   The phone must already be on Android 13 stock firmware (bootloader `G780GXXU3DVK5` or newer); update it first if it is not.
 2. Unlock the bootloader: Developer options → OEM unlocking, then in download mode long-press Volume Up. The phone resets.
 3. In download mode, open Odin, untick "Auto Reboot", put `OrangeFox-R12.0_3-Unofficial-r8q.tar` in **AP** and
    `vbmeta_disabled_G780G.tar` in **USERDATA**, and press Start. Then hold Volume Up + Power to boot straight into recovery
