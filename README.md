@@ -1,3 +1,5 @@
+**English** | [Türkçe](README.tr.md)
+
 # One UI 9 (Android 17) for Galaxy S20 FE — Snapdragon (SM-G780G, r8q)
 
 An unofficial One UI 9 / Android 17 build for the **Snapdragon** Galaxy S20 FE, based on [UN1CA](https://github.com/salvogiangri/UN1CA),
@@ -33,7 +35,7 @@ with a heavily updated custom kernel.
 | RAM Plus | ✅ | Up to 12 GB |
 | Glove mode (touch sensitivity) | ✅ | |
 | HDR effect / video enhancer | ✅ | |
-| Low-temperature charging mode | ✅ | |
+| Low heat mode | ✅ | Limits the top CPU and GPU speed |
 | Play system updates | ✅ | |
 | GPS / A-GPS (XTRA) | ✅ | |
 | Video playback in apps (e.g. X) | ✅ | Decoder reconnect bug fixed |

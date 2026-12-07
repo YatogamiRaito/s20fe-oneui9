@@ -1,0 +1,106 @@
+[English](README.md) | **Türkçe**
+
+# Galaxy S20 FE Snapdragon (SM-G780G, r8q) için One UI 9 (Android 17)
+
+**Snapdragon** işlemcili Galaxy S20 FE için resmî olmayan One UI 9 / Android 17 sürümü. [UN1CA](https://github.com/salvogiangri/UN1CA)
+tabanlıdır ve büyük ölçüde güncellenmiş özel bir çekirdekle gelir.
+
+> [!WARNING]
+> Resmî olmayan yazılımdır. Bootloader kilidini açmak **telefonunuzdaki her şeyi siler** ve **Knox'u kalıcı olarak bozar** (Samsung Pay,
+> Güvenli Klasör ve bazı Samsung hizmetleri bir daha çalışmaz). Önce her şeyi yedekleyin. Kurulumun sorumluluğu size aittir.
+
+| | |
+|---|---|
+| **Desteklenen model** | **SM-G780G** (S20 FE, Snapdragon 865, kod adı `r8q`); denenen tek model |
+| **Desteklenmeyen** | SM-G780F (Exynos) ve SM-G781x (5G). Donanım ve yazılımları farklıdır, kurmayın |
+| **Temel yazılım** | Vendor: G780G stok One UI (BTU); sistem: Galaxy S23 (SM-S911B) One UI 9 |
+| **Android** | 17 (SDK 37), One UI 9 |
+| **Dil** | Çok dilli; Türkçe ilk açılışta seçilebilir |
+| **Çekirdek** | Linux 4.19.325-cip137 ve yeni sürümlerden taşınan çok sayıda bileşen |
+| **Root** | Yok |
+| **Durum** | Tek bir cihazda günlük kullanılıyor. [Bilinen sorunlara](#bilinen-sorunlar) bakın |
+
+---
+
+## Özellikler
+
+| Özellik | Durum | Not |
+|---|---|---|
+| One UI 9 / Android 17 | ✅ | Galaxy S23'ten uyarlandı |
+| Ekran içi optik parmak izi | ✅ | S20 FE paneline göre düzeltildi |
+| Arama, VoLTE, VoWiFi, mobil veri | ✅ | |
+| Wi-Fi, Wi-Fi 6 erişim noktası, Bluetooth, NFC | ✅ | |
+| Depolama paylaşımı (SMB) | ✅ | Çekirdek içi SMB sunucusu |
+| RAM Plus | ✅ | 12 GB'a kadar |
+| Eldiven modu (dokunma hassasiyeti) | ✅ | |
+| HDR efekti / video iyileştirici | ✅ | |
+| Düşük ısı modu | ✅ | İşlemci ve GPU üst hızını sınırlar |
+| Google Play sistem güncellemeleri | ✅ | |
+| GPS / A-GPS (XTRA) | ✅ | |
+| Uygulamalarda video oynatma (ör. X) | ✅ | Kod çözücü hatası düzeltildi |
+| Smart View | ⚠️ | Bağlanıyor; TV'ye yansıtma ve ses tam denenmedi |
+| Galeri uzun pozlama | ⚠️ | Deneysel |
+| Game Booster+ | ❌ | Bilinen sorunlara bakın |
+
+Çekirdeğin ayrıntıları ve yol haritası [İngilizce sayfada](README.md#kernel).
+
+---
+
+## Kurulum
+
+### Gerekenler
+
+| Ne | Nereden | Ne zaman |
+|---|---|---|
+| Windows bilgisayar ve USB-C kablo | | Her zaman |
+| Samsung USB sürücüsü | [developer.samsung.com/android-usb-driver](https://developer.samsung.com/android-usb-driver) (resmî) | İlk kurulum |
+| Odin3 | Samsung yayınlamıyor, birçok sitede var; indirdiğiniz dosyanın sağlama toplamını kontrol edin | Yalnız ilk kurulum |
+| OrangeFox recovery ve vbmeta `.tar` dosyaları | [Releases](../../releases) | Yalnız ilk kurulum |
+| `install.ps1`, ROM zip'i ve `.sha256` dosyası | [Releases](../../releases) | Her kurulum ve güncelleme |
+| Android platform-tools (adb) | `install.ps1` Google'dan kendisi indirir | Her kurulum ve güncelleme |
+
+### İlk kurulum (stok yazılımdan)
+1. **Her şeyi yedekleyin.** Bu işlem telefonu siler.
+2. Bootloader kilidini açın: Geliştirici seçenekleri → OEM kilidi açma; sonra indirme (download) modunda Ses Açma tuşuna uzun basın.
+   Telefon sıfırlanır.
+3. İndirme modunda Odin'i açın, "Auto Reboot" işaretini kaldırın. `OrangeFox-R12.0_3-Unofficial-r8q.tar` dosyasını **AP**,
+   `vbmeta_disabled_G780G.tar` dosyasını **USERDATA** alanına koyup Start'a basın. Ardından Ses Açma + Güç tuşlarıyla doğrudan
+   recovery'ye girin (önce stok Android açılırsa özel recovery'nin yerine kendi recovery'sini yazar).
+4. Recovery'de **Wipe → Format Data** yapın. Şifreleme nedeniyle gereklidir ve telefondaki her şeyi siler. **Yalnız bir kez**, stoktan ya
+   da başka bir ROM'dan gelirken yapılır.
+5. Kurulum betiğini çalıştırın (aşağıda). İlerlemenin %47 civarında "Total xfer: 1.00x" yazısıyla bitmesi normaldir.
+6. Sistemi başlatın. İlk açılış birkaç dakika sürer.
+
+### Güncelleme
+Verileriniz bu ROM'da kaldığınız sürece korunur. **Güncellerken Format Data yapmayın.** Yalnız çekirdek güncellemeleri ~70 MB'lık küçük
+bir zip'tir ve verilerinize dokunmaz.
+
+### Kurulum betiği
+`install.ps1` gerekirse adb'yi indirir, bağlı telefonun SM-G780G olduğunu ve dosyanın sağlamasını kontrol eder, recovery'ye geçip zip'i
+yükler. Hiçbir şeyi silmez ya da biçimlendirmez. Zip'i ve `.sha256` dosyasını betikle aynı klasöre koyup çalıştırın:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File install.ps1 -Zip .\<dosya>.zip
+```
+
+Telefon açık (USB hata ayıklama etkin) ya da recovery'de olabilir.
+
+---
+
+## Bilinen sorunlar
+
+- **Yapay yük testinde nadir bellek bozulması:** ağır bellek baskısı altında yapılan bir test, paylaşılan dosya eşlemelerinde çok nadiren
+  yanlış sayfa içeriği buluyor. Normal kullanımda görülmedi; araştırılıyor.
+- **Game Booster+** çöküyor (Galaxy Store'un eski önbellek verisi).
+- Smart View'de TV'ye yansıtma ve ses tam denenmedi.
+- Günlükte kamera ve DRK hizmetlerinden gelen bazı zararsız SELinux kayıtları görülür.
+
+---
+
+## Kaynak kod ve lisans
+
+Çekirdek **GPL-2.0**, derleme sistemi **GPL-3.0** lisanslıdır. Kaynaklar, derleme adımları ve teşekkürler
+[İngilizce sayfada](README.md#license-and-source-code); çekirdek kaynağı
+[YatogamiRaito/s20fe-kernel](https://github.com/YatogamiRaito/s20fe-kernel) deposundadır.
+
+Samsung yazılım bileşenleri Samsung'a aittir. Bu projenin Samsung ile bağlantısı yoktur.

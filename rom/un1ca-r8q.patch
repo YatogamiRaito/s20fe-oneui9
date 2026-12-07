@@ -14088,6 +14088,18 @@ index 28f4868fa289db6d9814cc97a92657143c5b029e..6894272954c3508dcaadc5e152241974
 -SOURCE_WLAN_SUPPORT_TWT_CONTROL=true
 +SOURCE_WLAN_SUPPORT_TWT_CONTROL=false
  SOURCE_WLAN_SUPPORT_WIFI_TO_CELLULAR=true
+diff --git a/unica/configs/version.sh b/unica/configs/version.sh
+index c7d8407db496ae33213c263950e50c3bbb822eef..c99c5f24b116c344a8f362308924a9bbaa184e15 100644
+--- a/unica/configs/version.sh
++++ b/unica/configs/version.sh
+@@ -23,3 +23,7 @@ ROM_VERSION+="-$(git rev-parse --short HEAD 2> /dev/null || echo "null")"
+ if [ "$(git --no-optional-locks status -uno --porcelain 2> /dev/null)" ]; then
+     ROM_VERSION+="-dirty"
+ fi
++# Release builds can set the version name themselves (format: MAJOR.MINOR.PATCH-<tag>)
++if [ "$UNICA_RELEASE_VERSION" ]; then
++    ROM_VERSION="$UNICA_RELEASE_VERSION"
++fi
 diff --git a/unica/mods/applock/customize.sh b/unica/mods/applock/customize.sh
 new file mode 100644
 index 0000000000000000000000000000000000000000..7790dc83c463defe4176bb3089644b1cb153f8d0
