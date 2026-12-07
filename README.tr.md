@@ -92,6 +92,8 @@ Telefon açık (USB hata ayıklama etkin) ya da recovery'de olabilir.
 
 - **Yapay yük testinde nadir bellek bozulması:** ağır bellek baskısı altında yapılan bir test, paylaşılan dosya eşlemelerinde çok nadiren
   yanlış sayfa içeriği buluyor. Normal kullanımda görülmedi; araştırılıyor.
+- **Kapanırken nadir çekirdek çökmesi:** bir kez, yeniden başlatmanın en sonunda modem kapatılırken görüldü. O sırada uygulamalar kapanmış
+  oluyor ve kullanıcı verisinde hasar bulunmadı; telefon yalnızca yeniden başlıyor. Düzeltmesi çekirdek güncellemesiyle gelecek.
 - **Game Booster+** çöküyor (Galaxy Store'un eski önbellek verisi).
 - Smart View'de TV'ye yansıtma ve ses tam denenmedi.
 - Günlükte kamera ve DRK hizmetlerinden gelen bazı zararsız SELinux kayıtları görülür.

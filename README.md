@@ -132,6 +132,8 @@ The phone can be running Android (USB debugging on) or already be in recovery.
 
 - **Rare memory corruption under synthetic stress:** an internal stress test very rarely detects a wrong page content in shared
   file mappings under heavy memory pressure. Not observed in normal use; under investigation.
+- **Rare kernel panic while shutting down:** seen once, at the very end of a reboot, when the modem is switched off. Running apps are
+  already closed by then and no damage to user data was found; the phone simply restarts. A fix will come as a kernel-only update.
 - **Game Booster+** crashes (outdated cached Galaxy Store data).
 - Smart View: TV mirroring/audio not fully tested.
 - Some harmless SELinux denials from camera/DRK services in the log.
