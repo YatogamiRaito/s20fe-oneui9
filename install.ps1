@@ -79,10 +79,16 @@ if ($state -ne 'recovery') {
 }
 if ($state -ne 'sideload') {
     Say "Starting ADB sideload mode in OrangeFox"
+    Write-Host "    OrangeFox now shows 'Installing OTA...', 'Running OpenRecoveryScript' and 'ADB Sideload'."
+    Write-Host "    That is normal: it is waiting for the zip from this PC. Do not cancel it or reboot the phone."
     & $adb shell twrp sideload | Out-Null
     $deadline = (Get-Date).AddMinutes(1)
     do { Start-Sleep 2; $state = Get-State } until ($state -eq 'sideload' -or (Get-Date) -gt $deadline)
-    if ($state -ne 'sideload') { Fail "Could not start sideload. In OrangeFox open Menu > ADB & Sideload > swipe, then run this script again." }
+    if ($state -ne 'sideload') {
+        Fail ("Could not start sideload (adb state: '$state'). If OrangeFox shows 'Starting ADB sideload feature...', Windows did not " +
+              "find the phone in sideload mode: reinstall the Samsung USB driver or try another USB port, then run " +
+              "'adb sideload <zip>' yourself. Otherwise open Menu > ADB & Sideload > swipe in OrangeFox and run this script again.")
+    }
 }
 
 Say "Sending $([IO.Path]::GetFileName($Zip))"

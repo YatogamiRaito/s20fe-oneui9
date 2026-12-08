@@ -86,6 +86,9 @@ powershell -ExecutionPolicy Bypass -File install.ps1 -Zip .\<dosya>.zip
 
 Telefon açık (USB hata ayıklama etkin) ya da recovery'de olabilir.
 
+Zip gönderilirken OrangeFox **"Installing OTA..."**, "Running OpenRecoveryScript" ve "ADB Sideload" yazar. Bu hata değil, normal
+sideload ekranıdır: betik ve OrangeFox kurulumun bittiğini söyleyene kadar telefona dokunmayın.
+
 ---
 
 ## Bilinen sorunlar

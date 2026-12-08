@@ -1131,6 +1131,61 @@ index 0000000000000000000000000000000000000000..019b63a9c801acc09b5619cc75b5bbe4
 +name=Keep the Android 17 memory management daemon (mmd) off
 +author=local
 +description=mmd (Android 17) sets up its own zram writeback loop device under /data/per_boot/zram and can recompress idle zram pages with a second algorithm. Samsung RAM Plus already owns the zram backing device, and its writeback (zram_writeback_fill_page) stores compressed objects with only index+size in the header; reads always decompress with zram->comp, so pages recompressed by another algorithm would come back corrupted. The donor mmd.rc ships with the "mmd --set-property" trigger commented out, which is the only thing keeping mmd off while the server flag system_performance/android.mmd.flags.mmd_enabled is true. This guard verifies that at build time and comments the start lines out if a future donor enables them.
+diff --git a/target/r8q/patches/native_isolated_off/customize.sh b/target/r8q/patches/native_isolated_off/customize.sh
+new file mode 100644
+index 0000000000000000000000000000000000000000..9d3256a6fae37056e4dfd479581b6664051eaad6
+--- /dev/null
++++ b/target/r8q/patches/native_isolated_off/customize.sh
+@@ -0,0 +1,39 @@
++# LOCAL_NATIVE_ISOLATED_OFF: see module.prop.
++DECODE_APK "system" "system/framework/services.jar"
++
++SMALI="$(find "$APKTOOL_DIR/system/framework/services.jar" -path "*/smali*/com/android/server/am/ServiceRecord.smali" | head -n 1)"
++if [ ! -f "$SMALI" ]; then
++    LOGE "ServiceRecord.smali not found in services.jar"
++    return 1
++fi
++
++if grep -q "LOCAL_NATIVE_ISOLATED_OFF" "$SMALI"; then
++    LOG "- ServiceRecord already patched"
++    return 0
++fi
++
++# Only the constructors write the field. Zero the source register right before the store, so the
++# prewarm check that reads the same register later is skipped too.
++LOG "- Forcing ServiceRecord.mIsNativeIsolated to false"
++awk '
++    /^\.method .*constructor <init>\(/ { in_init = 1 }
++    /^\.end method/ { in_init = 0 }
++    in_init && match($0, /^[[:space:]]*iput-boolean [vp][0-9]+, p0, Lcom\/android\/server\/am\/ServiceRecord;->mIsNativeIsolated:Z$/) {
++        reg = $0
++        sub(/^[[:space:]]*iput-boolean /, "", reg)
++        sub(/,.*/, "", reg)
++        print "    # LOCAL_NATIVE_ISOLATED_OFF"
++        print "    const/16 " reg ", 0x0"
++        print ""
++        count++
++    }
++    { print }
++    END { if (count == 0) exit 2 }
++' "$SMALI" > "$SMALI.tmp"
++RET=$?
++if [ "$RET" -ne 0 ]; then
++    rm -f "$SMALI.tmp"
++    LOGE "mIsNativeIsolated store not found in ServiceRecord.<init>"
++    return 1
++fi
++mv -f "$SMALI.tmp" "$SMALI"
+diff --git a/target/r8q/patches/native_isolated_off/module.prop b/target/r8q/patches/native_isolated_off/module.prop
+new file mode 100644
+index 0000000000000000000000000000000000000000..bde745764c63f48a8756d6e39841a80e15bbb900
+--- /dev/null
++++ b/target/r8q/patches/native_isolated_off/module.prop
+@@ -0,0 +1,4 @@
++id=native_isolated_off
++name=Start native isolated services from the Java app zygote
++author=local
++description=Chromium declares NativeOnlySandboxedProcessService as a native isolated service (ServiceRecord.mIsNativeIsolated), which Android 17 starts from zygote_next and prewarms in the ServiceRecord constructor. On our 4.19 kernel the zygote_next child aborts right after joining its cgroup, so ActivityManager:procStart blocks in AppZygote.waitForConnectionToNativeZygote until the watchdog restarts system_server (Chrome freezes the UI, then a soft reboot). persist.zygote.zygote_next.start_on_boot=false does not help: zygote_next is still started on demand. Forcing mIsNativeIsolated to false in the constructor also skips the prewarm, so these services use the regular app zygote and the chrome_nativeonly fallback instantiates SandboxedProcessService. Reported in issue #1.
 diff --git a/target/r8q/patches/power_hint_hal/customize.sh b/target/r8q/patches/power_hint_hal/customize.sh
 new file mode 100644
 index 0000000000000000000000000000000000000000..f2ae20ba40b2754f950dddaecde1f37039efb671

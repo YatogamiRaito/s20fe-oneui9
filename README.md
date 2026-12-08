@@ -126,6 +126,9 @@ powershell -ExecutionPolicy Bypass -File install.ps1 -Zip .\<file>.zip
 
 The phone can be running Android (USB debugging on) or already be in recovery.
 
+While the zip is sent, OrangeFox shows **"Installing OTA..."**, "Running OpenRecoveryScript" and "ADB Sideload". That is the
+normal sideload screen, not an error: leave the phone alone until the script and OrangeFox report that the install is complete.
+
 ---
 
 ## Known issues

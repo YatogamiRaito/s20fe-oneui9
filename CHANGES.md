@@ -33,6 +33,7 @@ changes are **required** just to boot and keep hardware working. Others are fixe
 | Battery information page | Shows health/cycle count without the battery authentication chip the S23 has. |
 | Adaptive refresh rate | Adds the 60/120 Hz idle timers for the S20 FE panel. |
 | Power HAL with hint sessions | Lets apps and SurfaceFlinger use performance hint sessions (smoother frames). |
+| Chrome / Chromium sandboxed processes | Chromium's native-only sandbox service is started from `zygote_next`, whose child aborts on the 4.19 kernel; system_server then hangs until the watchdog restarts it. These services now use the regular app zygote and fall back to `SandboxedProcessService` (issue #1). |
 
 ## Memory and storage
 
