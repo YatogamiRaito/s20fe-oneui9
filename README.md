@@ -15,8 +15,9 @@ with a heavily updated custom kernel.
 > 4.19 kernel). The system side was developed and tested against kernel features and fixes that other S20 FE kernels do not have:
 > - **RAM Plus with zram recompression:** recompressed pages are only safe to write to the RAM Plus swap file because of a fix in
 >   this kernel. Elsewhere this can corrupt swapped-out app memory.
-> - **Chrome and other Chromium apps:** Android 17 runs their native sandbox in a new zygote (`zygote_next`). With this kernel it
->   works; with other 4.19 kernels its child process aborts and system_server is restarted by the watchdog after about a minute.
+> - **Chrome and other Chromium apps:** Android 17 runs their native sandbox in a new zygote (`zygote_next`). This works with
+>   this kernel. With other kernels (reported with Wraith) its child process can abort, and system_server is then restarted by
+>   the watchdog after about a minute.
 > - **Network:** the Android 17 BPF network loader only starts on kernels that report 5.10 or newer; this kernel does.
 >
 > Problems seen with another kernel, or with these patches on another ROM, are not bugs of this project.

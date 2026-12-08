@@ -16,8 +16,8 @@ tabanlıdır ve büyük ölçüde güncellenmiş özel bir çekirdekle gelir.
 > - **RAM Plus ve zram yeniden sıkıştırma:** yeniden sıkıştırılmış sayfaların RAM Plus takas dosyasına yazılması yalnız bu
 >   çekirdekteki bir düzeltme sayesinde güvenlidir. Başka çekirdekte takastaki uygulama belleği bozulabilir.
 > - **Chrome ve diğer Chromium uygulamaları:** Android 17 bunların yerel korumalı alanını yeni bir zygote'ta (`zygote_next`)
->   çalıştırır. Bu çekirdekte çalışır; diğer 4.19 çekirdeklerde alt süreç çöker ve system_server yaklaşık bir dakika sonra
->   watchdog tarafından yeniden başlatılır.
+>   çalıştırır. Bu çekirdekte çalışır. Başka çekirdeklerde (Wraith ile bildirildi) alt süreç çökebilir; system_server da
+>   yaklaşık bir dakika sonra watchdog tarafından yeniden başlatılır.
 > - **Ağ:** Android 17 BPF ağ yükleyicisi yalnız kendini 5.10 ya da daha yeni gösteren çekirdeklerde başlar; bu çekirdek öyle gösterir.
 >
 > Başka bir çekirdekle ya da bu yamalar başka bir ROM'da kullanılırken görülen sorunlar bu projenin hatası değildir.
