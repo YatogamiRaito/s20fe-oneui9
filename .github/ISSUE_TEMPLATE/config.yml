@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Installation guide
+    url: https://github.com/YatogamiRaito/s20fe-oneui9#readme
+    about: Read the installation steps and the notes about the OrangeFox sideload screen before opening an issue.
