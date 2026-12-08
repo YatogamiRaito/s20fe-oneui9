@@ -9,6 +9,18 @@ with a heavily updated custom kernel.
 > Unofficial software. Unlocking the bootloader **wipes your phone** and **permanently trips Knox** (Samsung Pay, Secure Folder and some
 > Samsung services stop working for good). Back up everything first. You install this at your own risk.
 
+> [!IMPORTANT]
+> **This ROM is built for its own kernel, [s20fe-kernel](https://github.com/YatogamiRaito/s20fe-kernel), and works only with it.**
+> The kernel comes inside every release; do not replace it with another kernel (stock UN1CA, Wraith, KernelSU builds or any other
+> 4.19 kernel). The system side was developed and tested against kernel features and fixes that other S20 FE kernels do not have:
+> - **RAM Plus with zram recompression:** recompressed pages are only safe to write to the RAM Plus swap file because of a fix in
+>   this kernel. Elsewhere this can corrupt swapped-out app memory.
+> - **Chrome and other Chromium apps:** Android 17 runs their native sandbox in a new zygote (`zygote_next`). With this kernel it
+>   works; with other 4.19 kernels its child process aborts and system_server is restarted by the watchdog after about a minute.
+> - **Network:** the Android 17 BPF network loader only starts on kernels that report 5.10 or newer; this kernel does.
+>
+> Problems seen with another kernel, or with these patches on another ROM, are not bugs of this project.
+
 | | |
 |---|---|
 | **Supported model** | **SM-G780G** (S20 FE, Snapdragon 865, codename `r8q`) — the only tested model |
@@ -125,6 +137,10 @@ powershell -ExecutionPolicy Bypass -File install.ps1 -Zip .\<file>.zip
 ```
 
 The phone can be running Android (USB debugging on) or already be in recovery.
+
+While waiting for the zip, OrangeFox shows **"Installing OTA..."**, "Running OpenRecoveryScript" and "Starting ADB sideload
+feature...". That is not an error. If the installer then says Windows does not see the phone, unplug the cable and plug it in again
+(turn the USB-C plug around if needed); the USB connection often drops when the phone switches to sideload mode.
 
 ---
 

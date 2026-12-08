@@ -9,6 +9,19 @@ tabanlıdır ve büyük ölçüde güncellenmiş özel bir çekirdekle gelir.
 > Resmî olmayan yazılımdır. Bootloader kilidini açmak **telefonunuzdaki her şeyi siler** ve **Knox'u kalıcı olarak bozar** (Samsung Pay,
 > Güvenli Klasör ve bazı Samsung hizmetleri bir daha çalışmaz). Önce her şeyi yedekleyin. Kurulumun sorumluluğu size aittir.
 
+> [!IMPORTANT]
+> **Bu ROM kendi çekirdeği [s20fe-kernel](https://github.com/YatogamiRaito/s20fe-kernel) için hazırlandı ve yalnız onunla çalışır.**
+> Çekirdek her sürümün içinde gelir; başka bir çekirdekle (stok UN1CA, Wraith, KernelSU derlemeleri ya da başka bir 4.19 çekirdek)
+> değiştirmeyin. Sistem tarafı, diğer S20 FE çekirdeklerinde olmayan özellik ve düzeltmelere göre geliştirildi ve test edildi:
+> - **RAM Plus ve zram yeniden sıkıştırma:** yeniden sıkıştırılmış sayfaların RAM Plus takas dosyasına yazılması yalnız bu
+>   çekirdekteki bir düzeltme sayesinde güvenlidir. Başka çekirdekte takastaki uygulama belleği bozulabilir.
+> - **Chrome ve diğer Chromium uygulamaları:** Android 17 bunların yerel korumalı alanını yeni bir zygote'ta (`zygote_next`)
+>   çalıştırır. Bu çekirdekte çalışır; diğer 4.19 çekirdeklerde alt süreç çöker ve system_server yaklaşık bir dakika sonra
+>   watchdog tarafından yeniden başlatılır.
+> - **Ağ:** Android 17 BPF ağ yükleyicisi yalnız kendini 5.10 ya da daha yeni gösteren çekirdeklerde başlar; bu çekirdek öyle gösterir.
+>
+> Başka bir çekirdekle ya da bu yamalar başka bir ROM'da kullanılırken görülen sorunlar bu projenin hatası değildir.
+
 | | |
 |---|---|
 | **Desteklenen model** | **SM-G780G** (S20 FE, Snapdragon 865, kod adı `r8q`); denenen tek model |
@@ -85,6 +98,10 @@ powershell -ExecutionPolicy Bypass -File install.ps1 -Zip .\<dosya>.zip
 ```
 
 Telefon açık (USB hata ayıklama etkin) ya da recovery'de olabilir.
+
+Zip beklenirken OrangeFox **"Installing OTA..."**, "Running OpenRecoveryScript" ve "Starting ADB sideload feature..." yazar. Bu
+hata değildir. Betik Windows'un telefonu göremediğini söylerse kabloyu çıkarıp yeniden takın (gerekirse USB-C ucunu ters çevirin);
+telefon sideload moduna geçerken USB bağlantısı sık sık düşer.
 
 ---
 
