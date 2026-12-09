@@ -347,6 +347,30 @@ index 0000000000000000000000000000000000000000..b56c3d82e724c41a4167577517907906
 +# other policy files).
 +setsockopt: 1
 +sendmsg: 1
+diff --git a/target/r8q/patches/camera/customize.sh b/target/r8q/patches/camera/customize.sh
+index d359c77bf609c6e88eb99b44ae27da8c87923362..bd50ee2fde4f9cbafbb56e61f83d684847253298 100755
+--- a/target/r8q/patches/camera/customize.sh
++++ b/target/r8q/patches/camera/customize.sh
+@@ -10,6 +10,7 @@ ADD_TO_WORK_DIR "a73xqxx" "system" "system/lib64/libYuv.polarr.so" 0 0 644 "u:ob
+ ADD_TO_WORK_DIR "r9qxxx" "system" "system/lib64/libSceneDetector_v1.camera.samsung.so" 0 0 644 "u:object_r:system_lib_file:s0"
+ EVAL "echo \"libSceneDetector_v1.camera.samsung.so\" >> \"$WORK_DIR/system/system/etc/public.libraries-camera.samsung.txt\""
+ ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/lib64/libSwIsp_core.camera.samsung.so" 0 0 644 "u:object_r:system_lib_file:s0"
++ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/lib64/libSwIsp_wrapper_v1.camera.samsung.so" 0 0 644 "u:object_r:system_lib_file:s0"
+ ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/lib64/libhigh_dynamic_range.arcsoft.so" 0 0 644 "u:object_r:system_lib_file:s0"
+ ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/lib64/libhigh_res.arcsoft.so" 0 0 644 "u:object_r:system_lib_file:s0"
+ EVAL "echo \"libhigh_res.arcsoft.so\" >> \"$WORK_DIR/system/system/etc/public.libraries-arcsoft.txt\""
+@@ -45,3 +46,11 @@ HEX_PATCH "$WORK_DIR/vendor/lib/libshotsuggestion_engines.so" "0ddb" "0de0"
+ # Before: [b.lt 0x40dedc]
+ # After: [b 0x40dedc]
+ HEX_PATCH "$WORK_DIR/vendor/lib64/libshotsuggestion_engines.so" "eb010054" "0f000014"
++
++# CameraX night capture on the front camera: the multi-frame (MFNR) path writes a 4:3 frame into a 16:9
++# buffer and the ICP SMMU fault panics the kernel. Use the single frame path for odd
++# m_chiCameraId values: the front camera is 7, the main rear camera is 0 (both seen in the phone log).
++# ChiSec::UsecaseCameraX::SubmitOfflineRequest, x23 = this + 0x57d40, m_chiCameraId = this + 0x5801c
++# Before: [cmp w1, #1; b.eq 0x23244c; ldr w2, [x27]; cmp w2, #1; b.ne 0x2327c0]
++# After: [ldr w0, [x23, #0x2dc]; tbnz w0, #0, 0x2327c0; ldr w2, [x27]; orr w2, w2, w1; cbz w2, 0x2327c0]
++HEX_PATCH "$WORK_DIR/vendor/lib64/hw/com.qti.chi.override.so"     "3f04007180000054620340b95f040071c11b0054" "e0de42b9201c0037620340b94200012ac21b0034"
 diff --git a/target/r8q/patches/ce_unlock_token/module.prop b/target/r8q/patches/ce_unlock_token/module.prop
 new file mode 100644
 index 0000000000000000000000000000000000000000..c8dfea45a7b36ec5668be08d4db22d9b080bb32d
@@ -1022,6 +1046,37 @@ index 0000000000000000000000000000000000000000..323d686e8eb65ad0caefd0784c865e9d
 +name=Disable KnoxGuard
 +author=local
 +description=KnoxGuard part of the deknox mod only (deknox is disabled on oneui9-s23). The A17 framework looks up the AIDL vendor.samsung.hardware.tlc.kg.ISehKg, the r8q Android 11 vendor only has the HIDL HAL, so KG goes to the Error state and the kgclient lock screen (3010) appears.
+diff --git a/target/r8q/patches/kupdate_confirm/customize.sh b/target/r8q/patches/kupdate_confirm/customize.sh
+new file mode 100644
+index 0000000000000000000000000000000000000000..e752facb5934aced11b75c7c700fcf8db1b03e07
+--- /dev/null
++++ b/target/r8q/patches/kupdate_confirm/customize.sh
+@@ -0,0 +1,5 @@
++LOG "- Adding /system/system/etc/init/kupdate_confirm.rc"
++EVAL "cp -a \"$SRC_DIR/target/$TARGET_CODENAME/patches/kupdate_confirm/kupdate_confirm.rc\" \"$WORK_DIR/system/system/etc/init/kupdate_confirm.rc\""
++SET_METADATA "system" "system/etc/init/kupdate_confirm.rc" 0 0 644 "u:object_r:system_file:s0"
++# ROM/kernel interface version: bump when a ROM change needs a different kernel (ramdisk/fstab, kernel ABI used by the ROM).
++SET_PROP "system" "ro.s20fe.rom_abi" "1"
+diff --git a/target/r8q/patches/kupdate_confirm/kupdate_confirm.rc b/target/r8q/patches/kupdate_confirm/kupdate_confirm.rc
+new file mode 100644
+index 0000000000000000000000000000000000000000..1cff1620b787b1c3a139c63eaaa7e57d84983d33
+--- /dev/null
++++ b/target/r8q/patches/kupdate_confirm/kupdate_confirm.rc
+@@ -0,0 +1,4 @@
++# A boot counts as healthy once Android finished booting and user 0's credential-encrypted storage
++# is unlocked (a kernel that breaks file encryption only shows up here).
++on property:sys.boot_completed=1 && property:sys.user.0.ce_available=true
++    write /sys/module/kupdate/parameters/confirmed 1
+diff --git a/target/r8q/patches/kupdate_confirm/module.prop b/target/r8q/patches/kupdate_confirm/module.prop
+new file mode 100644
+index 0000000000000000000000000000000000000000..1cd28676ad553b986d50ccf941d29df8400188a3
+--- /dev/null
++++ b/target/r8q/patches/kupdate_confirm/module.prop
+@@ -0,0 +1,4 @@
++id=kupdate_confirm
++name=Kernel update: confirm a healthy boot
++author=local
++description=The kernel restarts into recovery on a panic in the first minutes of a boot that has not been confirmed (kupdate.window). Once the system has finished booting and the user has unlocked the phone (credential-encrypted storage available), init writes 1 to /sys/module/kupdate/parameters/confirmed so later panics behave as before. Also sets ro.s20fe.rom_abi, the ROM/kernel interface version the kernel update zip checks before replacing only the kernel.
 diff --git a/target/r8q/patches/libgui_genkeep/customize.sh b/target/r8q/patches/libgui_genkeep/customize.sh
 new file mode 100644
 index 0000000000000000000000000000000000000000..04c5f7c4ac4e05c1d4a0a1651c51a4963f75e644
@@ -4594,10 +4649,10 @@ index 0000000000000000000000000000000000000000..6716d68f7538898ea8531f17703f24b6
 +
 diff --git a/target/r8q/patches/remotedisplay_shim/customize.sh b/target/r8q/patches/remotedisplay_shim/customize.sh
 new file mode 100644
-index 0000000000000000000000000000000000000000..c1918872a7cbfb920f25c94e02db8f3abbe75bf4
+index 0000000000000000000000000000000000000000..972d7973af13f1140219030cafd2c0214ca0d364
 --- /dev/null
 +++ b/target/r8q/patches/remotedisplay_shim/customize.sh
-@@ -0,0 +1,24 @@
+@@ -0,0 +1,38 @@
 +# LOCAL_REMOTEDISPLAY_SHIM: make the r9q 32-bit Smart View library work with Android 17 libaudioclient.
 +# Differences (libremotedisplay_wfd.so AudioRenderer ctor vs Android 17 libwilhelm):
 +#  - only missing symbol: AudioTrack C1 without the trailing const std::string& -> shim forwards with ""
@@ -4622,6 +4677,20 @@ index 0000000000000000000000000000000000000000..c1918872a7cbfb920f25c94e02db8f3a
 +HEX_PATCH "$WFD" "8cf0a0e8d5f8dc51002d40f0" "8cf0a0e8d5f8ec51002d40f0"
 +# movw r1,#0x418 (was mov.w r1,#0x400): sized operator delete on the constructor's unwind path
 +HEX_PATCH "$WFD" "4eb150464ff480618bf07eef" "4eb1504640f218418bf07eef"
++
++# Android 17 libgui inserted IGraphicBufferProducer::getConfigForSurface() at the top of the vtable, so
++# getConsumerUsage() moved from +0x7c to +0x80. The old slot is now getUniqueId() (pid << 32); the value
++# went back in as consumer usage bits, gralloc rejected every buffer and the sink stayed gray.
++# ldr.w r2,[r4,#0x80] needs 4 bytes: it replaces the CFI check of this single call.
++HEX_PATCH "$WFD" "43f0c2e8e26f06a928469047" "d4f8802006a92846904700bf"
++# AudioSource grew from 0x120 to 0x128 bytes: operator new and the unwind path's sized delete
++HEX_PATCH "$WFD" "d8eb00274ff49070099745f0" "d8eb00274ff49470099745f0"
++HEX_PATCH "$WFD" "ffe730464ff4907145f03ced" "ffe730464ff4947145f03ced"
++# Surface grew from 0x260 to 0x288 bytes (sink role: DirectRenderer)
++HEX_PATCH "$WFD" "002e4ed04ff4187087f08eed" "002e4ed04ff4227087f08eed"
++HEX_PATCH "$WFD" "b2ec20464ff4187187f066eb" "b2ec20464ff4227187f066eb"
++HEX_PATCH "$WFD" "86f0e0e94ff4187086f084ea" "86f0e0e94ff4227086f084ea"
++HEX_PATCH "$WFD" "24e958464ff4187185f0d6ef" "24e958464ff4227185f0d6ef"
 diff --git a/target/r8q/patches/remotedisplay_shim/module.prop b/target/r8q/patches/remotedisplay_shim/module.prop
 new file mode 100644
 index 0000000000000000000000000000000000000000..a8893a416cfc9ebc48336a5372917e7249dd06c7
@@ -4793,13 +4862,14 @@ index 0000000000000000000000000000000000000000..bee9f2bad89129fd26121473777221c7
 +description=Android 17 SurfaceFlinger asks PowerAdvisor::usePowerHintSession() once in bootFinished, and that check now also needs optimizeForPerformance (align_adpf_with_sf_opt_policy). When the display is not ON at that moment the policy is optimizeForPower, startPowerHintSession is never called, the session thread list stays empty and the lazy start in reportActualWorkDuration can never create the session. Ask supportsPowerHintSession() there instead, so the thread list is always stored; the session then opens with the first report once the display is ON. Reporting itself still follows the policy.
 diff --git a/target/r8q/patches/slmk_s23/customize.sh b/target/r8q/patches/slmk_s23/customize.sh
 new file mode 100644
-index 0000000000000000000000000000000000000000..7eed3752bc412e06aa200d0c85dabea22ebbf310
+index 0000000000000000000000000000000000000000..1619ef8295ec2437db77c9f34f7f2d6dd97d7ea3
 --- /dev/null
 +++ b/target/r8q/patches/slmk_s23/customize.sh
-@@ -0,0 +1,9 @@
+@@ -0,0 +1,10 @@
 +# The ported S23 lmkd reads ro.slmk.*, but vendor/build.prop still carries the r8q
 +# Android 11 tuning (base_swaptotal=3072, swap_free_low_percentage=20, 2ndprop at 6144 MB).
-+# Drop all of it and use the S23 One UI 9 set, which targets the same 8 GB class.
++# Drop all of it. slmk.prop keeps the stock 6144 MB split: 6 GB phones get the stock r8q limits,
++# 8 GB phones get the S23 One UI 9 values through ro.slmk.2nd.*.
 +for p in $(grep -oE "^ro\.slmk\.[^=]+" "$WORK_DIR/vendor/build.prop"); do
 +    SET_PROP "vendor" "$p" --delete
 +done
@@ -4820,31 +4890,33 @@ index 0000000000000000000000000000000000000000..ae16cd12acbdf0c874ccab10ea6229ec
 +description=Replaces the r8q (Android 11, 3 GB swap) ro.slmk.* set with the S23 SM-S911B One UI 9 set read by the ported lmkd.
 diff --git a/target/r8q/patches/slmk_s23/slmk.prop b/target/r8q/patches/slmk_s23/slmk.prop
 new file mode 100644
-index 0000000000000000000000000000000000000000..fd893a68556870e40083681bb21915a55a42b6c7
+index 0000000000000000000000000000000000000000..5c2cbb0590f24e765943b2adff36da034067f72e
 --- /dev/null
 +++ b/target/r8q/patches/slmk_s23/slmk.prop
-@@ -0,0 +1,21 @@
+@@ -0,0 +1,23 @@
 +ro.slmk.use_bg_keeping_policy=true
-+ro.slmk.dha_2ndprop_thMB=8192
-+ro.slmk.dha_cached_min=4
-+ro.slmk.dha_cached_max=20
++ro.slmk.dha_2ndprop_thMB=6144
++ro.slmk.dha_cached_min=6
++ro.slmk.dha_cached_max=16
 +ro.slmk.dha_empty_min=8
 +ro.slmk.dha_empty_max=30
 +ro.slmk.2nd.dha_cached_min=4
 +ro.slmk.2nd.dha_cached_max=20
 +ro.slmk.2nd.dha_empty_min=8
-+ro.slmk.freelimit_val=13
++ro.slmk.freelimit_val=12
 +ro.slmk.psi_medium=70
 +ro.slmk.psi_critical=120
-+ro.slmk.swap_free_low_percentage=10
++ro.slmk.swap_free_low_percentage=20
 +ro.slmk.2nd.swap_free_low_percentage=10
 +ro.slmk.use_lowmem_keep_except=true
-+ro.slmk.dha_lmk_scale=2.0
++ro.slmk.dha_lmk_scale=1.5
 +ro.slmk.cam_dha_ver=3
 +ro.slmk.cam_kill_start_minutes=30
 +ro.slmk.add_bonusEFK=0
 +ro.slmk.reentry_mode_enable=true
-+ro.slmk.2nd.dha_lmk_scale=3.0
++ro.slmk.2nd.dha_lmk_scale=2.0
++ro.slmk.2nd.dha_empty_max=30
++ro.slmk.2nd.freelimit_val=13
 diff --git a/target/r8q/patches/stagefright_fread/customize.sh b/target/r8q/patches/stagefright_fread/customize.sh
 new file mode 100644
 index 0000000000000000000000000000000000000000..67d66a93fb9e9ac059382e40a551e7c8f1bafde0
@@ -32116,6 +32188,307 @@ index 342a7ca0f3257dc494be78a26f430eb306081868..47822d2ee2b6ee8a529e06aa08f579e8
 + 
 +     invoke-virtual {v13, v12}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 + 
+diff --git a/unica/mods/tweaks/appcompactor/services.jar/0001-Disable-app-compaction.patch b/unica/mods/tweaks/appcompactor/services.jar/0001-Disable-app-compaction.patch
+deleted file mode 100644
+index 553d6e95d9411bd658c63c3bc27bfdcfb7d507f3..0000000000000000000000000000000000000000
+--- a/unica/mods/tweaks/appcompactor/services.jar/0001-Disable-app-compaction.patch
++++ /dev/null
+@@ -1,279 +0,0 @@
+-From c19b626ad03312542e186f04b5ca7f1f88701ee3 Mon Sep 17 00:00:00 2001
+-From: Salvo Giangreco <giangrecosalvo9@gmail.com>
+-Date: Fri, 31 Oct 2025 09:50:37 +0100
+-Subject: [PATCH] Disable app compaction
+-
+----
+- .../server/am/CachedAppOptimizer.smali        | 118 ++++++++----------
+- .../android/server/am/DynamicHiddenApp.smali  |  18 +--
+- 2 files changed, 55 insertions(+), 81 deletions(-)
+-
+-diff --git a/smali/com/android/server/am/CachedAppOptimizer.smali b/smali/com/android/server/am/CachedAppOptimizer.smali
+-index 47946bd94..742842d1f 100644
+---- a/smali/com/android/server/am/CachedAppOptimizer.smali
+-+++ b/smali/com/android/server/am/CachedAppOptimizer.smali
+-@@ -48,7 +48,7 @@
+- 
+- .field static final DEFAULT_STATSD_SAMPLE_RATE:F = 0.1f
+- 
+--.field static final DEFAULT_USE_COMPACTION:Z = true
+-+.field static final DEFAULT_USE_COMPACTION:Z = false
+- 
+- .field static final DEFAULT_USE_FREEZER:Z = true
+- 
+-@@ -104,8 +104,6 @@
+- 
+- 
+- # instance fields
+--.field public final isDebuggable:Z
+--
+- .field public final mAm:Lcom/android/server/am/ActivityManagerService;
+- 
+- .field public final mCachedAppOptimizerReclaimer:Lcom/android/server/am/CachedAppOptimizer$CachedAppOptimizerReclaimer;
+-@@ -395,65 +393,51 @@
+- .method public constructor <init>(Lcom/android/server/am/ActivityManagerService;Lcom/android/server/am/CachedAppOptimizer$PropertyChangedCallbackForTest;Lcom/android/server/am/CachedAppOptimizer$ProcessDependencies;)V
+-     .locals 7
+- 
+--    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+--
+--    const-string/jumbo v0, "ro.debuggable"
+--
+--    const/4 v1, 0x0
+--
+--    invoke-static {v0, v1}, Landroid/os/SemSystemProperties;->getInt(Ljava/lang/String;I)I
+--
+--    move-result v0
+--
+--    const/4 v2, 0x1
+--
+--    if-ne v0, v2, :cond_0
+-+    const/4 v0, 0x1
+- 
+--    move v0, v2
+-+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+- 
+--    goto :goto_0
+-+    const-string/jumbo v1, "ro.debuggable"
+- 
+--    :cond_0
+--    move v0, v1
+-+    const/4 v2, 0x0
+- 
+--    :goto_0
+--    iput-boolean v0, p0, Lcom/android/server/am/CachedAppOptimizer;->isDebuggable:Z
+-+    invoke-static {v1, v2}, Landroid/os/SemSystemProperties;->getInt(Ljava/lang/String;I)I
+- 
+--    new-instance v0, Ljava/util/ArrayList;
+-+    new-instance v1, Ljava/util/ArrayList;
+- 
+--    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+-+    invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
+- 
+--    iput-object v0, p0, Lcom/android/server/am/CachedAppOptimizer;->mPendingCompactionProcesses:Ljava/util/ArrayList;
+-+    iput-object v1, p0, Lcom/android/server/am/CachedAppOptimizer;->mPendingCompactionProcesses:Ljava/util/ArrayList;
+- 
+--    new-instance v0, Landroid/util/SparseArray;
+-+    new-instance v1, Landroid/util/SparseArray;
+- 
+--    invoke-direct {v0}, Landroid/util/SparseArray;-><init>()V
+-+    invoke-direct {v1}, Landroid/util/SparseArray;-><init>()V
+- 
+--    iput-object v0, p0, Lcom/android/server/am/CachedAppOptimizer;->mFrozenProcesses:Landroid/util/SparseArray;
+-+    iput-object v1, p0, Lcom/android/server/am/CachedAppOptimizer;->mFrozenProcesses:Landroid/util/SparseArray;
+- 
+--    new-instance v0, Ljava/lang/Object;
+-+    new-instance v1, Ljava/lang/Object;
+- 
+--    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+-+    invoke-direct {v1}, Ljava/lang/Object;-><init>()V
+- 
+--    iput-object v0, p0, Lcom/android/server/am/CachedAppOptimizer;->mFreezerLock:Ljava/lang/Object;
+-+    iput-object v1, p0, Lcom/android/server/am/CachedAppOptimizer;->mFreezerLock:Ljava/lang/Object;
+- 
+--    new-instance v0, Lcom/android/server/am/CachedAppOptimizer$1;
+-+    new-instance v1, Lcom/android/server/am/CachedAppOptimizer$1;
+- 
+--    invoke-direct {v0, p0, v1}, Lcom/android/server/am/CachedAppOptimizer$1;-><init>(Lcom/android/server/am/CachedAppOptimizer;I)V
+-+    invoke-direct {v1, p0, v2}, Lcom/android/server/am/CachedAppOptimizer$1;-><init>(Lcom/android/server/am/CachedAppOptimizer;I)V
+- 
+--    iput-object v0, p0, Lcom/android/server/am/CachedAppOptimizer;->mOnFlagsChangedListener:Lcom/android/server/am/CachedAppOptimizer$1;
+-+    iput-object v1, p0, Lcom/android/server/am/CachedAppOptimizer;->mOnFlagsChangedListener:Lcom/android/server/am/CachedAppOptimizer$1;
+- 
+--    new-instance v0, Lcom/android/server/am/CachedAppOptimizer$1;
+-+    new-instance v1, Lcom/android/server/am/CachedAppOptimizer$1;
+- 
+--    invoke-direct {v0, p0, v2}, Lcom/android/server/am/CachedAppOptimizer$1;-><init>(Lcom/android/server/am/CachedAppOptimizer;I)V
+-+    invoke-direct {v1, p0, v0}, Lcom/android/server/am/CachedAppOptimizer$1;-><init>(Lcom/android/server/am/CachedAppOptimizer;I)V
+- 
+--    iput-object v0, p0, Lcom/android/server/am/CachedAppOptimizer;->mOnNativeBootFlagsChangedListener:Lcom/android/server/am/CachedAppOptimizer$1;
+-+    iput-object v1, p0, Lcom/android/server/am/CachedAppOptimizer;->mOnNativeBootFlagsChangedListener:Lcom/android/server/am/CachedAppOptimizer$1;
+- 
+--    new-instance v0, Ljava/lang/Object;
+-+    new-instance v1, Ljava/lang/Object;
+- 
+--    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+-+    invoke-direct {v1}, Ljava/lang/Object;-><init>()V
+- 
+--    iput-object v0, p0, Lcom/android/server/am/CachedAppOptimizer;->mPhenotypeFlagLock:Ljava/lang/Object;
+-+    iput-object v1, p0, Lcom/android/server/am/CachedAppOptimizer;->mPhenotypeFlagLock:Ljava/lang/Object;
+- 
+-     const-wide/16 v3, 0x1388
+- 
+-@@ -479,21 +463,21 @@
+- 
+-     iput-boolean v2, p0, Lcom/android/server/am/CachedAppOptimizer;->mUseCompaction:Z
+- 
+--    iput-boolean v1, p0, Lcom/android/server/am/CachedAppOptimizer;->mUseFreezer:Z
+-+    iput-boolean v2, p0, Lcom/android/server/am/CachedAppOptimizer;->mUseFreezer:Z
+- 
+--    iput v2, p0, Lcom/android/server/am/CachedAppOptimizer;->mFreezerDisableCount:I
+-+    iput v0, p0, Lcom/android/server/am/CachedAppOptimizer;->mFreezerDisableCount:I
+- 
+--    new-instance v0, Ljava/util/Random;
+-+    new-instance v1, Ljava/util/Random;
+- 
+--    invoke-direct {v0}, Ljava/util/Random;-><init>()V
+-+    invoke-direct {v1}, Ljava/util/Random;-><init>()V
+- 
+--    iput-object v0, p0, Lcom/android/server/am/CachedAppOptimizer;->mRandom:Ljava/util/Random;
+-+    iput-object v1, p0, Lcom/android/server/am/CachedAppOptimizer;->mRandom:Ljava/util/Random;
+- 
+--    const v0, 0x3dcccccd    # 0.1f
+-+    const v1, 0x3dcccccd    # 0.1f
+- 
+--    iput v0, p0, Lcom/android/server/am/CachedAppOptimizer;->mCompactStatsdSampleRate:F
+-+    iput v1, p0, Lcom/android/server/am/CachedAppOptimizer;->mCompactStatsdSampleRate:F
+- 
+--    iput v0, p0, Lcom/android/server/am/CachedAppOptimizer;->mFreezerStatsdSampleRate:F
+-+    iput v1, p0, Lcom/android/server/am/CachedAppOptimizer;->mFreezerStatsdSampleRate:F
+- 
+-     const-wide/16 v5, 0x2ee0
+- 
+-@@ -503,33 +487,33 @@
+- 
+-     iput-wide v5, p0, Lcom/android/server/am/CachedAppOptimizer;->mFullDeltaRssThrottleKb:J
+- 
+--    iput-boolean v2, p0, Lcom/android/server/am/CachedAppOptimizer;->mFreezerBinderEnabled:Z
+-+    iput-boolean v0, p0, Lcom/android/server/am/CachedAppOptimizer;->mFreezerBinderEnabled:Z
+- 
+-     const-wide/16 v5, 0x4
+- 
+-     iput-wide v5, p0, Lcom/android/server/am/CachedAppOptimizer;->mFreezerBinderDivisor:J
+- 
+--    const/16 v0, 0x1f4
+-+    const/16 v1, 0x1f4
+- 
+--    iput v0, p0, Lcom/android/server/am/CachedAppOptimizer;->mFreezerBinderOffset:I
+-+    iput v1, p0, Lcom/android/server/am/CachedAppOptimizer;->mFreezerBinderOffset:I
+- 
+-     const-wide/16 v5, 0x3e8
+- 
+-     iput-wide v5, p0, Lcom/android/server/am/CachedAppOptimizer;->mFreezerBinderThreshold:J
+- 
+--    iput-boolean v2, p0, Lcom/android/server/am/CachedAppOptimizer;->mFreezerBinderCallbackEnabled:Z
+-+    iput-boolean v0, p0, Lcom/android/server/am/CachedAppOptimizer;->mFreezerBinderCallbackEnabled:Z
+- 
+-     iput-wide v3, p0, Lcom/android/server/am/CachedAppOptimizer;->mFreezerBinderCallbackThrottle:J
+- 
+--    const/16 v0, 0x400
+-+    const/16 v1, 0x400
+- 
+--    iput v0, p0, Lcom/android/server/am/CachedAppOptimizer;->mFreezerBinderAsyncThreshold:I
+-+    iput v1, p0, Lcom/android/server/am/CachedAppOptimizer;->mFreezerBinderAsyncThreshold:I
+- 
+--    const/4 v0, 0x0
+-+    const/4 v1, 0x0
+- 
+--    iput-object v0, p0, Lcom/android/server/am/CachedAppOptimizer;->mCompactStatsManager:Lcom/android/server/am/compaction/CompactionStatsManager;
+-+    iput-object v1, p0, Lcom/android/server/am/CachedAppOptimizer;->mCompactStatsManager:Lcom/android/server/am/compaction/CompactionStatsManager;
+- 
+--    iput-boolean v1, p0, Lcom/android/server/am/CachedAppOptimizer;->mFreezerOverride:Z
+-+    iput-boolean v2, p0, Lcom/android/server/am/CachedAppOptimizer;->mFreezerOverride:Z
+- 
+-     const-wide/16 v5, -0x1
+- 
+-@@ -537,27 +521,27 @@
+- 
+-     iput-wide v3, p0, Lcom/android/server/am/CachedAppOptimizer;->mFreezerDebounceTimeout:J
+- 
+--    iput-boolean v1, p0, Lcom/android/server/am/CachedAppOptimizer;->mFreezerExemptInstPkg:Z
+-+    iput-boolean v2, p0, Lcom/android/server/am/CachedAppOptimizer;->mFreezerExemptInstPkg:Z
+- 
+--    new-instance v0, Ljava/util/ArrayList;
+-+    new-instance v1, Ljava/util/ArrayList;
+- 
+--    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+-+    invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
+- 
+-     iput-object p1, p0, Lcom/android/server/am/CachedAppOptimizer;->mAm:Lcom/android/server/am/ActivityManagerService;
+- 
+--    iget-object v0, p1, Lcom/android/server/am/ActivityManagerService;->mProcLock:Lcom/android/server/am/ActivityManagerProcLock;
+-+    iget-object v1, p1, Lcom/android/server/am/ActivityManagerService;->mProcLock:Lcom/android/server/am/ActivityManagerProcLock;
+- 
+--    iput-object v0, p0, Lcom/android/server/am/CachedAppOptimizer;->mProcLock:Lcom/android/server/am/ActivityManagerProcLock;
+-+    iput-object v1, p0, Lcom/android/server/am/CachedAppOptimizer;->mProcLock:Lcom/android/server/am/ActivityManagerProcLock;
+- 
+--    new-instance v0, Lcom/android/server/ServiceThread;
+-+    new-instance v1, Lcom/android/server/ServiceThread;
+- 
+--    const-string v1, "CachedAppOptimizerThread"
+-+    const-string v2, "CachedAppOptimizerThread"
+- 
+-     const/4 v3, 0x2
+- 
+--    invoke-direct {v0, v1, v3, v2}, Lcom/android/server/ServiceThread;-><init>(Ljava/lang/String;IZ)V
+-+    invoke-direct {v1, v2, v3, v0}, Lcom/android/server/ServiceThread;-><init>(Ljava/lang/String;IZ)V
+- 
+--    iput-object v0, p0, Lcom/android/server/am/CachedAppOptimizer;->mCachedAppOptimizerThread:Lcom/android/server/ServiceThread;
+-+    iput-object v1, p0, Lcom/android/server/am/CachedAppOptimizer;->mCachedAppOptimizerThread:Lcom/android/server/ServiceThread;
+- 
+-     new-instance v0, Ljava/util/HashSet;
+- 
+-@@ -2793,7 +2777,7 @@
+- .method public final updateUseCompaction()V
+-     .locals 3
+- 
+--    const/4 v0, 0x1
+-+    const/4 v0, 0x0
+- 
+-     const-string/jumbo v1, "activity_manager"
+- 
+-diff --git a/smali/com/android/server/am/DynamicHiddenApp.smali b/smali/com/android/server/am/DynamicHiddenApp.smali
+-index 12bf257cc..5a37a3161 100644
+---- a/smali/com/android/server/am/DynamicHiddenApp.smali
+-+++ b/smali/com/android/server/am/DynamicHiddenApp.smali
+-@@ -1006,27 +1006,17 @@
+- 
+-     invoke-static {v0, v1, p1}, Lcom/android/server/BinaryTransparencyService$$ExternalSyntheticOutline0;->m(Ljava/lang/StringBuilder;ZLjava/io/PrintWriter;)V
+- 
+--    iget-object v0, p0, Lcom/android/server/am/DynamicHiddenApp;->mAm:Lcom/android/server/am/ActivityManagerService;
+--
+--    if-eqz v0, :cond_1
+--
+--    new-instance v0, Ljava/lang/StringBuilder;
+--
+--    const-string v1, "  APPCOMPACTOR_ENABLE "
+--
+--    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+--
+-     iget-object p0, p0, Lcom/android/server/am/DynamicHiddenApp;->mAm:Lcom/android/server/am/ActivityManagerService;
+- 
+-+    if-eqz p0, :cond_1
+-+
+-     iget-object p0, p0, Lcom/android/server/am/ActivityManagerService;->mOomAdjuster:Lcom/android/server/am/OomAdjuster;
+- 
+-     iget-object p0, p0, Lcom/android/server/am/OomAdjuster;->mCachedAppOptimizer:Lcom/android/server/am/CachedAppOptimizer;
+- 
+--    iget-boolean p0, p0, Lcom/android/server/am/CachedAppOptimizer;->isDebuggable:Z
+--
+--    xor-int/lit8 p0, p0, 0x1
+-+    const-string p0, "  APPCOMPACTOR_ENABLE false"
+- 
+--    invoke-static {v0, p0, p1}, Lcom/android/server/BinaryTransparencyService$$ExternalSyntheticOutline0;->m(Ljava/lang/StringBuilder;ZLjava/io/PrintWriter;)V
+-+    invoke-virtual {p1, p0}, Ljava/io/PrintWriter;->println(Ljava/lang/String;)V
+- 
+-     :cond_1
+-     invoke-virtual {p1}, Ljava/io/PrintWriter;->println()V
+--- 
+-2.51.1
+-
+diff --git a/unica/mods/tweaks/customize.sh b/unica/mods/tweaks/customize.sh
+index f0d46e82e4194318b35cc5f9e6d1b394438fb470..1d68c5b56a797d09de76b49ecb06c0eece16e2b6 100755
+--- a/unica/mods/tweaks/customize.sh
++++ b/unica/mods/tweaks/customize.sh
+@@ -1,8 +1,6 @@
+-# Disable app compaction
+-# Guard the patch as the source firmware might have this already disabled
+-LOG "- Applying \"Disable app compaction\" to /system/system/framework/services.jar"
+-APPLY_PATCH "system" "system/framework/services.jar" \
+-    "$MODPATH/appcompactor/services.jar/0001-Disable-app-compaction.patch" &> /dev/null || true
++# App compaction: decided per target (r8q: target/r8q/patches/compaction_on), not here.
++# This mod used to disable it and swallowed the error when the patch did not apply, so whether
++# compaction ended up on or off depended on the order and on silent patch failures.
+ 
+ # Disable FM Radio country restrictions
+ if [[ "$(GET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_FMRADIO_CONFIG_CHIP_VENDOR")" != "0" ]]; then
 diff --git a/unica/mods/tweaks/smali/system_ext/priv-app/SystemUI/SystemUI.apk/0001-Disable-QP-text-marquee.patch b/unica/mods/tweaks/smali/system_ext/priv-app/SystemUI/SystemUI.apk/0001-Disable-QP-text-marquee.patch
 index ddf0e29fd69df0e23a29cd4cdbc9d56c8d7af3f6..44c96cbef90a7d35ad59cab9388963253c4acc40 100644
 --- a/unica/mods/tweaks/smali/system_ext/priv-app/SystemUI/SystemUI.apk/0001-Disable-QP-text-marquee.patch
@@ -32622,7 +32995,7 @@ index 9d0dc46c1e5ce9494868c594be07b6e53c35f94c..cb15ab2459aed5a25a05186e74cfb416
      if [[ "$SOURCE_SECURITY_CONFIG_ESE_CHIP_VENDOR" != "$TARGET_SECURITY_CONFIG_ESE_CHIP_VENDOR" ]]; then
          SMALI_PATCH "system" "system/framework/framework.jar" \
 diff --git a/unica/patches/legacy/customize.sh b/unica/patches/legacy/customize.sh
-index d494e56ab276980912db85ea60fc9c2ccf520591..ce6a4aec8e17a28d976a6714d8d80408aa24a379 100755
+index d494e56ab276980912db85ea60fc9c2ccf520591..0fe9293ee01753ded34e992828916b099dff86f1 100755
 --- a/unica/patches/legacy/customize.sh
 +++ b/unica/patches/legacy/customize.sh
 @@ -155,16 +155,22 @@ if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "34" ]; then
@@ -32674,7 +33047,32 @@ index d494e56ab276980912db85ea60fc9c2ccf520591..ce6a4aec8e17a28d976a6714d8d80408
      fi
  fi
  
-@@ -328,8 +339,15 @@ if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "36" ]; then
+@@ -217,12 +228,23 @@ if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "35" ]; then
+ fi
+ 
+ # Ensure IMAGE_CODEC_SAMSUNG support (pre-API 35)
++# The source sec_camerax_service and SCameraSDKService only know image_codec.samsung.v2: with v1 alone their
++# ImageCodec node "can't initialize" and camera sessions stall (e.g. Instagram night mode). AR Emoji only knows v1.
++# Every loader skips names it does not know and keeps the last valid entry of a group, so list v2 first and v1
++# last: the camera app, which knows both, stays on v1 as before.
+ if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "35" ]; then
+     if [ "$(GET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_CAMERA_CONFIG_VENDOR_LIB_INFO")" ] && \
+             [[ "$(GET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_CAMERA_CONFIG_VENDOR_LIB_INFO")" != *"image_codec.samsung"* ]]; then
++        SOURCE_FIRMWARE_PATH="$(cut -d "/" -f 1 -s <<< "$SOURCE_FIRMWARE")_$(cut -d "/" -f 2 -s <<< "$SOURCE_FIRMWARE")"
++        IMAGE_CODEC="image_codec.samsung.v1"
++        if [[ "$(GET_FLOATING_FEATURE_CONFIG "$FW_DIR/$SOURCE_FIRMWARE_PATH/system/system/etc/floating_feature.xml" \
++                "SEC_FLOATING_FEATURE_CAMERA_CONFIG_VENDOR_LIB_INFO")" == *"image_codec.samsung.v2"* ]]; then
++            IMAGE_CODEC="image_codec.samsung.v2,image_codec.samsung.v1"
++        fi
+         PATCHED=true
+         SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_CAMERA_CONFIG_VENDOR_LIB_INFO" \
+-            "$(GET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_CAMERA_CONFIG_VENDOR_LIB_INFO"),image_codec.samsung.v1"
++            "$(GET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_CAMERA_CONFIG_VENDOR_LIB_INFO"),$IMAGE_CODEC"
++        unset IMAGE_CODEC SOURCE_FIRMWARE_PATH
+     fi
+ fi
+ 
+@@ -328,8 +350,15 @@ if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "36" ]; then
      if [[ "$TARGET_OS_SINGLE_SYSTEM_IMAGE" == "qssi" ]] && \
              ! grep -q -r "IQtiComposer" "$WORK_DIR/vendor/etc/vintf"; then
          PATCHED=true
@@ -32692,7 +33090,7 @@ index d494e56ab276980912db85ea60fc9c2ccf520591..ce6a4aec8e17a28d976a6714d8d80408
      fi
  fi
  
-@@ -460,6 +478,11 @@ if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "35" ]; then
+@@ -460,6 +489,11 @@ if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "35" ]; then
  fi
  
  # Support OMX hardware video codecs (pre-API 35)
@@ -32704,7 +33102,7 @@ index d494e56ab276980912db85ea60fc9c2ccf520591..ce6a4aec8e17a28d976a6714d8d80408
  # - Replace COLOR_FormatYUV420Flexible with COLOR_FormatSurface/OMX_COLOR_FormatAndroidOpaque
  #   (https://android.googlesource.com/platform/frameworks/av/+/android-16.0.0_r2/media/libstagefright/omx/OMXNodeInstance.cpp#1687)
  # - Disable ACodec HEVC limitation for RECORDING_MODE_HDR10_PLUS/RECORDING_MODE_PRO_HDR10_PLUS
-@@ -467,11 +490,25 @@ if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "35" ]; then
+@@ -467,11 +501,25 @@ if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "35" ]; then
      if ! find "$WORK_DIR/vendor/etc" -maxdepth 1 -type f -name "media_codecs*.xml" ! -name "*performance*" -exec cat {} + | \
              grep -q -P -z '<MediaCodec\s[^>]*name="c2\.(?!android\.|sec\.)[^"]*"(?:(?!</?MediaCodec[\s>])[\s\S])*?="video/'; then
          PATCHED=true
@@ -32735,7 +33133,7 @@ index d494e56ab276980912db85ea60fc9c2ccf520591..ce6a4aec8e17a28d976a6714d8d80408
          SMALI_PATCH "system" "system/app/MotionPhoto/MotionPhoto.apk" \
              "smali/com/samsung/android/sum/core/filter/EncoderFilter.smali" "replace" \
              'configCodec(Lcom/samsung/android/sum/core/message/Message;)V' \
-@@ -483,6 +520,10 @@ if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "35" ]; then
+@@ -483,6 +531,10 @@ if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "35" ]; then
          elif xxd -p -c 0 "$WORK_DIR/system/system/lib/libstagefright.so" | grep -q "aaea002879d1264c0620"; then
              HEX_PATCH "$WORK_DIR/system/system/lib/libstagefright.so" \
                  "aaea002879d1264c0620" "aaea002879e0264c0620"
@@ -32746,7 +33144,7 @@ index d494e56ab276980912db85ea60fc9c2ccf520591..ce6a4aec8e17a28d976a6714d8d80408
          else
              ABORT "No known patch available for the supplied libstagefright.so"
          fi
-@@ -492,6 +533,10 @@ if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "35" ]; then
+@@ -492,6 +544,10 @@ if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "35" ]; then
          elif xxd -p -c 0 "$WORK_DIR/system/system/lib64/libstagefright.so" | grep -q "864d0594604d00347a9a40f9"; then
              HEX_PATCH "$WORK_DIR/system/system/lib64/libstagefright.so" \
                  "864d0594604d00347a9a40f9" "864d05941f2003d57a9a40f9"
@@ -32757,7 +33155,7 @@ index d494e56ab276980912db85ea60fc9c2ccf520591..ce6a4aec8e17a28d976a6714d8d80408
          else
              ABORT "No known patch available for the supplied libstagefright.so"
          fi
-@@ -499,8 +544,8 @@ if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "35" ]; then
+@@ -499,8 +555,8 @@ if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "35" ]; then
              SMALI_PATCH "system" "system/priv-app/GlobalPostProcMgr/GlobalPostProcMgr.apk" \
                  "smali/com/samsung/android/sum/core/filter/EncoderFilter.smali" "replace" \
                  'configCodec(Lcom/samsung/android/sum/core/message/Message;)V' \
@@ -32768,7 +33166,7 @@ index d494e56ab276980912db85ea60fc9c2ccf520591..ce6a4aec8e17a28d976a6714d8d80408
          fi
          SMALI_PATCH "system" "system/priv-app/SamsungCamera/SamsungCamera.apk" \
              "smali_classes3/com/samsung/android/sum/core/filter/EncoderFilter.smali" "replace" \
-@@ -510,8 +555,8 @@ if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "35" ]; then
+@@ -510,8 +566,8 @@ if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "35" ]; then
          SMALI_PATCH "system" "system/priv-app/vexfwk_service/vexfwk_service.apk" \
              "smali/com/samsung/android/sum/core/filter/EncoderFilter.smali" "replace" \
              'configCodec(Lcom/samsung/android/sum/core/message/Message;)V' \
@@ -58619,7 +59017,7 @@ index 90081519b98f0d3dd930d0da01e34beffbb6312e..bde1c1a4bf543911570b0ec196015931
 -2.51.0
 -
 diff --git a/unica/patches/saiv/customize.sh b/unica/patches/saiv/customize.sh
-index 3df8d109e012db7dc44a9c96daaf66a77340a5f2..3dddad359d8cbec854c8ae76ce0f529e0ff78162 100755
+index 3df8d109e012db7dc44a9c96daaf66a77340a5f2..4ca1a66e623e9201ed788592621a6afb279267cb 100755
 --- a/unica/patches/saiv/customize.sh
 +++ b/unica/patches/saiv/customize.sh
 @@ -1,3 +1,17 @@
@@ -58728,7 +59126,7 @@ index 3df8d109e012db7dc44a9c96daaf66a77340a5f2..3dddad359d8cbec854c8ae76ce0f529e
                  "vendor" "saiv/image_understanding/db/smartscan_rectifier/deep_dewarp_cnn.onnx" 0 0 644 "u:object_r:vendor_snap_file:s0"
          fi
      else
-@@ -188,22 +202,28 @@ if [ ! -d "$WORK_DIR/system/system/saiv/smartcropping_2.0" ] || \
+@@ -188,36 +202,54 @@ if [ ! -d "$WORK_DIR/system/system/saiv/smartcropping_2.0" ] || \
      if [ -d "$WORK_DIR/system/system/saiv/smartcropping_2.0" ]; then
          DELETE_FROM_WORK_DIR "system" "system/saiv/smartcropping_2.0"
      fi
@@ -58761,16 +59159,33 @@ index 3df8d109e012db7dc44a9c96daaf66a77340a5f2..3dddad359d8cbec854c8ae76ce0f529e
  
  # SEC_PRODUCT_FEATURE_CAMERA_CONFIG_VENDOR_LIB_INFO:=*smart_scan.samsung.v2*
  if [ -f "$WORK_DIR/system/system/lib64/libSmartScan.camera.samsung.so" ]; then
-@@ -212,7 +232,7 @@ if [ -f "$WORK_DIR/system/system/lib64/libSmartScan.camera.samsung.so" ]; then
-         if [ -d "$WORK_DIR/vendor/etc/saiv/image_understanding/db/SS_segmenter" ]; then
-             DELETE_FROM_WORK_DIR "vendor" "etc/saiv/image_understanding/db/SS_segmenter"
-         fi
+-    if [ ! -d "$WORK_DIR/vendor/etc/saiv/image_understanding/db/SS_segmenter" ] || \
+-            [ "$TARGET_PLATFORM_SDK_VERSION" -lt "$SOURCE_PLATFORM_SDK_VERSION" ]; then
+-        if [ -d "$WORK_DIR/vendor/etc/saiv/image_understanding/db/SS_segmenter" ]; then
+-            DELETE_FROM_WORK_DIR "vendor" "etc/saiv/image_understanding/db/SS_segmenter"
+-        fi
 -        ADD_TO_WORK_DIR "$SOURCE_FIRMWARE" "vendor" "etc/saiv/image_understanding/db/SS_segmenter" 0 2000 755 "u:object_r:vendor_configs_file:s0"
++    # Local: keep the target's own model. The source DLC (format 4.0.0) cannot be opened by the older vendor
++    # SNPE and resets the CDSP; both are tag 1.12 with the same input and output layers.
++    if [ ! -d "$WORK_DIR/vendor/etc/saiv/image_understanding/db/SS_segmenter" ]; then
 +        _ADD_FROM_SOURCE_IF_EXISTS "$SOURCE_FIRMWARE" "vendor" "etc/saiv/image_understanding/db/SS_segmenter" 0 2000 755 "u:object_r:vendor_configs_file:s0"
      fi
  fi
  
-@@ -221,3 +241,5 @@ unset SOURCE_FIRMWARE_PATH TARGET_FIRMWARE_PATH \
++# Local: One UI 9 libDeepDocRectify loads doc_rectifier_cnn.info; without it Samsung Notes crashes on document scan
++if [ -f "$WORK_DIR/system/system/lib64/libDeepDocRectify.camera.samsung.so" ] && \
++        [ ! -d "$WORK_DIR/vendor/etc/saiv/image_understanding/db/doc_rectifier" ]; then
++    _ADD_FROM_SOURCE_IF_EXISTS "$SOURCE_FIRMWARE" "vendor" "etc/saiv/image_understanding/db/doc_rectifier" 0 2000 755 "u:object_r:vendor_configs_file:s0"
++fi
++
++# Local: model of the source libLttEngine
++if [ -f "$WORK_DIR/system/system/lib64/libLttEngine.camera.samsung.so" ] && \
++        [ ! -d "$WORK_DIR/system/system/saiv/text_alignment" ]; then
++    _ADD_FROM_SOURCE_IF_EXISTS "$SOURCE_FIRMWARE" "system" "system/saiv/text_alignment" 0 0 755 "u:object_r:system_file:s0"
++fi
++
+ unset SOURCE_FIRMWARE_PATH TARGET_FIRMWARE_PATH \
+     SOURCE_VISION_CONFIG_FACE_RECOGNITION_SOLUTION TARGET_VISION_CONFIG_FACE_RECOGNITION_SOLUTION \
      SOURCE_GALLERY_CONFIG_IMAGE_TAGGER_VERSION TARGET_GALLERY_CONFIG_IMAGE_TAGGER_VERSION \
      SOURCE_GALLERY_CONFIG_PET_CLUSTER_VERSION TARGET_GALLERY_CONFIG_PET_CLUSTER_VERSION \
      SOURCE_CAMERA_CONFIG_DOCUMENT_DEWARP_VERSION TARGET_CAMERA_CONFIG_DOCUMENT_DEWARP_VERSION

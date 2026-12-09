@@ -51,7 +51,10 @@ tabanlıdır ve büyük ölçüde güncellenmiş özel bir çekirdekle gelir.
 | Google Play sistem güncellemeleri | ✅ | |
 | GPS / A-GPS (XTRA) | ✅ | |
 | Uygulamalarda video oynatma (ör. X) | ✅ | Kod çözücü hatası düzeltildi |
-| Smart View | ⚠️ | Bağlanıyor; TV'ye yansıtma ve ses tam denenmedi |
+| Smart View ve kablosuz DeX | ✅ | Gri ekran düzeltildi |
+| Belge tarama (Samsung Notes) | ✅ | Sayfa otomatik bulunur ve düzleştirilir |
+| Gece fotoğrafı | ✅ | Samsung gece işleme adımı geri geldi |
+| Diğer kamera uygulamalarında gece modu (ör. Instagram) | ✅ | Ön kamera tek kare kullanır |
 | Galeri uzun pozlama | ⚠️ | Deneysel |
 | Game Booster+ | ❌ | Bilinen sorunlara bakın |
 
@@ -107,12 +110,11 @@ telefon sideload moduna geçerken USB bağlantısı sık sık düşer.
 
 ## Bilinen sorunlar
 
-- **Yapay yük testinde nadir bellek bozulması:** ağır bellek baskısı altında yapılan bir test, paylaşılan dosya eşlemelerinde çok nadiren
-  yanlış sayfa içeriği buluyor. Normal kullanımda görülmedi; araştırılıyor.
-- **Kapanırken nadir çekirdek çökmesi:** bir kez, yeniden başlatmanın en sonunda modem kapatılırken görüldü. O sırada uygulamalar kapanmış
-  oluyor ve kullanıcı verisinde hasar bulunmadı; telefon yalnızca yeniden başlıyor. Düzeltmesi çekirdek güncellemesiyle gelecek.
+- **6 GB modeller:** bu sürüm 6 GB telefonlarda stok S20 FE bellek sınırlarını kullanır (8 GB telefonlarda değişiklik yok). Yalnız
+  8 GB telefonda denendi; 6 GB kullanıcılarının geri bildirimini bekliyoruz. Uygulamalar sık yeniden yükleniyorsa ya da telefon
+  takılıyorsa lütfen bir issue açın.
 - **Game Booster+** çöküyor (Galaxy Store'un eski önbellek verisi).
-- Smart View'de TV'ye yansıtma ve ses tam denenmedi.
+- TV'ye fotoğraf/video gönderme (medya paylaşımı) henüz denenmedi.
 - Günlükte kamera ve DRK hizmetlerinden gelen bazı zararsız SELinux kayıtları görülür.
 
 ---

@@ -28,6 +28,10 @@ changes are **required** just to boot and keep hardware working. Others are fixe
 | Video playback (`libgui` generation fix, OMX detached-surface off) | Android 17 changed surface reconnection in a way that breaks the S20 FE's legacy OMX video decoders ("Decoder init failed"). |
 | Screen recording (`libstagefright` read fix) | A buffer size mismatch aborted screen recording. |
 | Smart View | The Wi-Fi Display library calls an audio API whose signature changed in Android 17; a small compatibility shim is added. |
+| Smart View / wireless DeX picture | The Wi-Fi Display library (built for Android 16) asked the graphics queue for its buffer usage through a slot that is a different function in Android 17, so every buffer was rejected and the screen stayed gray. The call and two changed object sizes are corrected. |
+| Document scanning (Samsung Notes) | The page flattening model was missing and the page detection model was the S23 DSP build, which the S20 FE cannot run. The missing model is added and the S20 FE build of the detection model is kept. |
+| Night photos | The S23 night processing library did not match the S20 FE camera stack; the S20 FE library is used. |
+| Night mode in third-party camera apps (CameraX) | Multi-frame night capture on the front camera crashed the camera stack and could restart the phone. The front camera now uses a single frame; the rear camera is unchanged. The image codec feature list is fixed too. |
 | GPS (`loc_launcher`) | Starts the location launcher with the rights it needs on Android 17. |
 | GPU driver packages | One UI 9 skipped the S20 FE GPU driver packages as "not allowed" preloads. |
 | Battery information page | Shows health/cycle count without the battery authentication chip the S23 has. |
@@ -39,7 +43,7 @@ changes are **required** just to boot and keep hardware working. Others are fixe
 | Change | Why |
 |---|---|
 | Dalvik heap for 6–8 GB RAM | The vendor shipped low-RAM values. |
-| lmkd tuning from S23 | Matches the ported memory killer. |
+| lmkd tuning from S23 | Matches the ported memory killer. 8 GB phones use the S23 values; 6 GB phones keep the stock S20 FE limits. |
 | zram lz4 + recompression | Faster app switching; Samsung RAM Plus keeps working. |
 | RAM Plus up to 12 GB | The size list was rounded down on the 8 GB S20 FE. |
 | App compaction on | Off by default in the S23 firmware. |

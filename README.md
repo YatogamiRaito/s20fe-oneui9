@@ -52,7 +52,10 @@ with a heavily updated custom kernel.
 | Play system updates | ✅ | |
 | GPS / A-GPS (XTRA) | ✅ | |
 | Video playback in apps (e.g. X) | ✅ | Decoder reconnect bug fixed |
-| Smart View | ⚠️ | Connects; TV mirroring and audio not fully tested |
+| Smart View and wireless DeX | ✅ | Gray picture fixed |
+| Document scanning (Samsung Notes) | ✅ | Automatic page detection and flattening |
+| Night photos | ✅ | Samsung night processing step restored |
+| Night mode in third-party camera apps (e.g. Instagram) | ✅ | Front camera uses a single frame |
 | Gallery long exposure | ⚠️ | Experimental |
 | Game Booster+ | ❌ | See known issues |
 
@@ -147,12 +150,10 @@ feature...". That is not an error. If the installer then says Windows does not s
 
 ## Known issues
 
-- **Rare memory corruption under synthetic stress:** an internal stress test very rarely detects a wrong page content in shared
-  file mappings under heavy memory pressure. Not observed in normal use; under investigation.
-- **Rare kernel panic while shutting down:** seen once, at the very end of a reboot, when the modem is switched off. Running apps are
-  already closed by then and no damage to user data was found; the phone simply restarts. A fix will come as a kernel-only update.
+- **6 GB models:** this build uses the stock S20 FE memory limits on 6 GB phones (8 GB phones are unchanged). It has only been
+  tested on an 8 GB phone, so feedback from 6 GB owners is welcome: please open an issue if apps reload often or the phone stutters.
 - **Game Booster+** crashes (outdated cached Galaxy Store data).
-- Smart View: TV mirroring/audio not fully tested.
+- Sending photos/videos to a TV (media sharing) is not tested yet.
 - Some harmless SELinux denials from camera/DRK services in the log.
 
 ---
