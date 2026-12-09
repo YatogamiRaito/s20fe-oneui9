@@ -55,7 +55,7 @@ with a heavily updated custom kernel.
 | Smart View and wireless DeX | ✅ | Gray picture fixed |
 | Document scanning (Samsung Notes) | ✅ | Automatic page detection and flattening |
 | Night photos | ✅ | Samsung night processing step restored |
-| Night mode in third-party camera apps (e.g. Instagram) | ✅ | Front camera uses a single frame |
+| Night mode in third-party camera apps (e.g. Instagram) | ✅ | Front and rear camera use a single frame |
 | Gallery long exposure | ⚠️ | Experimental |
 | Game Booster+ | ❌ | See known issues |
 

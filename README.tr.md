@@ -54,7 +54,7 @@ tabanlıdır ve büyük ölçüde güncellenmiş özel bir çekirdekle gelir.
 | Smart View ve kablosuz DeX | ✅ | Gri ekran düzeltildi |
 | Belge tarama (Samsung Notes) | ✅ | Sayfa otomatik bulunur ve düzleştirilir |
 | Gece fotoğrafı | ✅ | Samsung gece işleme adımı geri geldi |
-| Diğer kamera uygulamalarında gece modu (ör. Instagram) | ✅ | Ön kamera tek kare kullanır |
+| Diğer kamera uygulamalarında gece modu (ör. Instagram) | ✅ | Ön ve arka kamera tek kare kullanır |
 | Galeri uzun pozlama | ⚠️ | Deneysel |
 | Game Booster+ | ❌ | Bilinen sorunlara bakın |
 

@@ -348,7 +348,7 @@ index 0000000000000000000000000000000000000000..b56c3d82e724c41a4167577517907906
 +setsockopt: 1
 +sendmsg: 1
 diff --git a/target/r8q/patches/camera/customize.sh b/target/r8q/patches/camera/customize.sh
-index d359c77bf609c6e88eb99b44ae27da8c87923362..bd50ee2fde4f9cbafbb56e61f83d684847253298 100755
+index d359c77bf609c6e88eb99b44ae27da8c87923362..091eba29e2710a28df7f4e7b5e544eeb87fce8fc 100755
 --- a/target/r8q/patches/camera/customize.sh
 +++ b/target/r8q/patches/camera/customize.sh
 @@ -10,6 +10,7 @@ ADD_TO_WORK_DIR "a73xqxx" "system" "system/lib64/libYuv.polarr.so" 0 0 644 "u:ob
@@ -359,18 +359,19 @@ index d359c77bf609c6e88eb99b44ae27da8c87923362..bd50ee2fde4f9cbafbb56e61f83d6848
  ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/lib64/libhigh_dynamic_range.arcsoft.so" 0 0 644 "u:object_r:system_lib_file:s0"
  ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/lib64/libhigh_res.arcsoft.so" 0 0 644 "u:object_r:system_lib_file:s0"
  EVAL "echo \"libhigh_res.arcsoft.so\" >> \"$WORK_DIR/system/system/etc/public.libraries-arcsoft.txt\""
-@@ -45,3 +46,11 @@ HEX_PATCH "$WORK_DIR/vendor/lib/libshotsuggestion_engines.so" "0ddb" "0de0"
+@@ -45,3 +46,12 @@ HEX_PATCH "$WORK_DIR/vendor/lib/libshotsuggestion_engines.so" "0ddb" "0de0"
  # Before: [b.lt 0x40dedc]
  # After: [b 0x40dedc]
  HEX_PATCH "$WORK_DIR/vendor/lib64/libshotsuggestion_engines.so" "eb010054" "0f000014"
 +
-+# CameraX night capture on the front camera: the multi-frame (MFNR) path writes a 4:3 frame into a 16:9
-+# buffer and the ICP SMMU fault panics the kernel. Use the single frame path for odd
-+# m_chiCameraId values: the front camera is 7, the main rear camera is 0 (both seen in the phone log).
-+# ChiSec::UsecaseCameraX::SubmitOfflineRequest, x23 = this + 0x57d40, m_chiCameraId = this + 0x5801c
++# CameraX night capture (third-party apps, e.g. Instagram): with a 16:9 capture stream the multi-frame
++# (MFNR/MFSR) path makes IPE write past the end of the 16:9 output buffer, and the ICP SMMU fault
++# panics the kernel. Seen on the front camera (3264x1836) and on the rear camera (4032x2268, 7 MFSR
++# frames in the dark). Always use the single frame path in this usecase; the stock camera app does not use it.
++# ChiSec::UsecaseCameraX::SubmitOfflineRequest
 +# Before: [cmp w1, #1; b.eq 0x23244c; ldr w2, [x27]; cmp w2, #1; b.ne 0x2327c0]
-+# After: [ldr w0, [x23, #0x2dc]; tbnz w0, #0, 0x2327c0; ldr w2, [x27]; orr w2, w2, w1; cbz w2, 0x2327c0]
-+HEX_PATCH "$WORK_DIR/vendor/lib64/hw/com.qti.chi.override.so"     "3f04007180000054620340b95f040071c11b0054" "e0de42b9201c0037620340b94200012ac21b0034"
++# After: [ldr w0, [x23, #0x2dc]; b 0x2327c0; ldr w2, [x27]; orr w2, w2, w1; cbz w2, 0x2327c0]
++HEX_PATCH "$WORK_DIR/vendor/lib64/hw/com.qti.chi.override.so"     "3f04007180000054620340b95f040071c11b0054" "e0de42b9e1000014620340b94200012ac21b0034"
 diff --git a/target/r8q/patches/ce_unlock_token/module.prop b/target/r8q/patches/ce_unlock_token/module.prop
 new file mode 100644
 index 0000000000000000000000000000000000000000..c8dfea45a7b36ec5668be08d4db22d9b080bb32d

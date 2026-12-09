@@ -31,7 +31,7 @@ changes are **required** just to boot and keep hardware working. Others are fixe
 | Smart View / wireless DeX picture | The Wi-Fi Display library (built for Android 16) asked the graphics queue for its buffer usage through a slot that is a different function in Android 17, so every buffer was rejected and the screen stayed gray. The call and two changed object sizes are corrected. |
 | Document scanning (Samsung Notes) | The page flattening model was missing and the page detection model was the S23 DSP build, which the S20 FE cannot run. The missing model is added and the S20 FE build of the detection model is kept. |
 | Night photos | The S23 night processing library did not match the S20 FE camera stack; the S20 FE library is used. |
-| Night mode in third-party camera apps (CameraX) | Multi-frame night capture on the front camera crashed the camera stack and could restart the phone. The front camera now uses a single frame; the rear camera is unchanged. The image codec feature list is fixed too. |
+| Night mode in third-party camera apps (CameraX) | With a 16:9 capture, multi-frame night processing wrote past the end of the output buffer; the camera's memory guard (SMMU) then restarted the phone. Seen on the front and on the rear camera. Third-party night capture now uses a single frame on every camera; the Samsung Camera app is not affected. The image codec feature list is fixed too. |
 | GPS (`loc_launcher`) | Starts the location launcher with the rights it needs on Android 17. |
 | GPU driver packages | One UI 9 skipped the S20 FE GPU driver packages as "not allowed" preloads. |
 | Battery information page | Shows health/cycle count without the battery authentication chip the S23 has. |

@@ -138,5 +138,18 @@ if ($state -ne 'sideload') {
 Say "Sending $([IO.Path]::GetFileName($Zip))"
 Write-Host "    Progress may stop around 47% with 'Total xfer: 1.00x'. That is normal: the phone keeps installing."
 & $adb sideload $Zip
-if ($LASTEXITCODE -ne 0) { Write-Host "adb ended with code $LASTEXITCODE. Check the OrangeFox screen before you restart the phone." -ForegroundColor Yellow }
-Say "Done. Check the OrangeFox screen for 'Install complete', then choose Reboot > System."
+$rc = $LASTEXITCODE
+if ($rc -ne 0) { Write-Host "adb ended with code $rc. Check the OrangeFox screen before you restart the phone." -ForegroundColor Yellow }
+
+# After the transfer OrangeFox often stays on the sideload screen although the install has finished.
+# 'adb reboot recovery' from there only returns to the OrangeFox main screen; it does not start Android.
+if ($rc -eq 0) {
+    $deadline = (Get-Date).AddSeconds(30)
+    do { Start-Sleep 3; $state = Get-State } until ($state -ne 'sideload' -or (Get-Date) -gt $deadline)
+    if ($state -eq 'sideload') {
+        Say "Install finished; leaving the sideload screen"
+        $null = Adb-Text reboot recovery
+    }
+}
+Say "Done. In OrangeFox, check that the install log ends without errors, then choose Reboot > System."
+Write-Host "    The first start after an update can take a few minutes."
