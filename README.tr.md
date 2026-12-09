@@ -32,6 +32,27 @@ tabanlıdır ve büyük ölçüde güncellenmiş özel bir çekirdekle gelir.
 | **Çekirdek** | Linux 4.19.325-cip137 ve yeni sürümlerden taşınan çok sayıda bileşen |
 | **Root** | Yok |
 | **Durum** | Tek bir cihazda günlük kullanılıyor. [Bilinen sorunlara](#bilinen-sorunlar) bakın |
+| **Son sürüm** | [2026.12.09-2](../../releases/latest) |
+
+---
+
+## 2026.12.09-2 sürümünde neler var
+
+**Yenilikler ve düzeltilen hatalar**
+- **Smart View ve kablosuz DeX** yeniden görüntü veriyor (gri kalıyordu).
+- **Samsung Notes'ta belge tarama** çalışıyor: sayfa otomatik bulunup düzleştiriliyor, çökme yok.
+- **Gece fotoğrafları** yeniden S20 FE gece işlemesini kullanıyor.
+- **Diğer kamera uygulamalarında gece modu** (ör. Instagram): karanlıkta gece fotoğrafı çekmek artık telefonu yeniden başlatmıyor;
+  ön ve arka kamerada.
+- **Kapanırken nadiren görülen çekirdek paniği** düzeltildi (modem bağlantısı artık güvenli kapatılıyor).
+- **Qualcomm'dan çekirdek güvenlik düzeltmeleri:** GPU sürücüsünde ioctl boyut denetimi ve DSP (FastRPC) sürücüsünde tampon
+  örtüşme hesabı.
+- **Çekirdek:** blok katmanının, SCSI'nin, device mapper'ın ve UFS'nin büyük kısmı yeni sürümlere taşındı; EROFS v5.15 düzeyinde.
+- **6 GB modeller** stok S20 FE bellek sınırlarını kullanıyor (8 GB telefonlarda değişiklik yok).
+- **Kurulum betiği:** telefon sideload modunda görünmezse Windows'un ne gördüğünü ve ne yapılacağını yazıyor, sideload ekranından
+  devam edebiliyor ve kurulum bitince o ekrandan kendisi çıkıyor.
+
+Tüm değişiklikler ve gerekçeleri: [CHANGES.md](CHANGES.md) (İngilizce). Önceki sürümler: [Releases](../../releases).
 
 ---
 
@@ -89,8 +110,7 @@ tabanlıdır ve büyük ölçüde güncellenmiş özel bir çekirdekle gelir.
 6. Sistemi başlatın. İlk açılış birkaç dakika sürer.
 
 ### Güncelleme
-Verileriniz bu ROM'da kaldığınız sürece korunur. **Güncellerken Format Data yapmayın.** Yalnız çekirdek güncellemeleri ~70 MB'lık küçük
-bir zip'tir ve verilerinize dokunmaz.
+Kurulum betiğini yeni sürümün zip'iyle çalıştırın. Verileriniz bu ROM'da kaldığınız sürece korunur. **Güncellerken Format Data yapmayın.**
 
 ### Kurulum betiği
 `install.ps1` gerekirse adb'yi indirir, bağlı telefonun SM-G780G olduğunu ve dosyanın sağlamasını kontrol eder, recovery'ye geçip zip'i
@@ -100,11 +120,14 @@ yükler. Hiçbir şeyi silmez ya da biçimlendirmez. Zip'i ve `.sha256` dosyası
 powershell -ExecutionPolicy Bypass -File install.ps1 -Zip .\<dosya>.zip
 ```
 
-Telefon açık (USB hata ayıklama etkin) ya da recovery'de olabilir.
+Telefon açık (USB hata ayıklama etkin), recovery'de ya da zaten sideload ekranında olabilir (betik bu durumda modeli onaylamanızı ister).
 
 Zip beklenirken OrangeFox **"Installing OTA..."**, "Running OpenRecoveryScript" ve "Starting ADB sideload feature..." yazar. Bu
-hata değildir. Betik Windows'un telefonu göremediğini söylerse kabloyu çıkarıp yeniden takın (gerekirse USB-C ucunu ters çevirin);
-telefon sideload moduna geçerken USB bağlantısı sık sık düşer.
+hata değildir. Windows telefonu bu modda görmezse betik Windows'un ne gördüğünü (`USB:` ile başlayan satırlar) ve ne yapılacağını
+yazar: kabloyu çıkarıp yeniden takın (gerekirse USB-C ucunu ters çevirin) ya da `SAMSUNG_Android` aygıtının sürücüsünü düzeltin.
+Yine olmazsa çıktının tamamını bir issue'ya yapıştırın.
+
+Gönderim bitince betik sideload ekranından kendisi çıkar. OrangeFox günlüğünün hatasız bittiğini kontrol edip Reboot → System seçin.
 
 ---
 
@@ -113,6 +136,8 @@ telefon sideload moduna geçerken USB bağlantısı sık sık düşer.
 - **6 GB modeller:** bu sürüm 6 GB telefonlarda stok S20 FE bellek sınırlarını kullanır (8 GB telefonlarda değişiklik yok). Yalnız
   8 GB telefonda denendi; 6 GB kullanıcılarının geri bildirimini bekliyoruz. Uygulamalar sık yeniden yükleniyorsa ya da telefon
   takılıyorsa lütfen bir issue açın.
+- **Diğer uygulamalarda gece fotoğrafı** (ör. Instagram) tek kareyle çekilir, bu yüzden Samsung Kamera'dakinden daha gürültülü
+  olabilir. Bu uygulamalarda çok kareli işleme telefonu yeniden başlatıyordu (bu portun eski One UI 8 sürümlerinde de oluyordu).
 - **Game Booster+** çöküyor (Galaxy Store'un eski önbellek verisi).
 - TV'ye fotoğraf/video gönderme (medya paylaşımı) henüz denenmedi.
 - Günlükte kamera ve DRK hizmetlerinden gelen bazı zararsız SELinux kayıtları görülür.

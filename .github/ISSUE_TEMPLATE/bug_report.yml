@@ -22,8 +22,8 @@ body:
     id: rom
     attributes:
       label: ROM build
-      description: The zip name you installed, for example S20FE-OneUI9-2026.12.07.
-      placeholder: S20FE-OneUI9-2026.12.07
+      description: The zip name you installed, for example S20FE-OneUI9-2026.12.09-2.
+      placeholder: S20FE-OneUI9-2026.12.09-2
     validations:
       required: true
   - type: input

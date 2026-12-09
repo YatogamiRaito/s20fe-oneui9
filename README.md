@@ -31,6 +31,26 @@ with a heavily updated custom kernel.
 | **Kernel** | Linux 4.19.325-cip137 with large backports (see below) |
 | **Root** | Not included |
 | **Status** | Daily-driven on one device. See [Known issues](#known-issues) |
+| **Latest release** | [2026.12.09-2](../../releases/latest) |
+
+---
+
+## What's new in 2026.12.09-2
+
+**New and fixed**
+- **Smart View and wireless DeX** show the picture again (it stayed gray).
+- **Document scanning in Samsung Notes** works: the page is found automatically and flattened, no more crash.
+- **Night photos** use the S20 FE night processing again.
+- **Night mode in third-party camera apps** (e.g. Instagram): a night photo in the dark no longer restarts the phone, on the front
+  or the rear camera.
+- **Rare kernel panic while shutting down** fixed (the modem connection is now torn down safely).
+- **Kernel security fixes from Qualcomm:** GPU driver ioctl size check, and buffer overlap handling in the DSP (FastRPC) driver.
+- **Kernel:** a large part of the block layer, SCSI, device mapper and UFS brought forward; EROFS at v5.15.
+- **6 GB models** use the stock S20 FE memory limits (8 GB phones are unchanged).
+- **Installer:** explains what Windows sees when the phone does not show up in sideload mode, can continue from the sideload
+  screen, and leaves that screen by itself after the install.
+
+Full list of changes and the reasons for them: [CHANGES.md](CHANGES.md). Older releases: [Releases](../../releases).
 
 ---
 
@@ -66,7 +86,7 @@ forward. Android sees it as a 5.10 kernel.
 
 | Area | Stock | This kernel |
 |---|---|---|
-| Base / security fixes | 4.19.113 | **4.19.325-cip137** (Civil Infrastructure Platform long-term fixes) |
+| Base / security fixes | 4.19.113 | **4.19.325-cip137** (Civil Infrastructure Platform long-term fixes) plus newer Qualcomm driver fixes |
 | Memory management | 4.19 | **Largely upstream 5.10** |
 | Memory reclaim | Classic LRU | **Multi-Gen LRU** (upstream 7.3 level) |
 | Memory map | rbtree VMAs | **Maple tree + per-VMA locking** (6.x design) |
@@ -75,10 +95,12 @@ forward. Android sees it as a 5.10 kernel.
 | Rust in kernel | — | **Rust support**, rustc 1.100 |
 | File notifications | inotify 4.19 | **fanotify / inotify v7.4** |
 | BPF | 4.19 | Verifier ≈5.12, BTF, cgroup BPF 5.18 features |
+| Block layer, SCSI, device mapper | 4.19 | **Brought forward towards upstream 5.10** (in progress) |
 | Storage | Legacy block path | **UFS blk-mq + SSG scheduler + HPB** |
+| EROFS (system partitions) | 4.19 | **Upstream 5.15** |
 | zram | 4.19 | Recompression, multiple algorithms (6.x) |
 | Hardening | — | mseal, clang FORTIFY, init-on-alloc, KFENCE, shadow call stack |
-| Kernel image | 60 MB raw | 24 MB (gzip) |
+| Kernel image | 60 MB raw | 22 MB (gzip) |
 
 ---
 
@@ -91,7 +113,7 @@ Android 11 vendor drivers.
 |---|---|
 | RCU, timekeeping, locking/IRQ core, signals | ✅ upstream 5.10 |
 | Memory management | ✅ largely upstream 5.10 |
-| Block layer + UFS | 🔄 moving to 5.15 |
+| Block layer + UFS | 🔄 brought forward towards 5.10, then 5.15 |
 | VFS, ext4, new mount API, `openat2` | ⏳ |
 | Networking core + netfilter | ⏳ |
 | arm64 core | ⏳ |
@@ -129,8 +151,7 @@ The ROM is installed with ADB sideload from a TWRP-based recovery. The release i
 6. Reboot to system. The first boot takes several minutes.
 
 ### Updating
-Kernel-only updates are a small zip (~70 MB) and do not touch your data: boot to OrangeFox, run the installer or `adb sideload` the
-kernel zip. Full ROM updates keep your data as long as you stay on this ROM.
+Run the installer with the new release zip. Your data is kept as long as you stay on this ROM. **Do not format data when updating.**
 
 ### Installer
 `install.ps1` downloads adb from Google if needed, checks that the connected phone is an SM-G780G, verifies the file checksum,
@@ -140,11 +161,16 @@ reboots to recovery and sideloads the zip. It never formats or wipes anything. P
 powershell -ExecutionPolicy Bypass -File install.ps1 -Zip .\<file>.zip
 ```
 
-The phone can be running Android (USB debugging on) or already be in recovery.
+The phone can be running Android (USB debugging on), be in recovery, or already be on the sideload screen (the installer then asks
+you to confirm the model).
 
 While waiting for the zip, OrangeFox shows **"Installing OTA..."**, "Running OpenRecoveryScript" and "Starting ADB sideload
-feature...". That is not an error. If the installer then says Windows does not see the phone, unplug the cable and plug it in again
-(turn the USB-C plug around if needed); the USB connection often drops when the phone switches to sideload mode.
+feature...". That is not an error. If Windows does not see the phone in this mode, the installer shows what Windows does see
+(lines starting with `USB:`) and what to do: unplug the cable and plug it in again (turn the USB-C plug around if needed), or fix
+the driver of the `SAMSUNG_Android` device. If it still fails, please paste the whole output into an issue.
+
+When the transfer is done, the installer leaves the sideload screen by itself. Check that the OrangeFox log ends without errors,
+then choose Reboot → System.
 
 ---
 
@@ -152,6 +178,8 @@ feature...". That is not an error. If the installer then says Windows does not s
 
 - **6 GB models:** this build uses the stock S20 FE memory limits on 6 GB phones (8 GB phones are unchanged). It has only been
   tested on an 8 GB phone, so feedback from 6 GB owners is welcome: please open an issue if apps reload often or the phone stutters.
+- **Night photos in third-party apps** (e.g. Instagram) use a single frame, so they can be noisier than with the Samsung Camera
+  app. Multi-frame processing in these apps restarted the phone (it also did on the older One UI 8 builds of this port).
 - **Game Booster+** crashes (outdated cached Galaxy Store data).
 - Sending photos/videos to a TV (media sharing) is not tested yet.
 - Some harmless SELinux denials from camera/DRK services in the log.
