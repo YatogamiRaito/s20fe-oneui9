@@ -60,17 +60,46 @@ $state = Get-State
 if (-not $state) { Fail "No phone found. Enable USB debugging (Android) or boot into OrangeFox, connect the cable and try again." }
 Say "Phone state: $state"
 
-# The 5G models (SM-G781x) are also called r8q, so check the bootloader version, which names the real
-# model in Android and in recovery. Nothing can be read in sideload mode.
-if ($state -eq 'sideload') { Fail "The phone is already in sideload mode, so its model cannot be checked. Go back to the OrangeFox main screen and run this script again." }
-$bootloader = Adb-Text shell getprop ro.boot.bootloader
-if ($bootloader -notlike 'G780G*') {
-    Fail "This phone reports bootloader '$bootloader'. Only SM-G780G is supported. Do not flash other models."
+# In sideload mode OrangeFox uses USB product id D001 (vendor 04E8 or 18D1). Windows binds it with its
+# built-in WinUSB driver, not the Samsung driver. Report what Windows sees so a failure can be told apart:
+# no device at all (cable, port, USB-C socket) or a device with a driver problem.
+function Show-UsbDiagnosis {
+    $devs = @(Get-PnpDevice -PresentOnly -ErrorAction SilentlyContinue |
+        Where-Object { $_.InstanceId -match 'VID_(04E8|18D1)' })
+    if ($devs.Count -eq 0) {
+        Write-Host "    Windows does not see the phone on USB at all: check the cable, the USB port and the plug orientation." -ForegroundColor Yellow
+        return
+    }
+    foreach ($d in $devs) { Write-Host ("    USB: {0} | {1} | {2}" -f $d.Status, $d.FriendlyName, $d.InstanceId) }
+    $sl = @($devs | Where-Object { $_.InstanceId -match 'PID_D001' })
+    if ($sl.Count -eq 0) {
+        Write-Host "    The phone is on USB but not in sideload mode (no PID_D001 device)." -ForegroundColor Yellow
+    } elseif (@($sl | Where-Object { $_.Status -ne 'OK' }).Count -gt 0) {
+        Write-Host "    Windows sees the sideload device but has no working driver for it. In Device Manager, update the" -ForegroundColor Yellow
+        Write-Host "    'SAMSUNG_Android' device with the Google USB Driver (or the generic 'WinUSB Device' / 'ADB Interface')." -ForegroundColor Yellow
+    } else {
+        Write-Host "    Windows sees the sideload device and its driver is OK; restarting the adb server." -ForegroundColor Yellow
+        $null = & $adb kill-server 2>$null; $null = & $adb start-server 2>$null
+    }
 }
-Say "Model OK: SM-G780G ($bootloader)"
+
+# The 5G models (SM-G781x) are also called r8q, so check the bootloader version, which names the real
+# model in Android and in recovery. Nothing can be read in sideload mode, so there the user confirms it.
+if ($state -eq 'sideload') {
+    Write-Host "The phone is already in sideload mode, so its model cannot be read." -ForegroundColor Yellow
+    $answer = Read-Host "Type YES if this phone is a Galaxy S20 FE SM-G780G (the 4G model, not SM-G781x)"
+    if ($answer -ne 'YES') { Fail "Not confirmed. Go back to the OrangeFox main screen and run this script again." }
+    Say "Model confirmed by the user: SM-G780G"
+} else {
+    $bootloader = Adb-Text shell getprop ro.boot.bootloader
+    if ($bootloader -notlike 'G780G*') {
+        Fail "This phone reports bootloader '$bootloader'. Only SM-G780G is supported. Do not flash other models."
+    }
+    Say "Model OK: SM-G780G ($bootloader)"
+}
 
 # 4. recovery + sideload
-if ($state -ne 'recovery') {
+if ($state -ne 'recovery' -and $state -ne 'sideload') {
     Say "Rebooting to recovery"
     & $adb reboot recovery
     $deadline = (Get-Date).AddMinutes(3)
@@ -90,13 +119,19 @@ if ($state -ne 'sideload') {
         Write-Host "Windows does not see the phone in sideload mode (adb state: '$state')." -ForegroundColor Yellow
         Write-Host "Leave the phone on the sideload screen. Unplug the USB cable and plug it in again; if that does not help," -ForegroundColor Yellow
         Write-Host "turn the USB-C plug around or use another USB port. Waiting up to 3 minutes..." -ForegroundColor Yellow
+        Show-UsbDiagnosis
         $deadline = (Get-Date).AddMinutes(3)
-        do { Start-Sleep 2; $state = Get-State } until ($state -eq 'sideload' -or (Get-Date) -gt $deadline)
+        $next = (Get-Date).AddSeconds(30)
+        do {
+            Start-Sleep 2; $state = Get-State
+            if ($state -ne 'sideload' -and (Get-Date) -gt $next) { Show-UsbDiagnosis; $next = (Get-Date).AddSeconds(30) }
+        } until ($state -eq 'sideload' -or (Get-Date) -gt $deadline)
     }
     if ($state -ne 'sideload') {
-        Fail ("Could not reach sideload mode. If OrangeFox still shows 'Starting ADB sideload feature...', reinstall the Samsung USB " +
-              "driver, reconnect the cable and run 'adb sideload <zip>' yourself. Otherwise open Menu > ADB & Sideload > swipe in " +
-              "OrangeFox and run this script again.")
+        Show-UsbDiagnosis
+        Fail ("Could not reach sideload mode. Leave OrangeFox on the 'Starting ADB sideload feature...' screen and run this " +
+              "script again once 'adb devices' lists the phone as 'sideload'. If it never does, please copy everything this " +
+              "script printed (including the 'USB:' lines) into a GitHub issue.")
     }
 }
 
