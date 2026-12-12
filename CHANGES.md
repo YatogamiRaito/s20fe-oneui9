@@ -37,6 +37,11 @@ changes are **required** just to boot and keep hardware working. Others are fixe
 | Battery information page | Shows health/cycle count without the battery authentication chip the S23 has. |
 | Adaptive refresh rate | Adds the 60/120 Hz idle timers for the S20 FE panel. |
 | Power HAL with hint sessions | Lets apps and SurfaceFlinger use performance hint sessions (smoother frames). |
+| Camera HDR switch | Adds the stock S20 FE "always apply HDR" option to UN1CA settings; the S23 camera app has no such menu item. |
+| Front camera 32 MP toggle | Shown only in 3:4, where it changes the picture size. |
+| Camera Assistant auto lens | Lets the auto lens switching option work, so the telephoto lens can stay at 3x. |
+| Now Brief (Galaxy S26 Smart suggestions + Moments) | The S23 firmware ships the "basic" Smart suggestions build without the service the One UI 9 lock screen binds to for the Now Brief card. The apps are not in the patch (Samsung binaries); see the README for where builders get them. |
+| Kernel updates app | Installs kernel-only update packages without a full ROM flash. |
 
 ## Memory and storage
 
@@ -49,8 +54,16 @@ changes are **required** just to boot and keep hardware working. Others are fixe
 | App compaction on | Off by default in the S23 firmware. |
 | SSG I/O scheduler, APEX loop mounting | Matches the kernel's storage stack; fixes Play system updates. |
 
-## Not included
-- Root. Release builds are never rooted.
+## Root
+| Change | Why |
+|---|---|
+| KernelSU Next in the kernel (legacy, manual hooks) | Root that apps only get when the user grants it in the manager. |
+| Bundled manager, allowed as a system preload | One UI skips system apps that are not in its preload allow list; a sysconfig entry allows the manager. |
+| Manager signature | The kernel accepts only the bundled manager, signed with this ROM's key; other manager builds (including newer ones that are not compatible with this kernel) are not recognised. |
+| Update check off by default | Newer managers break root on this kernel, so the manager does not offer updates. The manager is KernelSU Next v3.4.2 (commit `b810f4c6`, GPL-3.0); only this default was changed. |
+
+## Installer
+- The package checks `ro.boot.em.model` and refuses to install on anything but the SM-G780G, because it ships the 4G model's vendor software.
 
 ## Kernel
 The kernel is the [UN1CA](https://github.com/salvogiangri/UN1CA) S20 FE kernel (Linux 4.19) with many subsystems brought forward

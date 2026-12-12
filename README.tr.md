@@ -11,7 +11,7 @@ tabanlıdır ve büyük ölçüde güncellenmiş özel bir çekirdekle gelir.
 
 > [!IMPORTANT]
 > **Bu ROM kendi çekirdeği [s20fe-kernel](https://github.com/YatogamiRaito/s20fe-kernel) için hazırlandı ve yalnız onunla çalışır.**
-> Çekirdek her sürümün içinde gelir; başka bir çekirdekle (stok UN1CA, Wraith, KernelSU derlemeleri ya da başka bir 4.19 çekirdek)
+> Çekirdek her sürümün içinde gelir; başka bir çekirdekle (stok UN1CA, Wraith, başka KernelSU derlemeleri ya da başka bir 4.19 çekirdek)
 > değiştirmeyin. Sistem tarafı, diğer S20 FE çekirdeklerinde olmayan özellik ve düzeltmelere göre geliştirildi ve test edildi:
 > - **RAM Plus ve zram yeniden sıkıştırma:** yeniden sıkıştırılmış sayfaların RAM Plus takas dosyasına yazılması yalnız bu
 >   çekirdekteki bir düzeltme sayesinde güvenlidir. Başka çekirdekte takastaki uygulama belleği bozulabilir.
@@ -30,27 +30,30 @@ tabanlıdır ve büyük ölçüde güncellenmiş özel bir çekirdekle gelir.
 | **Android** | 17 (SDK 37), One UI 9 |
 | **Dil** | Çok dilli; Türkçe ilk açılışta seçilebilir |
 | **Çekirdek** | Linux 4.19.325-cip137 ve yeni sürümlerden taşınan çok sayıda bileşen |
-| **Root** | Yok |
+| **Root** | KernelSU Next, gömülü; siz izin verene kadar kapalı |
 | **Durum** | Tek bir cihazda günlük kullanılıyor. [Bilinen sorunlara](#bilinen-sorunlar) bakın |
-| **Son sürüm** | [2026.12.09-2](../../releases/latest) |
+| **Son sürüm** | [2026.12.12](../../releases/latest) |
 
 ---
 
-## 2026.12.09-2 sürümünde neler var
+## 2026.12.12 sürümünde neler var
 
-**Yenilikler ve düzeltilen hatalar**
-- **Smart View ve kablosuz DeX** yeniden görüntü veriyor (gri kalıyordu).
-- **Samsung Notes'ta belge tarama** çalışıyor: sayfa otomatik bulunup düzleştiriliyor, çökme yok.
-- **Gece fotoğrafları** yeniden S20 FE gece işlemesini kullanıyor.
-- **Diğer kamera uygulamalarında gece modu** (ör. Instagram): karanlıkta gece fotoğrafı çekmek artık telefonu yeniden başlatmıyor;
-  ön ve arka kamerada.
-- **Kapanırken nadiren görülen çekirdek paniği** düzeltildi (modem bağlantısı artık güvenli kapatılıyor).
-- **Qualcomm'dan çekirdek güvenlik düzeltmeleri:** GPU sürücüsünde ioctl boyut denetimi ve DSP (FastRPC) sürücüsünde tampon
-  örtüşme hesabı.
-- **Çekirdek:** blok katmanının, SCSI'nin, device mapper'ın ve UFS'nin büyük kısmı yeni sürümlere taşındı; EROFS v5.15 düzeyinde.
-- **6 GB modeller** stok S20 FE bellek sınırlarını kullanıyor (8 GB telefonlarda değişiklik yok).
-- **Kurulum betiği:** telefon sideload modunda görünmezse Windows'un ne gördüğünü ve ne yapılacağını yazıyor, sideload ekranından
-  devam edebiliyor ve kurulum bitince o ekrandan kendisi çıkıyor.
+**Yenilikler**
+- **KernelSU Next ile root**, çekirdeğe gömülü. Yönetici uygulaması ("KernelSU Next") hazır kurulu gelir. Siz izin verene kadar
+  root kapalıdır: yöneticide izin vermediğiniz hiçbir uygulama root alamaz.
+  - Yöneticiyi GitHub'dan ya da başka yerden **güncellemeyin**. Bu çekirdek yalnız birlikte gelen yöneticiyle çalışır; yeni
+    yöneticiler (v3.4.3 ve sonrası) uyumlu değil, root çalışmaz. Güncelleme denetimi kapalıdır; başka yönetici derlemeleri gömülü
+    olanın yerine kurulamaz.
+  - Bir modül telefonun açılmasını engellerse Samsung logosu görünürken ses kısma tuşuna birkaç kez basın: o açılışta modüller
+    devre dışı kalır, modülü kaldırabilirsiniz.
+- **Çekirdek güncellemeleri uygulaması:** yalnız çekirdek değişen güncellemeler tüm ROM'u kurmadan yeni "Kernel updates"
+  uygulamasından kurulabilir.
+- **Galaxy S26'dan Now Brief ve Akıllı öneriler.**
+- **Kamera:** UN1CA ayarları → Ek ayarlar → "Fotoğraflarda her zaman HDR uygula" anahtarı (stok S20 FE seçeneği); ön kameradaki
+  32 MP düğmesi yalnız 3:4'te, yani boyutu gerçekten değiştirdiği yerde görünür; Kamera Asistanı'nda otomatik lens geçişi kapatılabilir.
+- **Çekirdek:** blok katmanının daha büyük kısmı yeni sürümlere taşındı (block, blk-mq, loop, device mapper, SCSI); seccomp ve
+  zram güncellemeleri.
+- **Kurulum:** ROM artık SM-G780G dışındaki modellere kurulmayı reddediyor.
 
 Tüm değişiklikler ve gerekçeleri: [CHANGES.md](CHANGES.md) (İngilizce). Önceki sürümler: [Releases](../../releases).
 
@@ -138,6 +141,9 @@ Gönderim bitince betik sideload ekranından kendisi çıkar. OrangeFox günlü�
   takılıyorsa lütfen bir issue açın.
 - **Diğer uygulamalarda gece fotoğrafı** (ör. Instagram) tek kareyle çekilir, bu yüzden Samsung Kamera'dakinden daha gürültülü
   olabilir. Bu uygulamalarda çok kareli işleme telefonu yeniden başlatıyordu (bu portun eski One UI 8 sürümlerinde de oluyordu).
+- **Banka uygulamaları:** bazı banka uygulamaları (bildirilen: Yapı Kredi) bu sürümde açılmıyor. Diğerleri (ör. İş Bankası,
+  Garanti) çalışıyor.
+- **KernelSU Next yöneticisi:** birlikte gelen sürümde kalın. GitHub'dan güncellemek root'u bozar (yukarıya bakın).
 - **Game Booster+** çöküyor (Galaxy Store'un eski önbellek verisi).
 - TV'ye fotoğraf/video gönderme (medya paylaşımı) henüz denenmedi.
 - Günlükte kamera ve DRK hizmetlerinden gelen bazı zararsız SELinux kayıtları görülür.

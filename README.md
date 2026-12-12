@@ -11,7 +11,7 @@ with a heavily updated custom kernel.
 
 > [!IMPORTANT]
 > **This ROM is built for its own kernel, [s20fe-kernel](https://github.com/YatogamiRaito/s20fe-kernel), and works only with it.**
-> The kernel comes inside every release; do not replace it with another kernel (stock UN1CA, Wraith, KernelSU builds or any other
+> The kernel comes inside every release; do not replace it with another kernel (stock UN1CA, Wraith, other KernelSU builds or any other
 > 4.19 kernel). The system side was developed and tested against kernel features and fixes that other S20 FE kernels do not have:
 > - **RAM Plus with zram recompression:** recompressed pages are only safe to write to the RAM Plus swap file because of a fix in
 >   this kernel. Elsewhere this can corrupt swapped-out app memory.
@@ -29,26 +29,27 @@ with a heavily updated custom kernel.
 | **Base firmware** | G780G stock One UI (BTU) vendor; system from Galaxy S23 (SM-S911B) One UI 9 |
 | **Android** | 17 (SDK 37), One UI 9 |
 | **Kernel** | Linux 4.19.325-cip137 with large backports (see below) |
-| **Root** | Not included |
+| **Root** | KernelSU Next, built in; off until you grant it |
 | **Status** | Daily-driven on one device. See [Known issues](#known-issues) |
-| **Latest release** | [2026.12.09-2](../../releases/latest) |
+| **Latest release** | [2026.12.12](../../releases/latest) |
 
 ---
 
-## What's new in 2026.12.09-2
+## What's new in 2026.12.12
 
-**New and fixed**
-- **Smart View and wireless DeX** show the picture again (it stayed gray).
-- **Document scanning in Samsung Notes** works: the page is found automatically and flattened, no more crash.
-- **Night photos** use the S20 FE night processing again.
-- **Night mode in third-party camera apps** (e.g. Instagram): a night photo in the dark no longer restarts the phone, on the front
-  or the rear camera.
-- **Rare kernel panic while shutting down** fixed (the modem connection is now torn down safely).
-- **Kernel security fixes from Qualcomm:** GPU driver ioctl size check, and buffer overlap handling in the DSP (FastRPC) driver.
-- **Kernel:** a large part of the block layer, SCSI, device mapper and UFS brought forward; EROFS at v5.15.
-- **6 GB models** use the stock S20 FE memory limits (8 GB phones are unchanged).
-- **Installer:** explains what Windows sees when the phone does not show up in sideload mode, can continue from the sideload
-  screen, and leaves that screen by itself after the install.
+**New**
+- **Root with KernelSU Next**, built into the kernel. The manager app ("KernelSU Next") comes preinstalled. Root is off until you
+  grant it: no app gets root unless you allow it in the manager.
+  - Do **not** update the manager from GitHub or elsewhere. This kernel needs the bundled manager; newer managers (v3.4.3 and later)
+    are not compatible and root stops working. Update checks are off, and other manager builds cannot replace the bundled one.
+  - If a module stops the phone from booting, press volume down a few times while the Samsung logo is shown: modules are disabled
+    for that boot, so you can remove the module.
+- **Kernel updates app:** kernel-only updates can be installed from the new "Kernel updates" app, without flashing the whole ROM.
+- **Now Brief and Smart suggestions from the Galaxy S26.**
+- **Camera:** new switch in UN1CA settings → Extra settings → "Always apply HDR to photos" (the stock S20 FE option); the front
+  camera 32 MP toggle is shown only in 3:4, where it changes the picture size; Camera Assistant auto lens switching can be turned off.
+- **Kernel:** more of the block layer brought forward (block, blk-mq, loop, device mapper, SCSI), plus seccomp and zram updates.
+- **Installer:** the ROM now refuses to install on any model other than the SM-G780G.
 
 Full list of changes and the reasons for them: [CHANGES.md](CHANGES.md). Older releases: [Releases](../../releases).
 
@@ -76,6 +77,10 @@ Full list of changes and the reasons for them: [CHANGES.md](CHANGES.md). Older r
 | Document scanning (Samsung Notes) | ✅ | Automatic page detection and flattening |
 | Night photos | ✅ | Samsung night processing step restored |
 | Night mode in third-party camera apps (e.g. Instagram) | ✅ | Front and rear camera use a single frame |
+| Root (KernelSU Next) | ✅ | Manager preinstalled; root only for apps you allow |
+| Kernel-only updates | ✅ | "Kernel updates" app |
+| Now Brief | ✅ | From Galaxy S26 |
+| Always-on photo HDR switch | ✅ | UN1CA settings → Extra settings |
 | Gallery long exposure | ⚠️ | Experimental |
 | Game Booster+ | ❌ | See known issues |
 
@@ -99,6 +104,7 @@ forward. Android sees it as a 5.10 kernel.
 | Storage | Legacy block path | **UFS blk-mq + SSG scheduler + HPB** |
 | EROFS (system partitions) | 4.19 | **Upstream 5.15** |
 | zram | 4.19 | Recompression, multiple algorithms (6.x) |
+| Root | — | **KernelSU Next** (built in, manual hooks) |
 | Hardening | — | mseal, clang FORTIFY, init-on-alloc, KFENCE, shadow call stack |
 | Kernel image | 60 MB raw | 22 MB (gzip) |
 
@@ -180,6 +186,8 @@ then choose Reboot → System.
   tested on an 8 GB phone, so feedback from 6 GB owners is welcome: please open an issue if apps reload often or the phone stutters.
 - **Night photos in third-party apps** (e.g. Instagram) use a single frame, so they can be noisier than with the Samsung Camera
   app. Multi-frame processing in these apps restarted the phone (it also did on the older One UI 8 builds of this port).
+- **Banking apps:** some banking apps (reported: Yapı Kredi) do not open on this build. Others (e.g. İş Bankası, Garanti) work.
+- **KernelSU Next manager:** keep the bundled version. Updating it from GitHub breaks root (see above).
 - **Game Booster+** crashes (outdated cached Galaxy Store data).
 - Sending photos/videos to a TV (media sharing) is not tested yet.
 - Some harmless SELinux denials from camera/DRK services in the log.
@@ -202,6 +210,12 @@ The kernel is licensed under **GPL-2.0** and the build system under **GPL-3.0**.
   To build with this project's kernel, set `UNICA_LOCAL_KERNEL` to the `boot.img` built from the kernel repository; without it the
   UN1CA kernel release is downloaded. The S23 firmware download also needs `SOURCE_FIRMWARE_IMEI` set to the IMEI of
   an SM-S911B.
+  The Galaxy S26 Now Brief apps are Samsung binaries and are not in the patch: copy `system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk`
+  and `system/priv-app/Moments/Moments.apk` from the SM-S948B firmware `S948BXXS7BZL3` into `target/r8q/patches/nowbrief_s26/`
+  (same paths) before building.
+- **KernelSU Next manager:** the bundled APK is [KernelSU Next](https://github.com/KernelSU-Next/KernelSU-Next) manager
+  v3.4.2 (commit `b810f4c6`, GPL-3.0) with one change: the "check for updates" setting defaults to off (two constants in the
+  settings and home screens). It is re-signed with this ROM's own key, which the kernel accepts as the only manager.
 - **Kernel:** [YatogamiRaito/s20fe-kernel](https://github.com/YatogamiRaito/s20fe-kernel) (build notes in `README.r8q.md`,
   list of backported upstream commits in `BACKPORTS.tsv`)
 - What the changes do and why: [CHANGES.md](CHANGES.md)
