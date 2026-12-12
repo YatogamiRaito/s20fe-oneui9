@@ -186,7 +186,7 @@ then choose Reboot → System.
   tested on an 8 GB phone, so feedback from 6 GB owners is welcome: please open an issue if apps reload often or the phone stutters.
 - **Night photos in third-party apps** (e.g. Instagram) use a single frame, so they can be noisier than with the Samsung Camera
   app. Multi-frame processing in these apps restarted the phone (it also did on the older One UI 8 builds of this port).
-- **Banking apps:** some banking apps (reported: Yapı Kredi) do not open on this build. Others (e.g. İş Bankası, Garanti) work.
+- **Banking apps:** some banking apps may not open on this build.
 - **KernelSU Next manager:** keep the bundled version. Updating it from GitHub breaks root (see above).
 - **Game Booster+** crashes (outdated cached Galaxy Store data).
 - Sending photos/videos to a TV (media sharing) is not tested yet.

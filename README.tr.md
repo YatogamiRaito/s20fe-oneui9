@@ -141,8 +141,7 @@ Gönderim bitince betik sideload ekranından kendisi çıkar. OrangeFox günlü�
   takılıyorsa lütfen bir issue açın.
 - **Diğer uygulamalarda gece fotoğrafı** (ör. Instagram) tek kareyle çekilir, bu yüzden Samsung Kamera'dakinden daha gürültülü
   olabilir. Bu uygulamalarda çok kareli işleme telefonu yeniden başlatıyordu (bu portun eski One UI 8 sürümlerinde de oluyordu).
-- **Banka uygulamaları:** bazı banka uygulamaları (bildirilen: Yapı Kredi) bu sürümde açılmıyor. Diğerleri (ör. İş Bankası,
-  Garanti) çalışıyor.
+- **Banka uygulamaları:** bazı banka uygulamaları bu sürümde açılmayabilir.
 - **KernelSU Next yöneticisi:** birlikte gelen sürümde kalın. GitHub'dan güncellemek root'u bozar (yukarıya bakın).
 - **Game Booster+** çöküyor (Galaxy Store'un eski önbellek verisi).
 - TV'ye fotoğraf/video gönderme (medya paylaşımı) henüz denenmedi.
