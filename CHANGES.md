@@ -41,13 +41,14 @@ changes are **required** just to boot and keep hardware working. Others are fixe
 | Front camera 32 MP toggle | Shown only in 3:4, where it changes the picture size. |
 | Camera Assistant auto lens | Lets the auto lens switching option work, so the telephoto lens can stay at 3x. |
 | Now Brief (Galaxy S26 Smart suggestions + Moments) | The S23 firmware ships the "basic" Smart suggestions build without the service the One UI 9 lock screen binds to for the Now Brief card. The apps are not in the patch (Samsung binaries); see the README for where builders get them. |
-| Kernel updates app | Installs kernel-only update packages without a full ROM flash. |
+| Raito Kernel app (formerly "Kernel updates") | Installs kernel-only update packages without a full ROM flash. Source: [s20fe-updates](https://github.com/YatogamiRaito/s20fe-updates). |
 
 ## Memory and storage
 
 | Change | Why |
 |---|---|
 | Dalvik heap for 6–8 GB RAM | The vendor shipped low-RAM values. |
+| ART code target `cortex-a55` (64-bit) | The stock value `kryo300` enables no ARMv8.2 feature, so compiled app code did not use the CPU's CRC32, LSE atomics, FP16 or dot product instructions. ART has no entry for the S20 FE's Kryo 585; `cortex-a55` matches what both of its core types support. |
 | lmkd tuning from S23 | Matches the ported memory killer. 8 GB phones use the S23 values; 6 GB phones keep the stock S20 FE limits. |
 | zram lz4 + recompression | Faster app switching; Samsung RAM Plus keeps working. |
 | RAM Plus up to 12 GB | The size list was rounded down on the 8 GB S20 FE. |
@@ -57,10 +58,10 @@ changes are **required** just to boot and keep hardware working. Others are fixe
 ## Root
 | Change | Why |
 |---|---|
-| KernelSU Next in the kernel (legacy, manual hooks) | Root that apps only get when the user grants it in the manager. |
+| BakaSU (formerly ReSukiSU, a KernelSU fork) in the kernel, manual hooks | Root that apps only get when the user grants it in the manager. Replaces KernelSU Next (legacy branch), whose bundled manager the 2026.12.12 kernel rejected: its certificate is larger than the 1 KiB the upstream code accepted; the limit is now 4 KiB. |
 | Bundled manager, allowed as a system preload | One UI skips system apps that are not in its preload allow list; a sysconfig entry allows the manager. |
-| Manager signature | The kernel accepts only the bundled manager, signed with this ROM's key; other manager builds (including newer ones that are not compatible with this kernel) are not recognised. |
-| Update check off by default | Newer managers break root on this kernel, so the manager does not offer updates. The manager is KernelSU Next v3.4.2 (commit `b810f4c6`, GPL-3.0); only this default was changed. |
+| Manager signature | The kernel accepts only the bundled manager, signed with this ROM's key; other manager builds, including the official ones, are not recognised. |
+| Manager: update check off, no "unofficial" notice | The bundled manager is BakaSU v4.2.0-rc3 (35308, commit `ee6f4c6d`, GPL-3.0). Official managers cannot work with this kernel, so the manager does not offer updates and does not warn that it is not the official build. Only these two code paths were changed. |
 
 ## Installer
 - The package checks `ro.boot.em.model` and refuses to install on anything but the SM-G780G, because it ships the 4G model's vendor software.

@@ -29,21 +29,37 @@ with a heavily updated custom kernel.
 | **Base firmware** | G780G stock One UI (BTU) vendor; system from Galaxy S23 (SM-S911B) One UI 9 |
 | **Android** | 17 (SDK 37), One UI 9 |
 | **Kernel** | Linux 4.19.325-cip137 with large backports (see below) |
-| **Root** | KernelSU Next, built in; off until you grant it |
+| **Root** | BakaSU (a KernelSU fork), built in; off until you grant it |
 | **Status** | Daily-driven on one device. See [Known issues](#known-issues) |
-| **Latest release** | [2026.12.12](../../releases/latest) |
+| **Latest release** | [2026.12.13](../../releases/latest) |
 
 ---
 
-## What's new in 2026.12.12
+## What's new in 2026.12.13
 
-**New**
-- **Root with KernelSU Next**, built into the kernel. The manager app ("KernelSU Next") comes preinstalled. Root is off until you
-  grant it: no app gets root unless you allow it in the manager.
-  - Do **not** update the manager from GitHub or elsewhere. This kernel needs the bundled manager; newer managers (v3.4.3 and later)
-    are not compatible and root stops working. Update checks are off, and other manager builds cannot replace the bundled one.
+- **Root now works, with BakaSU.** In 2026.12.12 the kernel did not recognise the bundled KernelSU Next manager, so root could
+  not be granted to apps. 2026.12.13 fixes this and switches to [BakaSU](https://github.com/ReSukiSU/ReSukiSU) (formerly ReSukiSU),
+  an actively developed KernelSU fork. The manager app ("BakaSU") comes preinstalled. Root is off until you grant it: no app gets
+  root unless you allow it in the manager.
+  - Updating from 2026.12.12: the KernelSU Next app is replaced by BakaSU. Root permissions you granted are kept. Installed
+    modules stay, but not every module has been tested with BakaSU; if one misbehaves, reinstall it from BakaSU.
+  - Do **not** install a BakaSU or KernelSU manager from GitHub or elsewhere: the kernel accepts only the bundled manager, which
+    is signed with this ROM's key. Update checks are off.
   - If a module stops the phone from booting, press volume down a few times while the Samsung logo is shown: modules are disabled
     for that boot, so you can remove the module.
+- **Installer and first-boot page** now show the ROM's name and where to get support.
+- **Raito Kernel app** (formerly "Kernel updates"): new look with download progress and clearer messages, an About page, and
+  safer kernel installs (old downloads are cleared first, and the recovery checks that it installs exactly the package the app chose).
+- **Code built for the S20 FE's CPU (ARMv8.2):**
+  - Android's app runtime now compiles for the CPU's features (CRC32, LSE atomics, FP16, dot product) instead of a plain
+    ARMv8.0 target. The system framework switches on the first boot; apps switch as they are updated or optimised in the background.
+  - Kernel: CRC32/CRC32C checksums (used by f2fs, ext4 and EROFS) now use the CPU's CRC32 instructions (backported from Linux 4.20),
+    and the kernel's C and Rust code is built for the SM8250 CPU. The Rust binder now uses LSE atomic instructions.
+  - These use the hardware properly; do not expect a phone that feels much faster.
+- **Kernel log:** the kernel log buffer is now 4 MiB, so it keeps the whole boot (useful for bug reports).
+
+## What was new in 2026.12.12
+
 - **Kernel updates app:** kernel-only updates can be installed from the new "Kernel updates" app, without flashing the whole ROM.
 - **Now Brief and Smart suggestions from the Galaxy S26.**
 - **Camera:** new switch in UN1CA settings → Extra settings → "Always apply HDR to photos" (the stock S20 FE option); the front
@@ -77,7 +93,7 @@ Full list of changes and the reasons for them: [CHANGES.md](CHANGES.md). Older r
 | Document scanning (Samsung Notes) | ✅ | Automatic page detection and flattening |
 | Night photos | ✅ | Samsung night processing step restored |
 | Night mode in third-party camera apps (e.g. Instagram) | ✅ | Front and rear camera use a single frame |
-| Root (KernelSU Next) | ✅ | Manager preinstalled; root only for apps you allow |
+| Root (BakaSU) | ✅ | Manager preinstalled; root only for apps you allow |
 | Kernel-only updates | ✅ | "Kernel updates" app |
 | Now Brief | ✅ | From Galaxy S26 |
 | Always-on photo HDR switch | ✅ | UN1CA settings → Extra settings |
@@ -104,7 +120,7 @@ forward. Android sees it as a 5.10 kernel.
 | Storage | Legacy block path | **UFS blk-mq + SSG scheduler + HPB** |
 | EROFS (system partitions) | 4.19 | **Upstream 5.15** |
 | zram | 4.19 | Recompression, multiple algorithms (6.x) |
-| Root | — | **KernelSU Next** (built in, manual hooks) |
+| Root | — | **BakaSU** (KernelSU fork; built in, manual hooks) |
 | Hardening | — | mseal, clang FORTIFY, init-on-alloc, KFENCE, shadow call stack |
 | Kernel image | 60 MB raw | 22 MB (gzip) |
 
@@ -187,7 +203,7 @@ then choose Reboot → System.
 - **Night photos in third-party apps** (e.g. Instagram) use a single frame, so they can be noisier than with the Samsung Camera
   app. Multi-frame processing in these apps restarted the phone (it also did on the older One UI 8 builds of this port).
 - **Banking apps:** some banking apps may not open on this build.
-- **KernelSU Next manager:** keep the bundled version. Updating it from GitHub breaks root (see above).
+- **BakaSU manager:** keep the bundled version. The kernel does not accept other manager builds (see above).
 - **Game Booster+** crashes (outdated cached Galaxy Store data).
 - Sending photos/videos to a TV (media sharing) is not tested yet.
 - Some harmless SELinux denials from camera/DRK services in the log.
@@ -213,9 +229,10 @@ The kernel is licensed under **GPL-2.0** and the build system under **GPL-3.0**.
   The Galaxy S26 Now Brief apps are Samsung binaries and are not in the patch: copy `system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk`
   and `system/priv-app/Moments/Moments.apk` from the SM-S948B firmware `S948BXXS7BZL3` into `target/r8q/patches/nowbrief_s26/`
   (same paths) before building.
-- **KernelSU Next manager:** the bundled APK is [KernelSU Next](https://github.com/KernelSU-Next/KernelSU-Next) manager
-  v3.4.2 (commit `b810f4c6`, GPL-3.0) with one change: the "check for updates" setting defaults to off (two constants in the
-  settings and home screens). It is re-signed with this ROM's own key, which the kernel accepts as the only manager.
+- **BakaSU manager:** the bundled APK is the [BakaSU](https://github.com/ReSukiSU/ReSukiSU) manager v4.2.0-rc3 (35308,
+  commit `ee6f4c6d`, GPL-3.0), arm64 release build, with two changes in its code: the "check for updates" setting defaults to off,
+  and the "not the official manager" notice is not shown (official managers cannot work with this kernel). It is re-signed with
+  this ROM's own key, which the kernel accepts as the only manager.
 - **Kernel:** [YatogamiRaito/s20fe-kernel](https://github.com/YatogamiRaito/s20fe-kernel) (build notes in `README.r8q.md`,
   list of backported upstream commits in `BACKPORTS.tsv`)
 - What the changes do and why: [CHANGES.md](CHANGES.md)
