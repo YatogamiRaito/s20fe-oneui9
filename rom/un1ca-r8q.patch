@@ -182156,10 +182156,10 @@ index 0000000000000000000000000000000000000000..0167f2393a4430537f729d9574dc4001
 +</config>
 diff --git a/target/r8q/patches/bakasu_manager/customize.sh b/target/r8q/patches/bakasu_manager/customize.sh
 new file mode 100644
-index 0000000000000000000000000000000000000000..af57a976179e67a6c1b63689e10aec7a08d02f3a
+index 0000000000000000000000000000000000000000..f8b491c3efb99cd0177756e00497d3192d82f4fd
 --- /dev/null
 +++ b/target/r8q/patches/bakasu_manager/customize.sh
-@@ -0,0 +1,19 @@
+@@ -0,0 +1,21 @@
 +APP_DIR="system/app/BakaSU"
 +
 +LOG "- Adding /system/$APP_DIR/BakaSU.apk"
@@ -182170,8 +182170,10 @@ index 0000000000000000000000000000000000000000..af57a976179e67a6c1b63689e10aec7a
 +SET_METADATA "system" "$APP_DIR/BakaSU.apk" 0 0 644 "u:object_r:system_file:s0"
 +SET_METADATA "system" "$APP_DIR/lib" 0 0 755 "u:object_r:system_file:s0"
 +SET_METADATA "system" "$APP_DIR/lib/arm64" 0 0 755 "u:object_r:system_file:s0"
++# 0755 like the libraries the package manager extracts: the manager runs libksud.so as a program
++# (installing /data/adb/ksud, modules); with 0644 even root gets "can't execute: Permission denied".
 +for f in "$MODPATH/lib/arm64/"*.so; do
-+    SET_METADATA "system" "$APP_DIR/lib/arm64/$(basename "$f")" 0 0 644 "u:object_r:system_file:s0"
++    SET_METADATA "system" "$APP_DIR/lib/arm64/$(basename "$f")" 0 0 755 "u:object_r:system_file:s0"
 +done
 +
 +# Samsung's package manager skips system apps that are not on its preload allowlist
