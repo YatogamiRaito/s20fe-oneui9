@@ -38,39 +38,12 @@ tabanlıdır ve büyük ölçüde güncellenmiş özel bir çekirdekle gelir.
 
 ## 2026.12.13 sürümünde neler var
 
-- **Root artık çalışıyor, BakaSU ile.** 2026.12.12'de çekirdek birlikte gelen KernelSU Next yöneticisini tanımıyordu, bu yüzden
-  uygulamalara root verilemiyordu. 2026.12.13 bunu düzeltiyor ve [BakaSU](https://github.com/ReSukiSU/ReSukiSU)'ya (eski adı
-  ReSukiSU) geçiyor; BakaSU etkin olarak geliştirilen bir KernelSU çatallaması. Yönetici uygulaması ("BakaSU") hazır kurulu gelir.
-  Siz izin verene kadar root kapalıdır: yöneticide izin vermediğiniz hiçbir uygulama root alamaz.
-  - 2026.12.12'den güncelliyorsanız: KernelSU Next uygulamasının yerini BakaSU alır. Verdiğiniz root izinleri korunur. Kurulu
-    modüller yerinde kalır, ama her modül BakaSU ile denenmedi; sorun çıkaran olursa BakaSU'dan yeniden kurun.
-  - GitHub'dan ya da başka yerden BakaSU veya KernelSU yöneticisi **kurmayın**: çekirdek yalnız ROM'un anahtarıyla imzalı, birlikte
-    gelen yöneticiyi kabul eder. Güncelleme denetimi kapalıdır.
-  - Bir modül telefonun açılmasını engellerse Samsung logosu görünürken ses kısma tuşuna birkaç kez basın: o açılışta modüller
-    devre dışı kalır, modülü kaldırabilirsiniz.
-- **Kurulum ekranı ve ilk açılış sayfası** artık ROM'un adını ve destek adresini gösteriyor.
-- **Raito Kernel uygulaması** (eski adıyla "Kernel updates"): indirme ilerlemesi ve daha anlaşılır mesajlarla yeni görünüm, Hakkında
-  sayfası ve daha güvenli çekirdek kurulumu (eski indirmeler önce silinir, recovery uygulamanın seçtiği paketi kurduğunu denetler).
-- **S20 FE işlemcisi için derlenen kod (ARMv8.2):**
-  - Android'in uygulama çalışma ortamı artık sade ARMv8.0 yerine işlemcinin özellikleri (CRC32, LSE atomikleri, FP16, nokta çarpımı)
-    için derliyor. Sistem çerçevesi ilk açılışta geçer; uygulamalar güncellendikçe ya da arka planda iyileştirildikçe geçer.
-  - Çekirdek: f2fs, ext4 ve EROFS'un kullandığı CRC32/CRC32C sağlama toplamları artık işlemcinin CRC32 komutlarıyla hesaplanıyor
-    (Linux 4.20'den taşındı); çekirdeğin C ve Rust kodu SM8250 işlemcisi için derleniyor. Rust binder artık LSE atomik komutlarını kullanıyor.
-  - Bunlar donanımı doğru kullanmak içindir; telefonun belirgin şekilde hızlanmasını beklemeyin.
-- **Çekirdek günlüğü:** çekirdek günlük tamponu artık 4 MiB; açılışın tamamını tutar (hata bildirimleri için faydalı).
+- **BakaSU ile root**: root yeniden çalışıyor (2026.12.12'de çalışmıyordu); yönetici hazır kurulu.
+- **Raito Kernel uygulaması**: yeni görünüm, indirme ilerlemesi ve daha güvenli çekirdek kurulumu.
+- **S20 FE işlemcisi için derleme (ARMv8.2)**: uygulama çalışma ortamı ve çekirdek işlemcinin kendi komutlarını kullanıyor.
+- **4 MiB çekirdek günlüğü**: açılışın tamamı hata bildirimleri için saklanıyor.
 
-## 2026.12.12 sürümünde gelenler
-
-- **Çekirdek güncellemeleri uygulaması:** yalnız çekirdek değişen güncellemeler tüm ROM'u kurmadan yeni "Kernel updates"
-  uygulamasından kurulabilir.
-- **Galaxy S26'dan Now Brief ve Akıllı öneriler.**
-- **Kamera:** UN1CA ayarları → Ek ayarlar → "Fotoğraflarda her zaman HDR uygula" anahtarı (stok S20 FE seçeneği); ön kameradaki
-  32 MP düğmesi yalnız 3:4'te, yani boyutu gerçekten değiştirdiği yerde görünür; Kamera Asistanı'nda otomatik lens geçişi kapatılabilir.
-- **Çekirdek:** blok katmanının daha büyük kısmı yeni sürümlere taşındı (block, blk-mq, loop, device mapper, SCSI); seccomp ve
-  zram güncellemeleri.
-- **Kurulum:** ROM artık SM-G780G dışındaki modellere kurulmayı reddediyor.
-
-Tüm değişiklikler ve gerekçeleri: [CHANGES.md](CHANGES.md) (İngilizce). Önceki sürümler: [Releases](../../releases).
+Bütün sürümler ve her birinde ne değiştiği: **[CHANGELOG.tr.md](CHANGELOG.tr.md)**. ROM'un stok yazılımı neden değiştirdiği: [CHANGES.md](CHANGES.md) (İngilizce).
 
 ---
 
@@ -170,7 +143,10 @@ Gönderim bitince betik sideload ekranından kendisi çıkar. OrangeFox günlü�
 - **Diğer uygulamalarda gece fotoğrafı** (ör. Instagram) tek kareyle çekilir, bu yüzden Samsung Kamera'dakinden daha gürültülü
   olabilir. Bu uygulamalarda çok kareli işleme telefonu yeniden başlatıyordu (bu portun eski One UI 8 sürümlerinde de oluyordu).
 - **Banka uygulamaları:** bazı banka uygulamaları bu sürümde açılmayabilir.
-- **BakaSU yöneticisi:** birlikte gelen sürümde kalın. Çekirdek başka yönetici derlemelerini kabul etmez (yukarıya bakın).
+- **BakaSU yöneticisi:** birlikte gelen sürümde kalın. GitHub'dan ya da başka yerden BakaSU veya KernelSU yöneticisi kurmayın:
+  çekirdek yalnız ROM'un anahtarıyla imzalı, birlikte gelen yöneticiyi kabul eder. Güncelleme denetimi kapalıdır.
+- **Bir root modülü telefonun açılmasını engellerse:** Samsung logosu görünürken ses kısma tuşuna birkaç kez basın. O açılışta
+  modüller devre dışı kalır, modülü kaldırabilirsiniz.
 - **Game Booster+** çöküyor (Galaxy Store'un eski önbellek verisi).
 - TV'ye fotoğraf/video gönderme (medya paylaşımı) henüz denenmedi.
 - Günlükte kamera ve DRK hizmetlerinden gelen bazı zararsız SELinux kayıtları görülür.

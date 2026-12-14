@@ -37,37 +37,12 @@ with a heavily updated custom kernel.
 
 ## What's new in 2026.12.13
 
-- **Root now works, with BakaSU.** In 2026.12.12 the kernel did not recognise the bundled KernelSU Next manager, so root could
-  not be granted to apps. 2026.12.13 fixes this and switches to [BakaSU](https://github.com/ReSukiSU/ReSukiSU) (formerly ReSukiSU),
-  an actively developed KernelSU fork. The manager app ("BakaSU") comes preinstalled. Root is off until you grant it: no app gets
-  root unless you allow it in the manager.
-  - Updating from 2026.12.12: the KernelSU Next app is replaced by BakaSU. Root permissions you granted are kept. Installed
-    modules stay, but not every module has been tested with BakaSU; if one misbehaves, reinstall it from BakaSU.
-  - Do **not** install a BakaSU or KernelSU manager from GitHub or elsewhere: the kernel accepts only the bundled manager, which
-    is signed with this ROM's key. Update checks are off.
-  - If a module stops the phone from booting, press volume down a few times while the Samsung logo is shown: modules are disabled
-    for that boot, so you can remove the module.
-- **Installer and first-boot page** now show the ROM's name and where to get support.
-- **Raito Kernel app** (formerly "Kernel updates"): new look with download progress and clearer messages, an About page, and
-  safer kernel installs (old downloads are cleared first, and the recovery checks that it installs exactly the package the app chose).
-- **Code built for the S20 FE's CPU (ARMv8.2):**
-  - Android's app runtime now compiles for the CPU's features (CRC32, LSE atomics, FP16, dot product) instead of a plain
-    ARMv8.0 target. The system framework switches on the first boot; apps switch as they are updated or optimised in the background.
-  - Kernel: CRC32/CRC32C checksums (used by f2fs, ext4 and EROFS) now use the CPU's CRC32 instructions (backported from Linux 4.20),
-    and the kernel's C and Rust code is built for the SM8250 CPU. The Rust binder now uses LSE atomic instructions.
-  - These use the hardware properly; do not expect a phone that feels much faster.
-- **Kernel log:** the kernel log buffer is now 4 MiB, so it keeps the whole boot (useful for bug reports).
+- **Root with BakaSU**: root works again (it did not in 2026.12.12); the manager comes preinstalled.
+- **Raito Kernel app**: new look, download progress and safer kernel installs.
+- **Built for the S20 FE's CPU (ARMv8.2)**: app runtime and kernel use the CPU's own instructions.
+- **4 MiB kernel log**: the whole boot is kept for bug reports.
 
-## What was new in 2026.12.12
-
-- **Kernel updates app:** kernel-only updates can be installed from the new "Kernel updates" app, without flashing the whole ROM.
-- **Now Brief and Smart suggestions from the Galaxy S26.**
-- **Camera:** new switch in UN1CA settings → Extra settings → "Always apply HDR to photos" (the stock S20 FE option); the front
-  camera 32 MP toggle is shown only in 3:4, where it changes the picture size; Camera Assistant auto lens switching can be turned off.
-- **Kernel:** more of the block layer brought forward (block, blk-mq, loop, device mapper, SCSI), plus seccomp and zram updates.
-- **Installer:** the ROM now refuses to install on any model other than the SM-G780G.
-
-Full list of changes and the reasons for them: [CHANGES.md](CHANGES.md). Older releases: [Releases](../../releases).
+Every release and what changed in it: **[CHANGELOG.md](CHANGELOG.md)**. Why the ROM changes the stock firmware: [CHANGES.md](CHANGES.md).
 
 ---
 
@@ -213,7 +188,10 @@ then choose Reboot → System.
 - **Night photos in third-party apps** (e.g. Instagram) use a single frame, so they can be noisier than with the Samsung Camera
   app. Multi-frame processing in these apps restarted the phone (it also did on the older One UI 8 builds of this port).
 - **Banking apps:** some banking apps may not open on this build.
-- **BakaSU manager:** keep the bundled version. The kernel does not accept other manager builds (see above).
+- **BakaSU manager:** keep the bundled version. Do not install a BakaSU or KernelSU manager from GitHub or elsewhere: the kernel
+  accepts only the bundled manager, which is signed with this ROM's key. Update checks are off.
+- **A root module stops the phone from booting:** press volume down a few times while the Samsung logo is shown. Modules are
+  disabled for that boot, so you can remove the module.
 - **Game Booster+** crashes (outdated cached Galaxy Store data).
 - Sending photos/videos to a TV (media sharing) is not tested yet.
 - Some harmless SELinux denials from camera/DRK services in the log.
