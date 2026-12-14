@@ -23,3 +23,5 @@ SHA-256 checksums are listed in the release notes.
 - This recovery cannot decrypt the data partition of this ROM. That is expected; it is only used to sideload the ROM.
 - If the screen stays black after booting into recovery, press the Power button once.
 - Official alternative: [TWRP for r8q](https://twrp.me/samsung/samsunggalaxys20fe.html) also supports ADB sideload.
+- Skyward recovery works as well. `install.ps1` and every command in the install guide (`adb sideload`,
+  `adb shell twrp sideload`) work the same in Skyward and in OrangeFox.

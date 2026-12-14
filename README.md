@@ -133,20 +133,22 @@ Android 11 vendor drivers.
 | Android platform-tools (adb) | downloaded automatically by `install.ps1` from [Google](https://developer.android.com/tools/releases/platform-tools) | every install/update |
 
 ### Recovery
-The ROM is installed with ADB sideload from a TWRP-based recovery. The release includes the one it was tested with,
-**OrangeFox R12.0_3** for r8q, and a matching `vbmeta` file. Source and credits: [recovery/README.md](recovery/README.md).
+The ROM is installed with ADB sideload from the recovery. It works with **Skyward** and with **OrangeFox**: every command in
+this guide (`install.ps1`, `adb sideload`, `adb shell twrp sideload`) works the same in both, and both use the same USB ids, so
+the same driver. The release includes **OrangeFox R12.0_3** for r8q, used for the first install, and a matching `vbmeta` file.
+Source and credits: [recovery/README.md](recovery/README.md).
 
 ### Already on this ROM? Updating
 You need only the new release zip, its `.sha256` and the new `install.ps1`. **No Odin, no stock firmware, no Format Data,
 no wipe.** Your apps, files and settings are kept. This works from any earlier release of this ROM.
 1. Put the three files in one folder on the PC.
-2. Connect the phone (Android with USB debugging on, or in OrangeFox).
+2. Connect the phone (Android with USB debugging on, or in the recovery: Skyward or OrangeFox).
 3. Run `powershell -ExecutionPolicy Bypass -File install.ps1 -Zip .\<file>.zip` (see [Installer](#installer)).
 4. When it finishes, choose Reboot → System.
 
 > [!CAUTION]
-> OrangeFox's **Format Data** asks you to type `yes`. That erases everything on the phone. It is only for the first install
-> from stock or another ROM. Never use it to update.
+> **Format Data** or a data wipe in the recovery (OrangeFox asks you to type `yes`) erases everything on the phone. It is only
+> for the first install from stock or another ROM. Never use it to update.
 
 ### First-time install (from stock)
 1. **Back up everything.** This process erases the phone.
@@ -161,8 +163,9 @@ no wipe.** Your apps, files and settings are kept. This works from any earlier r
 6. Reboot to system. The first boot takes several minutes.
 
 ### Installer
-`install.ps1` downloads adb from Google if needed, checks that the connected phone is an SM-G780G, verifies the file checksum,
-reboots to recovery and sideloads the zip. It never formats or wipes anything. Put the zip and its `.sha256` next to it, then:
+`install.ps1` downloads adb from Google if needed, checks that the connected phone is a supported model, verifies the file
+checksum, reboots to recovery and sideloads the zip. It works the same with Skyward and OrangeFox and never formats or wipes
+anything. Put the zip and its `.sha256` next to it, then:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File install.ps1 -Zip .\<file>.zip
@@ -171,13 +174,14 @@ powershell -ExecutionPolicy Bypass -File install.ps1 -Zip .\<file>.zip
 The phone can be running Android (USB debugging on), be in recovery, or already be on the sideload screen (the installer then asks
 you to confirm the model).
 
-While waiting for the zip, OrangeFox shows **"Installing OTA..."**, "Running OpenRecoveryScript" and "Starting ADB sideload
-feature...". That is not an error. If Windows does not see the phone in this mode, the installer shows what Windows does see
+While waiting for the zip, Skyward shows its sideload page; OrangeFox shows **"Installing OTA..."**, "Running
+OpenRecoveryScript" and "Starting ADB sideload feature...". That is not an error. If Windows does not see the phone in this
+mode, the installer shows what Windows does see
 (lines starting with `USB:`) and what to do: unplug the cable and plug it in again (turn the USB-C plug around if needed), or fix
 the driver of the `SAMSUNG_Android` device. If it still fails, please paste the whole output into an issue.
 
-When the transfer is done, the installer leaves the sideload screen by itself. Check that the OrangeFox log ends without errors,
-then choose Reboot → System.
+When the transfer is done, check on the phone that the install ended without errors (Skyward: the result page; OrangeFox: the
+end of the log; the installer takes OrangeFox off the sideload screen by itself), then choose Reboot → System.
 
 ---
 

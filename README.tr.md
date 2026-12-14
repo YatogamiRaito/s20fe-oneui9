@@ -91,17 +91,22 @@ Bütün sürümler ve her birinde ne değiştiği: **[CHANGELOG.tr.md](CHANGELOG
 | `install.ps1`, ROM zip'i ve `.sha256` dosyası | [Releases](../../releases) | Her kurulum ve güncelleme |
 | Android platform-tools (adb) | `install.ps1` Google'dan kendisi indirir | Her kurulum ve güncelleme |
 
+ROM recovery'den ADB sideload ile kurulur. **Skyward** ve **OrangeFox** ile çalışır: bu rehberdeki her komut (`install.ps1`,
+`adb sideload`, `adb shell twrp sideload`) ikisinde de aynı şekilde çalışır; ikisi aynı USB kimliklerini, dolayısıyla aynı
+sürücüyü kullanır. İlk kurulumda kullanılan **OrangeFox R12.0_3** (r8q) ve ona uygun `vbmeta` dosyası sürümle birlikte gelir.
+Kaynak ve emeği geçenler: [recovery/README.md](recovery/README.md).
+
 ### Bu ROM zaten kurulu mu? Güncelleme
 Yalnız yeni sürümün zip'i, `.sha256` dosyası ve yeni `install.ps1` gerekir. **Odin yok, stok yazılım yok, Format Data yok,
 silme yok.** Uygulamalarınız, dosyalarınız ve ayarlarınız korunur. Bu ROM'un daha önceki her sürümünden geçilebilir.
 1. Üç dosyayı bilgisayarda aynı klasöre koyun.
-2. Telefonu bağlayın (Android açık ve USB hata ayıklama açık, ya da OrangeFox'ta).
+2. Telefonu bağlayın (Android açık ve USB hata ayıklama açık, ya da recovery'de: Skyward veya OrangeFox).
 3. `powershell -ExecutionPolicy Bypass -File install.ps1 -Zip .\<dosya>.zip` komutunu çalıştırın ([Kurulum betiği](#kurulum-betiği)).
 4. Bitince Reboot → System ile sistemi başlatın.
 
 > [!CAUTION]
-> OrangeFox'taki **Format Data** onay için `yes` yazdırır. Bu, telefondaki her şeyi siler. Yalnız stoktan ya da başka bir
-> ROM'dan ilk kurulum içindir. Güncellemek için asla kullanmayın.
+> Recovery'deki **Format Data** ya da veri silme (OrangeFox onay için `yes` yazdırır) telefondaki her şeyi siler. Yalnız
+> stoktan ya da başka bir ROM'dan ilk kurulum içindir. Güncellemek için asla kullanmayın.
 
 ### İlk kurulum (stok yazılımdan)
 1. **Her şeyi yedekleyin.** Bu işlem telefonu siler.
@@ -117,8 +122,9 @@ silme yok.** Uygulamalarınız, dosyalarınız ve ayarlarınız korunur. Bu ROM'
 6. Sistemi başlatın. İlk açılış birkaç dakika sürer.
 
 ### Kurulum betiği
-`install.ps1` gerekirse adb'yi indirir, bağlı telefonun SM-G780G olduğunu ve dosyanın sağlamasını kontrol eder, recovery'ye geçip zip'i
-yükler. Hiçbir şeyi silmez ya da biçimlendirmez. Zip'i ve `.sha256` dosyasını betikle aynı klasöre koyup çalıştırın:
+`install.ps1` gerekirse adb'yi indirir, bağlı telefonun desteklenen bir model olduğunu ve dosyanın sağlamasını kontrol eder,
+recovery'ye geçip zip'i yükler. Skyward ve OrangeFox'ta aynı şekilde çalışır; hiçbir şeyi silmez ya da biçimlendirmez. Zip'i ve
+`.sha256` dosyasını betikle aynı klasöre koyup çalıştırın:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File install.ps1 -Zip .\<dosya>.zip
@@ -126,12 +132,13 @@ powershell -ExecutionPolicy Bypass -File install.ps1 -Zip .\<dosya>.zip
 
 Telefon açık (USB hata ayıklama etkin), recovery'de ya da zaten sideload ekranında olabilir (betik bu durumda modeli onaylamanızı ister).
 
-Zip beklenirken OrangeFox **"Installing OTA..."**, "Running OpenRecoveryScript" ve "Starting ADB sideload feature..." yazar. Bu
-hata değildir. Windows telefonu bu modda görmezse betik Windows'un ne gördüğünü (`USB:` ile başlayan satırlar) ve ne yapılacağını
+Zip beklenirken Skyward kendi sideload sayfasını gösterir; OrangeFox **"Installing OTA..."**, "Running OpenRecoveryScript" ve
+"Starting ADB sideload feature..." yazar. Bu hata değildir. Windows telefonu bu modda görmezse betik Windows'un ne gördüğünü (`USB:` ile başlayan satırlar) ve ne yapılacağını
 yazar: kabloyu çıkarıp yeniden takın (gerekirse USB-C ucunu ters çevirin) ya da `SAMSUNG_Android` aygıtının sürücüsünü düzeltin.
 Yine olmazsa çıktının tamamını bir issue'ya yapıştırın.
 
-Gönderim bitince betik sideload ekranından kendisi çıkar. OrangeFox günlüğünün hatasız bittiğini kontrol edip Reboot → System seçin.
+Gönderim bitince kurulumun hatasız bittiğini telefonda kontrol edin (Skyward: sonuç sayfası; OrangeFox: günlüğün sonu; betik
+OrangeFox'u sideload ekranından kendisi çıkarır), sonra Reboot → System seçin.
 
 ---
 

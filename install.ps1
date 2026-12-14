@@ -1,12 +1,13 @@
 <#
 .SYNOPSIS
-  Installs a One UI 9 for Galaxy S20 FE (SM-G780G) release zip from Windows.
+  Installs a One UI 9 for Galaxy S20 FE (SM-G780G or SM-G781B) release zip from Windows.
 
 .DESCRIPTION
   - Downloads Google's official Android platform-tools (adb) if adb is not found.
-  - Checks that the connected phone is an SM-G780G (r8q).
+  - Checks that the connected phone is an SM-G780G or SM-G781B (r8q).
   - Verifies the zip against its .sha256 file.
-  - Reboots to recovery (OrangeFox) and sideloads the zip.
+  - Reboots to recovery and sideloads the zip. Works the same with Skyward and OrangeFox: both start
+    sideload with 'twrp sideload' and use the same USB ids.
   This script never formats, wipes or erases anything.
 
 .EXAMPLE
@@ -38,6 +39,13 @@ if (-not $adb) {
 }
 Say "Using adb: $adb"
 
+Write-Host ""
+Write-Host "Updating from an earlier release of this ROM: you need nothing else. No Odin, no stock firmware," -ForegroundColor Green
+Write-Host "no Format Data, no wipe. Your apps and files are kept. This script never formats or wipes anything." -ForegroundColor Green
+Write-Host "Format Data or a wipe in the recovery (OrangeFox asks you to type 'yes') erases the whole phone; it is only" -ForegroundColor Yellow
+Write-Host "for the first install from stock or another ROM. Do not use it to update." -ForegroundColor Yellow
+Write-Host ""
+
 # 2. zip + checksum
 $Zip = (Resolve-Path $Zip).Path
 $shaFile = "$Zip.sha256"
@@ -57,10 +65,10 @@ function Adb-Text {
 }
 function Get-State { Adb-Text get-state }
 $state = Get-State
-if (-not $state) { Fail "No phone found. Enable USB debugging (Android) or boot into OrangeFox, connect the cable and try again." }
+if (-not $state) { Fail "No phone found. Enable USB debugging (Android) or boot into the recovery (Skyward or OrangeFox), connect the cable and try again." }
 Say "Phone state: $state"
 
-# In sideload mode OrangeFox uses USB product id D001 (vendor 04E8 or 18D1). Windows binds it with its
+# In sideload mode Skyward and OrangeFox use USB product id D001 (vendor 04E8 or 18D1). Windows binds it with its
 # built-in WinUSB driver, not the Samsung driver. Report what Windows sees so a failure can be told apart:
 # no device at all (cable, port, USB-C socket) or a device with a driver problem.
 function Show-UsbDiagnosis {
@@ -83,19 +91,23 @@ function Show-UsbDiagnosis {
     }
 }
 
-# The 5G models (SM-G781x) are also called r8q, so check the bootloader version, which names the real
+# All S20 FE Snapdragon models are called r8q, so check the bootloader version, which names the real
 # model in Android and in recovery. Nothing can be read in sideload mode, so there the user confirms it.
+# Supported: SM-G780G (4G) and SM-G781B (5G, Europe). Other SM-G781 variants were not compared, so they are refused.
 if ($state -eq 'sideload') {
     Write-Host "The phone is already in sideload mode, so its model cannot be read." -ForegroundColor Yellow
-    $answer = Read-Host "Type YES if this phone is a Galaxy S20 FE SM-G780G (the 4G model, not SM-G781x)"
-    if ($answer -ne 'YES') { Fail "Not confirmed. Go back to the OrangeFox main screen and run this script again." }
-    Say "Model confirmed by the user: SM-G780G"
+    # Ask for the model name, not "yes": OrangeFox's Format Data also asks for "yes", and an update must never format.
+    $answer = (Read-Host "Type the model from the phone's label or Settings > About phone (G780G or G781B)").Trim().ToUpper() -replace '^SM-', ''
+    if ($answer -ne 'G780G' -and $answer -ne 'G781B') { Fail "Not confirmed (only G780G and G781B are supported). Go back to the recovery's main screen and run this script again." }
+    Say "Model confirmed by the user: SM-$answer"
 } else {
     $bootloader = Adb-Text shell getprop ro.boot.bootloader
-    if ($bootloader -notlike 'G780G*') {
-        Fail "This phone reports bootloader '$bootloader'. Only SM-G780G is supported. Do not flash other models."
+    if ($bootloader -like 'G780G*') { $model = 'SM-G780G' }
+    elseif ($bootloader -like 'G781B*') { $model = 'SM-G781B' }
+    else {
+        Fail "This phone reports bootloader '$bootloader'. Only SM-G780G and SM-G781B are supported. Do not flash other models."
     }
-    Say "Model OK: SM-G780G ($bootloader)"
+    Say "Model OK: $model ($bootloader)"
 }
 
 # 4. recovery + sideload
@@ -104,13 +116,38 @@ if ($state -ne 'recovery' -and $state -ne 'sideload') {
     & $adb reboot recovery
     $deadline = (Get-Date).AddMinutes(3)
     do { Start-Sleep 3; $state = Get-State } until ($state -eq 'recovery' -or (Get-Date) -gt $deadline)
-    if ($state -ne 'recovery') { Fail "Phone did not come up in recovery. Boot into OrangeFox manually and run this script again." }
+    if ($state -ne 'recovery') { Fail "Phone did not come up in recovery. Boot into the recovery (Skyward or OrangeFox) manually and run this script again." }
+}
+# Which recovery runs: Skyward has its own command, /system/bin/skyward; OrangeFox and TWRP have 'twrp'
+# and no 'skyward'. Only known while the phone is in recovery mode (adb shell is closed in sideload mode).
+$recKind = 'unknown'
+if ($state -eq 'recovery') {
+    $probe = Adb-Text shell 'if [ -x /system/bin/skyward ]; then echo skyward; elif command -v twrp >/dev/null; then echo orangefox; else echo unknown; fi'
+    if ($probe -eq 'skyward' -or $probe -eq 'orangefox') { $recKind = $probe }
 }
 if ($state -ne 'sideload') {
-    Say "Starting ADB sideload mode in OrangeFox"
-    Write-Host "    OrangeFox now shows 'Installing OTA...', 'Running OpenRecoveryScript' and 'Starting ADB sideload feature...'."
-    Write-Host "    That is normal: it is waiting for the zip from this PC. Do not cancel it and do not reboot the phone."
-    & $adb shell twrp sideload | Out-Null
+    $recName = switch ($recKind) { 'skyward' { 'Skyward' } 'orangefox' { 'OrangeFox/TWRP' } default { 'the recovery' } }
+    Say "Starting ADB sideload mode in $recName"
+    # The same command starts sideload in both recoveries. Skyward answers with an exit status: 0 accepted,
+    # 2 busy or refused (the reason is printed), 3 no answer. Skyward images older than 2026-12-12 have no
+    # 'twrp' command; there the sideload page has to be opened on the phone. Whatever the status, what
+    # decides is whether adb then sees the phone in sideload mode.
+    $twrpOut = Adb-Text shell 'twrp sideload; echo rc=$?'
+    $twrpRc = if ($twrpOut -match 'rc=(\d+)\s*$') { [int]$Matches[1] } else { -1 }
+    if ($twrpRc -eq 2) {
+        Write-Host ("    The recovery refused sideload: " + ($twrpOut -replace '\s*rc=\d+\s*$', '')) -ForegroundColor Yellow
+        Write-Host "    Finish or leave what it is doing on the phone; this script waits for sideload mode." -ForegroundColor Yellow
+    } elseif ($twrpRc -eq 127 -or $twrpOut -match 'not found') {
+        Write-Host "    This recovery has no 'twrp' command (an older Skyward). On the phone open Install > 'Run adb sideload on the computer';" -ForegroundColor Yellow
+        Write-Host "    this script waits for it." -ForegroundColor Yellow
+    } elseif ($recKind -eq 'skyward') {
+        Write-Host "    Skyward now shows its sideload page. It is waiting for the zip from this PC: do not cancel it."
+    } elseif ($recKind -eq 'orangefox') {
+        Write-Host "    OrangeFox now shows 'Installing OTA...', 'Running OpenRecoveryScript' and 'Starting ADB sideload feature...'."
+        Write-Host "    That is normal: it is waiting for the zip from this PC. Do not cancel it and do not reboot the phone."
+    } else {
+        Write-Host "    The phone should now wait for the zip from this PC. Do not cancel it."
+    }
     $deadline = (Get-Date).AddMinutes(1)
     do { Start-Sleep 2; $state = Get-State } until ($state -eq 'sideload' -or (Get-Date) -gt $deadline)
     if ($state -ne 'sideload') {
@@ -129,9 +166,9 @@ if ($state -ne 'sideload') {
     }
     if ($state -ne 'sideload') {
         Show-UsbDiagnosis
-        Fail ("Could not reach sideload mode. Leave OrangeFox on the 'Starting ADB sideload feature...' screen and run this " +
-              "script again once 'adb devices' lists the phone as 'sideload'. If it never does, please copy everything this " +
-              "script printed (including the 'USB:' lines) into a GitHub issue.")
+        Fail ("Could not reach sideload mode. Leave the recovery on its sideload screen (Skyward: Install > 'Run adb sideload on the computer'; " +
+              "OrangeFox: 'Starting ADB sideload feature...') and run this script again once 'adb devices' lists the phone " +
+              "as 'sideload'. If it never does, please copy everything this script printed (including the 'USB:' lines) into a GitHub issue.")
     }
 }
 
@@ -139,11 +176,13 @@ Say "Sending $([IO.Path]::GetFileName($Zip))"
 Write-Host "    Progress may stop around 47% with 'Total xfer: 1.00x'. That is normal: the phone keeps installing."
 & $adb sideload $Zip
 $rc = $LASTEXITCODE
-if ($rc -ne 0) { Write-Host "adb ended with code $rc. Check the OrangeFox screen before you restart the phone." -ForegroundColor Yellow }
+if ($rc -ne 0) { Write-Host "adb ended with code $rc. Check the recovery's screen before you restart the phone." -ForegroundColor Yellow }
 
 # After the transfer OrangeFox often stays on the sideload screen although the install has finished.
-# 'adb reboot recovery' from there only returns to the OrangeFox main screen; it does not start Android.
-if ($rc -eq 0) {
+# 'adb reboot recovery' from there only returns to the recovery's main screen; it does not start Android.
+# Only done when the recovery was identified as OrangeFox/TWRP, where the install has ended once the
+# transfer has. Skyward and an unidentified recovery are left alone: the result is read on the phone.
+if ($rc -eq 0 -and $recKind -eq 'orangefox') {
     $deadline = (Get-Date).AddSeconds(30)
     do { Start-Sleep 3; $state = Get-State } until ($state -ne 'sideload' -or (Get-Date) -gt $deadline)
     if ($state -eq 'sideload') {
@@ -151,5 +190,6 @@ if ($rc -eq 0) {
         $null = Adb-Text reboot recovery
     }
 }
-Say "Done. In OrangeFox, check that the install log ends without errors, then choose Reboot > System."
+Say "Done. Check on the phone that the install ended without errors (Skyward: the result page; OrangeFox: the end of"
+Write-Host "    the install log), then restart into the system (Skyward: Reboot > System; OrangeFox: Reboot > System)."
 Write-Host "    The first start after an update can take a few minutes."
