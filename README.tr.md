@@ -118,6 +118,18 @@ Tüm değişiklikler ve gerekçeleri: [CHANGES.md](CHANGES.md) (İngilizce). Ön
 | `install.ps1`, ROM zip'i ve `.sha256` dosyası | [Releases](../../releases) | Her kurulum ve güncelleme |
 | Android platform-tools (adb) | `install.ps1` Google'dan kendisi indirir | Her kurulum ve güncelleme |
 
+### Bu ROM zaten kurulu mu? Güncelleme
+Yalnız yeni sürümün zip'i, `.sha256` dosyası ve yeni `install.ps1` gerekir. **Odin yok, stok yazılım yok, Format Data yok,
+silme yok.** Uygulamalarınız, dosyalarınız ve ayarlarınız korunur. Bu ROM'un daha önceki her sürümünden geçilebilir.
+1. Üç dosyayı bilgisayarda aynı klasöre koyun.
+2. Telefonu bağlayın (Android açık ve USB hata ayıklama açık, ya da OrangeFox'ta).
+3. `powershell -ExecutionPolicy Bypass -File install.ps1 -Zip .\<dosya>.zip` komutunu çalıştırın ([Kurulum betiği](#kurulum-betiği)).
+4. Bitince Reboot → System ile sistemi başlatın.
+
+> [!CAUTION]
+> OrangeFox'taki **Format Data** onay için `yes` yazdırır. Bu, telefondaki her şeyi siler. Yalnız stoktan ya da başka bir
+> ROM'dan ilk kurulum içindir. Güncellemek için asla kullanmayın.
+
 ### İlk kurulum (stok yazılımdan)
 1. **Her şeyi yedekleyin.** Bu işlem telefonu siler.
    Telefon Android 13 stok yazılımında olmalı (önyükleyici `G780GXXU3DVK5` ya da daha yeni); değilse önce güncelleyin.
@@ -126,13 +138,10 @@ Tüm değişiklikler ve gerekçeleri: [CHANGES.md](CHANGES.md) (İngilizce). Ön
 3. İndirme modunda Odin'i açın, "Auto Reboot" işaretini kaldırın. `OrangeFox-R12.0_3-Unofficial-r8q.tar` dosyasını **AP**,
    `vbmeta_disabled_G780G.tar` dosyasını **USERDATA** alanına koyup Start'a basın. Ardından Ses Açma + Güç tuşlarıyla doğrudan
    recovery'ye girin (önce stok Android açılırsa özel recovery'nin yerine kendi recovery'sini yazar).
-4. Recovery'de **Wipe → Format Data** yapın. Şifreleme nedeniyle gereklidir ve telefondaki her şeyi siler. **Yalnız bir kez**, stoktan ya
+4. Recovery'de **Wipe → Format Data** yapın ve `yes` yazın. Şifreleme nedeniyle gereklidir ve telefondaki her şeyi siler. **Yalnız bir kez**, stoktan ya
    da başka bir ROM'dan gelirken yapılır.
 5. Kurulum betiğini çalıştırın (aşağıda). İlerlemenin %47 civarında "Total xfer: 1.00x" yazısıyla bitmesi normaldir.
 6. Sistemi başlatın. İlk açılış birkaç dakika sürer.
-
-### Güncelleme
-Kurulum betiğini yeni sürümün zip'iyle çalıştırın. Verileriniz bu ROM'da kaldığınız sürece korunur. **Güncellerken Format Data yapmayın.**
 
 ### Kurulum betiği
 `install.ps1` gerekirse adb'yi indirir, bağlı telefonun SM-G780G olduğunu ve dosyanın sağlamasını kontrol eder, recovery'ye geçip zip'i

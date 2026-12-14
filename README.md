@@ -161,6 +161,18 @@ Android 11 vendor drivers.
 The ROM is installed with ADB sideload from a TWRP-based recovery. The release includes the one it was tested with,
 **OrangeFox R12.0_3** for r8q, and a matching `vbmeta` file. Source and credits: [recovery/README.md](recovery/README.md).
 
+### Already on this ROM? Updating
+You need only the new release zip, its `.sha256` and the new `install.ps1`. **No Odin, no stock firmware, no Format Data,
+no wipe.** Your apps, files and settings are kept. This works from any earlier release of this ROM.
+1. Put the three files in one folder on the PC.
+2. Connect the phone (Android with USB debugging on, or in OrangeFox).
+3. Run `powershell -ExecutionPolicy Bypass -File install.ps1 -Zip .\<file>.zip` (see [Installer](#installer)).
+4. When it finishes, choose Reboot → System.
+
+> [!CAUTION]
+> OrangeFox's **Format Data** asks you to type `yes`. That erases everything on the phone. It is only for the first install
+> from stock or another ROM. Never use it to update.
+
 ### First-time install (from stock)
 1. **Back up everything.** This process erases the phone.
    The phone must already be on Android 13 stock firmware (bootloader `G780GXXU3DVK5` or newer); update it first if it is not.
@@ -168,12 +180,10 @@ The ROM is installed with ADB sideload from a TWRP-based recovery. The release i
 3. In download mode, open Odin, untick "Auto Reboot", put `OrangeFox-R12.0_3-Unofficial-r8q.tar` in **AP** and
    `vbmeta_disabled_G780G.tar` in **USERDATA**, and press Start. Then hold Volume Up + Power to boot straight into recovery
    (if stock Android boots first, it replaces the custom recovery).
-4. In recovery: **Wipe → Format Data** (only this once, when coming from stock or another ROM, because of encryption).
+4. In recovery: **Wipe → Format Data** and type `yes` (only this once, when coming from stock or another ROM, because of
+   encryption; it erases everything).
 5. Run the installer (see below). The progress stops around 47% with "Total xfer: 1.00x" — that is normal.
 6. Reboot to system. The first boot takes several minutes.
-
-### Updating
-Run the installer with the new release zip. Your data is kept as long as you stay on this ROM. **Do not format data when updating.**
 
 ### Installer
 `install.ps1` downloads adb from Google if needed, checks that the connected phone is an SM-G780G, verifies the file checksum,
