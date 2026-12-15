@@ -205,7 +205,6 @@ end of the log; the installer takes OrangeFox off the sideload screen by itself)
   disabled for that boot, so you can remove the module.
 - **Play Integrity:** an unlocked phone passes only basic integrity; device integrity needs the locked bootloader's attestation.
 - **Zygisk:** modules that load a GKI kernel module (e.g. YukiZygisk) cannot work on this 4.19 kernel; Zygisk Next works.
-- **SM-G781B:** not yet confirmed by an SM-G781B owner; please report calls, sound, NFC and 5G.
 - **Game Booster+** crashes (outdated cached Galaxy Store data).
 - Sending photos/videos to a TV (media sharing) is not tested yet.
 - Some harmless SELinux denials from camera/DRK services in the log.

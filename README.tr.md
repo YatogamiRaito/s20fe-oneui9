@@ -163,7 +163,6 @@ OrangeFox'u sideload ekranından kendisi çıkarır), sonra Reboot → System se
   modüller devre dışı kalır, modülü kaldırabilirsiniz.
 - **Play Integrity:** kilidi açık telefon yalnız temel bütünlüğü geçer; cihaz bütünlüğü kilitli önyükleyici onayı ister.
 - **Zygisk:** GKI çekirdek modülü yükleyen modüller (ör. YukiZygisk) bu 4.19 çekirdekte çalışamaz; Zygisk Next çalışır.
-- **SM-G781B:** henüz bir SM-G781B sahibi tarafından doğrulanmadı; lütfen arama, ses, NFC ve 5G sonucunu bildirin.
 - **Game Booster+** çöküyor (Galaxy Store'un eski önbellek verisi).
 - TV'ye fotoğraf/video gönderme (medya paylaşımı) henüz denenmedi.
 - Günlükte kamera ve DRK hizmetlerinden gelen bazı zararsız SELinux kayıtları görülür.
