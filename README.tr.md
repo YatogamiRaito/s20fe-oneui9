@@ -96,8 +96,8 @@ Bütün sürümler ve değişiklikleri: **[CHANGELOG.tr.md](CHANGELOG.tr.md)**.
 ROM recovery'den ADB sideload ile kurulur. **Skyward** ve **OrangeFox** ile çalışır: bu rehberdeki her komut (`install.ps1`,
 `adb sideload`, `adb shell twrp sideload`) ikisinde de aynı şekilde çalışır; ikisi aynı USB kimliklerini, dolayısıyla aynı
 sürücüyü kullanır. Projenin recovery'si **Skyward**'dır (güvenle denemek için salt okunur imajı da var). **OrangeFox R12.0_3**
-de aynı şekilde çalışır ve ilk kurulumdaki tek seferlik Format Data için kullanılır (Skyward'ın Format Data'sı bu telefonda henüz
-denenmedi). İlk kurulum için `vbmeta` dosyaları da sürümle gelir. OrangeFox kullanıyorsanız değiştirmeniz gerekmez.
+de aynı şekilde çalışır ve ilk kurulumdaki tek seferlik Format Data için kullanılır (Skyward bu telefonda henüz Format Data yapmaz:
+ROM'un veri bölümü metadata şifrelemesi kullanır, Skyward bunu güvenle yeniden kuramadığı için reddeder). İlk kurulum için `vbmeta` dosyaları da sürümle gelir. OrangeFox kullanıyorsanız değiştirmeniz gerekmez.
 Kaynak ve emeği geçenler: [recovery/README.md](recovery/README.md).
 
 ### Bu ROM zaten kurulu mu? Güncelleme

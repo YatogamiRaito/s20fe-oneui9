@@ -1,7 +1,8 @@
 # Recovery for r8q: OrangeFox and Skyward
 
 The ROM is installed with ADB sideload from a recovery. **Skyward** is this project's recovery. **OrangeFox** is used once,
-for the Format Data of the first install from stock, because Skyward's Format Data has not been tested on this phone yet.
+for the Format Data of the first install from stock: this ROM's data partition uses metadata encryption, which Skyward cannot
+rebuild safely yet, so Skyward refuses Format Data on this phone.
 `install.ps1` and every command in the install guide (`adb sideload`, `adb shell twrp sideload`) work the same in both, and both
 use the same USB ids, so the same driver. If you already use OrangeFox, you do not have to switch. Skyward also has its own
 releases: [YatogamiRaito/skyward](https://github.com/YatogamiRaito/skyward/releases).

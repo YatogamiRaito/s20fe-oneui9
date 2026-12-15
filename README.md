@@ -136,7 +136,7 @@ Android 11 vendor drivers.
 
 ### Recovery
 The ROM is installed with ADB sideload from the recovery. **Skyward** is this project's recovery; **OrangeFox** works the same
-and is used once, for the Format Data of the first install (Skyward's Format Data has not been tested on this phone yet). Every command in
+and is used once, for the Format Data of the first install (Skyward does not offer Format Data on this phone yet: this ROM's data partition uses metadata encryption, which Skyward cannot rebuild safely, so it refuses). Every command in
 this guide (`install.ps1`, `adb sideload`, `adb shell twrp sideload`) works the same in both, and both use the same USB ids, so
 the same driver. The release includes **Skyward** (also as a read-only image for trying it safely), **OrangeFox R12.0_3** and
 the `vbmeta` files for the first install. Already on OrangeFox? You do not have to switch: updates work the same.
