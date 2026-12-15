@@ -203,7 +203,6 @@ end of the log; the installer takes OrangeFox off the sideload screen by itself)
   accepts only the bundled manager, which is signed with this ROM's key. Update checks are off.
 - **A root module stops the phone from booting:** press volume down a few times while the Samsung logo is shown. Modules are
   disabled for that boot, so you can remove the module.
-- **Play Integrity:** an unlocked phone passes only basic integrity; device integrity needs the locked bootloader's attestation.
 - **Zygisk:** modules that load a GKI kernel module (e.g. YukiZygisk) cannot work on this 4.19 kernel; Zygisk Next works.
 - **Game Booster+** crashes (outdated cached Galaxy Store data).
 - Sending photos/videos to a TV (media sharing) is not tested yet.

@@ -161,7 +161,6 @@ OrangeFox'u sideload ekranından kendisi çıkarır), sonra Reboot → System se
   çekirdek yalnız ROM'un anahtarıyla imzalı, birlikte gelen yöneticiyi kabul eder. Güncelleme denetimi kapalıdır.
 - **Bir root modülü telefonun açılmasını engellerse:** Samsung logosu görünürken ses kısma tuşuna birkaç kez basın. O açılışta
   modüller devre dışı kalır, modülü kaldırabilirsiniz.
-- **Play Integrity:** kilidi açık telefon yalnız temel bütünlüğü geçer; cihaz bütünlüğü kilitli önyükleyici onayı ister.
 - **Zygisk:** GKI çekirdek modülü yükleyen modüller (ör. YukiZygisk) bu 4.19 çekirdekte çalışamaz; Zygisk Next çalışır.
 - **Game Booster+** çöküyor (Galaxy Store'un eski önbellek verisi).
 - TV'ye fotoğraf/video gönderme (medya paylaşımı) henüz denenmedi.
