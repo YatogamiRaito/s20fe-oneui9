@@ -90,28 +90,26 @@ Bütün sürümler ve değişiklikleri: **[CHANGELOG.tr.md](CHANGELOG.tr.md)**.
 | Windows bilgisayar ve USB-C kablo | | Her zaman |
 | Samsung USB sürücüsü | [developer.samsung.com/android-usb-driver](https://developer.samsung.com/android-usb-driver) (resmî) | İlk kurulum |
 | Odin3 | Samsung yayınlamıyor, birçok sitede var; indirdiğiniz dosyanın sağlama toplamını kontrol edin | Yalnız ilk kurulum |
-| Recovery ve vbmeta `.tar` dosyaları (Skyward; ilk kurulumdaki Format Data için OrangeFox) | [Releases](../../releases) | Yalnız ilk kurulum |
+| Recovery (Skyward) ve vbmeta `.tar.md5` dosyaları | [Releases](../../releases) | Yalnız ilk kurulum |
 | `install.ps1`, ROM zip'i ve `.sha256` dosyası | [Releases](../../releases) | Her kurulum ve güncelleme |
 | Android platform-tools (adb) | `install.ps1` Google'dan kendisi indirir | Her kurulum ve güncelleme |
 
-ROM recovery'den ADB sideload ile kurulur. **Skyward** ve **OrangeFox** ile çalışır: bu rehberdeki her komut (`install.ps1`,
-`adb sideload`, `adb shell twrp sideload`) ikisinde de aynı şekilde çalışır; ikisi aynı USB kimliklerini, dolayısıyla aynı
-sürücüyü kullanır. Projenin recovery'si **Skyward**'dır (güvenle denemek için salt okunur imajı da var). **OrangeFox R12.0_3**
-de aynı şekilde çalışır ve ilk kurulumdaki tek seferlik Format Data için kullanılır (Skyward bu telefonda henüz Format Data yapmaz:
-ROM'un veri bölümü metadata şifrelemesi kullanır, Skyward bunu güvenle yeniden kuramadığı için reddeder). İlk kurulum için `vbmeta` dosyaları da sürümle gelir. OrangeFox kullanıyorsanız değiştirmeniz gerekmez.
+ROM recovery'den ADB sideload ile kurulur. Sürümle birlikte projenin recovery'si **Skyward** (güvenle denemek için salt okunur
+imajıyla) ve ilk kurulum için `vbmeta` dosyaları gelir. Bu rehberdeki her komut (`install.ps1`, `adb sideload`,
+`adb shell twrp sideload`) OrangeFox ve TWRP'de de çalışır; bunlardan birini kullanıyorsanız değiştirmeniz gerekmez.
 Kaynak ve emeği geçenler: [recovery/README.md](recovery/README.md).
 
 ### Bu ROM zaten kurulu mu? Güncelleme
 Yalnız yeni sürümün zip'i, `.sha256` dosyası ve yeni `install.ps1` gerekir. **Odin yok, stok yazılım yok, Format Data yok,
 silme yok.** Uygulamalarınız, dosyalarınız ve ayarlarınız korunur. Bu ROM'un daha önceki her sürümünden geçilebilir.
 1. Üç dosyayı bilgisayarda aynı klasöre koyun.
-2. Telefonu bağlayın (Android açık ve USB hata ayıklama açık, ya da recovery'de: Skyward veya OrangeFox).
+2. Telefonu bağlayın (Android açık ve USB hata ayıklama açık, ya da recovery'de).
 3. `powershell -ExecutionPolicy Bypass -File install.ps1 -Zip .\<dosya>.zip` komutunu çalıştırın ([Kurulum betiği](#kurulum-betiği)).
 4. Bitince Reboot → System ile sistemi başlatın.
 
 > [!CAUTION]
-> Recovery'deki **Format Data** ya da veri silme (OrangeFox onay için `yes` yazdırır) telefondaki her şeyi siler. Yalnız
-> stoktan ya da başka bir ROM'dan ilk kurulum içindir. Güncellemek için asla kullanmayın.
+> Recovery'deki **fabrika ayarı / Format Data** (Skyward: Wipe → Factory reset) telefondaki her şeyi siler. Yalnız stoktan ya da
+> başka bir ROM'dan ilk kurulum içindir. Güncellemek için asla kullanmayın.
 
 ### İlk kurulum (stok yazılımdan)
 1. **Her şeyi yedekleyin.** Bu işlem telefonu siler.
@@ -119,16 +117,16 @@ silme yok.** Uygulamalarınız, dosyalarınız ve ayarlarınız korunur. Bu ROM'
    yeni); değilse önce güncelleyin.
 2. Bootloader kilidini açın: Geliştirici seçenekleri → OEM kilidi açma; sonra indirme (download) modunda Ses Açma tuşuna uzun basın.
    Telefon sıfırlanır.
-3. İndirme modunda Odin'i açın, "Auto Reboot" işaretini kaldırın. `OrangeFox-R12.0_3-Unofficial-r8q.tar` dosyasını **AP**,
-   `vbmeta_disabled_G780G.tar` dosyasını **USERDATA** alanına koyup Start'a basın. Ardından Ses Açma + Güç tuşlarıyla doğrudan
-   recovery'ye girin (önce stok Android açılırsa özel recovery'nin yerine kendi recovery'sini yazar). SM-G781B'de
-   `vbmeta-disabled-SM-G781B.tar.md5` dosyasını kullanın.
-4. OrangeFox'ta **Wipe → Format Data** yapın ve `yes` yazın. Şifreleme nedeniyle gereklidir ve telefondaki her şeyi siler. **Yalnız bir kez**, stoktan ya
-   da başka bir ROM'dan gelirken yapılır.
+3. İndirme modunda Odin'i açın, "Auto Reboot" işaretini kaldırın. `Skyward-r8q-…-AP.tar.md5` dosyasını **AP**'ye, modelinizin
+   vbmeta dosyasını (`vbmeta-disabled-SM-G780G.tar.md5` ya da `vbmeta-disabled-SM-G781B.tar.md5`) **USERDATA**'ya koyup Start'a
+   basın. Odin PASS deyince Ses Kısma + Güç ile ekran kapanana kadar basılı tutun, hemen ardından USB kablosu takılıyken Ses Açma +
+   Güç'e Skyward görünene kadar basın (önce stok Android açılırsa özel recovery'nin yerine kendi recovery'sini yazar).
+4. Skyward'da **Wipe → Factory reset → Keep nothing** seçin ve kaydırarak onaylayın. Şifreleme nedeniyle **yalnız bir kez**,
+   stoktan ya da başka bir ROM'dan gelirken gerekir ve her şeyi siler. Skyward'ın fabrika ayarı bu telefonda bu sürümle yeni
+   ve bu sürümden önce bir S20 FE'de çalıştırılmadı (önceki sürümlerde bu adım OrangeFox ile yapılıyordu). Hata verip durursa sistemi başlatmayın: ekranda yazanı not edip
+   bir issue açın.
 5. Kurulum betiğini çalıştırın (aşağıda). İlerlemenin %47 civarında "Total xfer: 1.00x" yazısıyla bitmesi normaldir.
 6. Sistemi başlatın. İlk açılış birkaç dakika sürer.
-7. İsteğe bağlı, önerilir: sonraki güncellemeler için Skyward'a geçin. İndirme modunda yalnız **AP**'ye `Skyward-r8q-…-AP.tar.md5`
-   koyun (bu sefer vbmeta yok) ve Start'a basın. Verileriniz korunur.
 
 ### Kurulum betiği
 `install.ps1` gerekirse adb'yi indirir, bağlı telefonun desteklenen bir model olduğunu ve dosyanın sağlamasını kontrol eder,

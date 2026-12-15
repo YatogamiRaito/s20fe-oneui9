@@ -33,6 +33,10 @@ _15 Aralık 2026 · çekirdek [`83f57f4d1a94`](https://github.com/YatogamiRaito/
   doğru görünür); çekirdek güncellemeleri iki modele de geliyor; 16 yeni dil; test kanalı düğmesi gizli (logoya uzun basın) ve
   onay istiyor.
 - **64-bit CAS servisi:** vendor'un 32-bit servisi yerine AOSP AIDL CAS.
+- **Recovery: OrangeFox yerine Skyward.** Sürüm ilk kurulum için [Skyward](https://github.com/YatogamiRaito/skyward) ile gelir (Rust ile
+  yazılmış bir recovery, AGPL-3.0), fabrika ayarı dahil (Wipe → Factory reset → Keep nothing); bu sürümün çekirdeğiyle açılır, USB
+  ya da Wi-Fi üzerinden sideload yapar, çalışırken EFS/IMEI, önyükleyici ve modem bölümlerini salt okunur tutar. Fabrika ayarı bu
+  telefonda yeni ve bu sürümden önce bir S20 FE'de çalıştırılmadı. OrangeFox ya da TWRP kullanıyorsanız değiştirmeniz gerekmez, güncellemeler aynı şekilde çalışır.
 - **Kurulum betiği:** aktarım başarısız olursa "Done" demek yerine hatayla durur; Skyward ve OrangeFox recovery'lerinde aynı şekilde çalışıyor; başta güncellemenin Odin, stok yazılım ya da Format Data gerektirmediğini yazıyor; sideload ekranındaki
   onayda "YES" yerine model adı soruluyor.
 

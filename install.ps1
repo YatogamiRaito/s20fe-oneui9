@@ -42,7 +42,7 @@ Say "Using adb: $adb"
 Write-Host ""
 Write-Host "Updating from an earlier release of this ROM: you need nothing else. No Odin, no stock firmware," -ForegroundColor Green
 Write-Host "no Format Data, no wipe. Your apps and files are kept. This script never formats or wipes anything." -ForegroundColor Green
-Write-Host "Format Data or a wipe in the recovery (OrangeFox asks you to type 'yes') erases the whole phone; it is only" -ForegroundColor Yellow
+Write-Host "A factory reset / Format Data in the recovery (Skyward: Wipe > Factory reset) erases the whole phone; it is only" -ForegroundColor Yellow
 Write-Host "for the first install from stock or another ROM. Do not use it to update." -ForegroundColor Yellow
 Write-Host ""
 

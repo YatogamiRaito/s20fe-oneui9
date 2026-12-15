@@ -34,6 +34,10 @@ _15 December 2026 · kernel [`83f57f4d1a94`](https://github.com/YatogamiRaito/s2
   shown as one); kernel updates for both models; 16 more languages; the test channel switch is hidden (long-press the logo)
   and asks for confirmation.
 - **64-bit CAS service** instead of the vendor's 32-bit one (AOSP AIDL CAS).
+- **Recovery: Skyward replaces OrangeFox.** The release ships [Skyward](https://github.com/YatogamiRaito/skyward) (a Rust recovery,
+  AGPL-3.0) for the first install, including the factory reset (Wipe → Factory reset → Keep nothing); it boots this release's
+  kernel, sideloads over USB or Wi-Fi and keeps the EFS/IMEI, bootloader and modem partitions read-only while it runs. Its factory
+  reset is new on this phone and was not run on an S20 FE before this release. Already on OrangeFox or TWRP: no need to switch, updates work the same.
 - **Installer:** stops with an error instead of saying "Done" when the transfer fails; works the same with the Skyward and OrangeFox recoveries; says on start that updating needs no Odin, stock firmware or Format Data; the sideload-screen confirmation asks
   for the model name instead of "YES".
 

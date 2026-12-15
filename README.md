@@ -131,28 +131,26 @@ Android 11 vendor drivers.
 | Windows PC + USB-C cable | — | everything |
 | Samsung USB driver for Windows | [developer.samsung.com/android-usb-driver](https://developer.samsung.com/android-usb-driver) (official) | first install |
 | Odin3 (Samsung's download-mode flasher) | not published by Samsung; widely mirrored, check the checksum of what you download | first install only |
-| Recovery + vbmeta `.tar` (Skyward; OrangeFox for the first install's Format Data) | this project's [Releases](../../releases), see [Recovery](#recovery) | first install only |
+| Recovery (Skyward) + vbmeta `.tar.md5` | this project's [Releases](../../releases), see [Recovery](#recovery) | first install only |
 | `install.ps1` + the release zip and its `.sha256` | [Releases](../../releases) | every install/update |
 | Android platform-tools (adb) | downloaded automatically by `install.ps1` from [Google](https://developer.android.com/tools/releases/platform-tools) | every install/update |
 
 ### Recovery
-The ROM is installed with ADB sideload from the recovery. **Skyward** is this project's recovery; **OrangeFox** works the same
-and is used once, for the Format Data of the first install (Skyward does not offer Format Data on this phone yet: this ROM's data partition uses metadata encryption, which Skyward cannot rebuild safely, so it refuses). Every command in
-this guide (`install.ps1`, `adb sideload`, `adb shell twrp sideload`) works the same in both, and both use the same USB ids, so
-the same driver. The release includes **Skyward** (also as a read-only image for trying it safely), **OrangeFox R12.0_3** and
-the `vbmeta` files for the first install. Already on OrangeFox? You do not have to switch: updates work the same.
-Source and credits: [recovery/README.md](recovery/README.md).
+The ROM is installed with ADB sideload from the recovery. The release ships **Skyward**, this project's recovery (also as a
+read-only image for trying it safely), and the `vbmeta` files for the first install. Every command in this guide
+(`install.ps1`, `adb sideload`, `adb shell twrp sideload`) also works in OrangeFox and TWRP, so if you already use one of them
+you do not have to switch. Source and credits: [recovery/README.md](recovery/README.md).
 
 ### Already on this ROM? Updating
 You need only the new release zip, its `.sha256` and the new `install.ps1`. **No Odin, no stock firmware, no Format Data,
 no wipe.** Your apps, files and settings are kept. This works from any earlier release of this ROM.
 1. Put the three files in one folder on the PC.
-2. Connect the phone (Android with USB debugging on, or in the recovery: Skyward or OrangeFox).
+2. Connect the phone (Android with USB debugging on, or in the recovery).
 3. Run `powershell -ExecutionPolicy Bypass -File install.ps1 -Zip .\<file>.zip` (see [Installer](#installer)).
 4. When it finishes, choose Reboot → System.
 
 > [!CAUTION]
-> **Format Data** or a data wipe in the recovery (OrangeFox asks you to type `yes`) erases everything on the phone. It is only
+> A **factory reset / Format Data** in the recovery (Skyward: Wipe → Factory reset) erases everything on the phone. It is only
 > for the first install from stock or another ROM. Never use it to update.
 
 ### First-time install (from stock)
@@ -160,15 +158,16 @@ no wipe.** Your apps, files and settings are kept. This works from any earlier r
    The phone must already be on Android 13 stock firmware (bootloader `G780GXXU3DVK5` or newer on the SM-G780G, `G781BXXU4GVK6`
    or newer on the SM-G781B); update it first if it is not.
 2. Unlock the bootloader: Developer options → OEM unlocking, then in download mode long-press Volume Up. The phone resets.
-3. In download mode, open Odin, untick "Auto Reboot", put `OrangeFox-R12.0_3-Unofficial-r8q.tar` in **AP** and
-   `vbmeta_disabled_G780G.tar` in **USERDATA**, and press Start. Then hold Volume Up + Power to boot straight into recovery
-   (if stock Android boots first, it replaces the custom recovery). On the SM-G781B use `vbmeta-disabled-SM-G781B.tar.md5`.
-4. In OrangeFox: **Wipe → Format Data** and type `yes` (only this once, when coming from stock or another ROM, because of
-   encryption; it erases everything).
+3. In download mode, open Odin, untick "Auto Reboot", put `Skyward-r8q-…-AP.tar.md5` in **AP** and the vbmeta file of your
+   model (`vbmeta-disabled-SM-G780G.tar.md5` or `vbmeta-disabled-SM-G781B.tar.md5`) in **USERDATA**, and press Start. When
+   Odin says PASS, hold Volume Down + Power until the screen goes off, then at once hold Volume Up + Power with the USB cable
+   connected until Skyward appears (if stock Android boots first, it replaces the custom recovery).
+4. In Skyward: **Wipe → Factory reset → Keep nothing**, then slide to confirm. This is needed only this once, when coming from
+   stock or another ROM, because of encryption; it erases everything. Skyward's factory reset is new on this phone in this
+   release and was not run on an S20 FE before it (earlier releases used OrangeFox for this step). If it stops with an error, do not start the system: note what the
+   screen says and open an issue.
 5. Run the installer (see below). The progress stops around 47% with "Total xfer: 1.00x" — that is normal.
 6. Reboot to system. The first boot takes several minutes.
-7. Optional, recommended: switch to Skyward for later updates. In download mode, put `Skyward-r8q-…-AP.tar.md5` in **AP** only
-   (no vbmeta this time) and press Start. Your data is kept.
 
 ### Installer
 `install.ps1` downloads adb from Google if needed, checks that the connected phone is a supported model, verifies the file
@@ -219,7 +218,9 @@ end of the log; the installer takes OrangeFox off the sideload screen by itself)
 - The Linux kernel community, [CIP](https://www.cip-project.org/) and the [Android Common Kernel](https://android.googlesource.com/kernel/common/)
 - Samsung for the original firmware and kernel sources
 - [SuSFS](https://gitlab.com/simonpunk/susfs4ksu) by simonpunk; its port to this kernel started from pull request #1 by Neko-k8 (Shiroyura)
-- [OrangeFox Recovery](https://orangefox.download/) and [TWRP](https://twrp.me/)
+- [Skyward](https://github.com/kirklin/skyward) by kirklin and contributors — the recovery this ROM ships, ported to the S20 FE in
+  [YatogamiRaito/skyward](https://github.com/YatogamiRaito/skyward)
+- [OrangeFox Recovery](https://orangefox.download/) (r8q build by R0Xofficial) and [TWRP](https://twrp.me/), used by earlier releases
 
 ## License and source code
 
