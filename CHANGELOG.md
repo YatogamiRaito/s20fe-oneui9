@@ -4,6 +4,43 @@ Every release of Raito ROM for the Galaxy S20 FE, newest first. Downloads and ch
 Updating from any earlier release keeps your data: see [Updating](README.md#already-on-this-rom-updating).
 Why the ROM changes the stock firmware at all: [CHANGES.md](CHANGES.md). Türkçe: [CHANGELOG.tr.md](CHANGELOG.tr.md).
 
+## 2026.12.15
+
+_15 December 2026 · kernel [`83f57f4d1a94`](https://github.com/YatogamiRaito/s20fe-kernel/commit/83f57f4d1a94)_
+
+### Added
+- **SuSFS 2.4.0 in the kernel.** With BakaSU it can hide root, the BakaSU mounts and changed files from the apps
+  you choose. Nothing changes until you install the SuSFS module ([susfs4ksu](https://gitlab.com/simonpunk/susfs4ksu)
+  `gki-android12-5.10`, v2.4.0, attached to the release); other SuSFS versions do not match this kernel. Based on pull
+  request #1 by [Neko-k8](https://github.com/Neko-k8) (commits by Shiroyura, authorship kept).
+- **Kernel parts SuSFS hooks into, brought up to newer Linux:** reading folders (5.8), finding files by path (5.12),
+  starting programs (5.9) and file information with mount IDs (`statx`, up to 6.8). Programs whose `#!` line is longer
+  than 127 characters now start.
+- **Galaxy S20 FE 5G (SM-G781B) support.** One ROM and one kernel for both models. On the SM-G781B the ROM uses that model's
+  NFC chip (Samsung), sound tuning, camera tuning and IPA firmware, and the kernel includes its NFC and secure-element drivers.
+  Other SM-G781 variants (U, W, N, …) were not compared and are refused by the installer.
+- **Performance profile** in the Raito Kernel app: **Cool** (default) or **Aggressive**, where the CPU stays at full
+  speed up to 42 °C and then steps down (2.27 GHz, 1.75 GHz at 45 °C, 1.52 GHz at 47 °C). Changing it restarts the phone.
+- **GPU: 750 MHz top level** above Qualcomm's 670 MHz on chips whose stock maximum is 587 or 670 MHz, at the stock top voltage
+  level (no undervolting). Weaker chips (525 MHz maximum) are unchanged.
+
+### Changed
+- **Smoother when warm:** between 38 and 45 °C the CPU limit is 2.17 GHz instead of 1.75 GHz and the GPU limit 490 MHz instead
+  of 441 MHz (heavy-load apps: 400 instead of 305 MHz); per-app limits start at 40 °C instead of 38 °C.
+- **ARMv8.2 for apps already installed:** once after updating, apps are recompiled for the CPU's features the next time the
+  phone charges with the screen off (2026.12.13 switched only newly compiled code).
+- **Blur effects are off by default** (turn them on in UN1CA Settings).
+- **Raito Kernel app 2.1.9:** system check and health check cards; the model is read from the bootloader (an SM-G781B is
+  shown as one); kernel updates for both models; 16 more languages; the test channel switch is hidden (long-press the logo)
+  and asks for confirmation.
+- **64-bit CAS service** instead of the vendor's 32-bit one (AOSP AIDL CAS).
+- **Installer:** stops with an error instead of saying "Done" when the transfer fails; works the same with the Skyward and OrangeFox recoveries; says on start that updating needs no Odin, stock firmware or Format Data; the sideload-screen confirmation asks
+  for the model name instead of "YES".
+
+### Fixed
+- **Raito Kernel app could not update itself** (2.1.2–2.1.5): the install failed after the download.
+- **UN1CA Settings closed** instead of asking to restart when a switch that needs a restart (Vulkan renderer, blur, …) was used.
+
 ## 2026.12.13
 
 _13 December 2026 · kernel [`59a10e2721a7`](https://github.com/YatogamiRaito/s20fe-kernel/commit/59a10e2721a7)_

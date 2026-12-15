@@ -1,6 +1,6 @@
 **English** | [Türkçe](README.tr.md)
 
-# One UI 9 (Android 17) for Galaxy S20 FE — Snapdragon (SM-G780G, r8q)
+# One UI 9 (Android 17) for Galaxy S20 FE — Snapdragon (SM-G780G, SM-G781B, r8q)
 
 An unofficial One UI 9 / Android 17 build for the **Snapdragon** Galaxy S20 FE, based on [UN1CA](https://github.com/salvogiangri/UN1CA),
 with a heavily updated custom kernel.
@@ -24,23 +24,24 @@ with a heavily updated custom kernel.
 
 | | |
 |---|---|
-| **Supported model** | **SM-G780G** (S20 FE, Snapdragon 865, codename `r8q`) — the only tested model |
-| **Not supported** | SM-G780F (Exynos), SM-G781x (5G). Different hardware/firmware; do not flash |
+| **Supported models** | **SM-G780G** (S20 FE, Snapdragon 865, codename `r8q`) and **SM-G781B** (S20 FE 5G, same board); one ROM and one kernel for both |
+| **Not supported** | SM-G780F (Exynos) and the other SM-G781 variants (SM-G781U, U1, W, N, V, 0). Different hardware/firmware; do not flash. The installer refuses them |
 | **Base firmware** | G780G stock One UI (BTU) vendor; system from Galaxy S23 (SM-S911B) One UI 9 |
 | **Android** | 17 (SDK 37), One UI 9 |
 | **Kernel** | Linux 4.19.325-cip137 with large backports (see below) |
 | **Root** | BakaSU (a KernelSU fork), built in; off until you grant it |
 | **Status** | Daily-driven on one device. See [Known issues](#known-issues) |
-| **Latest release** | [2026.12.13](../../releases/latest) |
+| **Latest release** | [2026.12.15](../../releases/latest) |
 
 ---
 
-## What's new in 2026.12.13
+## What's new in 2026.12.15
 
-- **Root with BakaSU**: root works again (it did not in 2026.12.12); the manager comes preinstalled.
-- **Raito Kernel app**: new look, download progress and safer kernel installs.
-- **Built for the S20 FE's CPU (ARMv8.2)**: app runtime and kernel use the CPU's own instructions.
-- **4 MiB kernel log**: the whole boot is kept for bug reports.
+- **S20 FE 5G (SM-G781B) support**: one ROM and kernel for both models.
+- **SuSFS 2.4.0** in the kernel: hide root from the apps you choose (with the SuSFS module).
+- **Performance profile**: Cool or Aggressive, in the Raito Kernel app.
+- **GPU up to 750 MHz** and higher CPU/GPU limits when the phone is warm.
+- **Apps recompiled for ARMv8.2** once after updating.
 
 Every release and what changed in it: **[CHANGELOG.md](CHANGELOG.md)**. Why the ROM changes the stock firmware: [CHANGES.md](CHANGES.md).
 
@@ -69,7 +70,8 @@ Every release and what changed in it: **[CHANGELOG.md](CHANGELOG.md)**. Why the 
 | Night photos | ✅ | Samsung night processing step restored |
 | Night mode in third-party camera apps (e.g. Instagram) | ✅ | Front and rear camera use a single frame |
 | Root (BakaSU) | ✅ | Manager preinstalled; root only for apps you allow |
-| Kernel-only updates | ✅ | "Kernel updates" app |
+| SuSFS (hide root from chosen apps) | ✅ | Kernel side built in; install the SuSFS module v2.4.0 from the release |
+| Kernel-only updates | ✅ | "Raito Kernel" app |
 | Now Brief | ✅ | From Galaxy S26 |
 | Always-on photo HDR switch | ✅ | UN1CA settings → Extra settings |
 | Gallery long exposure | ⚠️ | Experimental |
@@ -128,14 +130,15 @@ Android 11 vendor drivers.
 | Windows PC + USB-C cable | — | everything |
 | Samsung USB driver for Windows | [developer.samsung.com/android-usb-driver](https://developer.samsung.com/android-usb-driver) (official) | first install |
 | Odin3 (Samsung's download-mode flasher) | not published by Samsung; widely mirrored, check the checksum of what you download | first install only |
-| OrangeFox recovery + vbmeta `.tar` | this project's [Releases](../../releases), see [Recovery](#recovery) | first install only |
+| Recovery + vbmeta `.tar` (OrangeFox or Skyward, both shipped) | this project's [Releases](../../releases), see [Recovery](#recovery) | first install only |
 | `install.ps1` + the release zip and its `.sha256` | [Releases](../../releases) | every install/update |
 | Android platform-tools (adb) | downloaded automatically by `install.ps1` from [Google](https://developer.android.com/tools/releases/platform-tools) | every install/update |
 
 ### Recovery
 The ROM is installed with ADB sideload from the recovery. It works with **Skyward** and with **OrangeFox**: every command in
 this guide (`install.ps1`, `adb sideload`, `adb shell twrp sideload`) works the same in both, and both use the same USB ids, so
-the same driver. The release includes **OrangeFox R12.0_3** for r8q, used for the first install, and a matching `vbmeta` file.
+the same driver. The release includes **OrangeFox R12.0_3** and **Skyward** (also as a read-only image for trying it safely)
+for r8q, and a matching `vbmeta` file for the first install.
 Source and credits: [recovery/README.md](recovery/README.md).
 
 ### Already on this ROM? Updating
@@ -152,7 +155,8 @@ no wipe.** Your apps, files and settings are kept. This works from any earlier r
 
 ### First-time install (from stock)
 1. **Back up everything.** This process erases the phone.
-   The phone must already be on Android 13 stock firmware (bootloader `G780GXXU3DVK5` or newer); update it first if it is not.
+   The phone must already be on Android 13 stock firmware (bootloader `G780GXXU3DVK5` or newer on the SM-G780G, `G781BXXU4GVK6`
+   or newer on the SM-G781B); update it first if it is not.
 2. Unlock the bootloader: Developer options → OEM unlocking, then in download mode long-press Volume Up. The phone resets.
 3. In download mode, open Odin, untick "Auto Reboot", put `OrangeFox-R12.0_3-Unofficial-r8q.tar` in **AP** and
    `vbmeta_disabled_G780G.tar` in **USERDATA**, and press Start. Then hold Volume Up + Power to boot straight into recovery
@@ -196,6 +200,9 @@ end of the log; the installer takes OrangeFox off the sideload screen by itself)
   accepts only the bundled manager, which is signed with this ROM's key. Update checks are off.
 - **A root module stops the phone from booting:** press volume down a few times while the Samsung logo is shown. Modules are
   disabled for that boot, so you can remove the module.
+- **Play Integrity:** an unlocked phone passes only basic integrity; device integrity needs the locked bootloader's attestation.
+- **Zygisk:** modules that load a GKI kernel module (e.g. YukiZygisk) cannot work on this 4.19 kernel; Zygisk Next works.
+- **SM-G781B:** not yet confirmed by an SM-G781B owner; please report calls, sound, NFC and 5G.
 - **Game Booster+** crashes (outdated cached Galaxy Store data).
 - Sending photos/videos to a TV (media sharing) is not tested yet.
 - Some harmless SELinux denials from camera/DRK services in the log.
@@ -207,6 +214,7 @@ end of the log; the installer takes OrangeFox off the sideload screen by itself)
 - [UN1CA](https://github.com/salvogiangri/UN1CA) by salvogiangri and contributors — the ROM build system this is based on
 - The Linux kernel community, [CIP](https://www.cip-project.org/) and the [Android Common Kernel](https://android.googlesource.com/kernel/common/)
 - Samsung for the original firmware and kernel sources
+- [SuSFS](https://gitlab.com/simonpunk/susfs4ksu) by simonpunk; its port to this kernel started from pull request #1 by Neko-k8 (Shiroyura)
 - [OrangeFox Recovery](https://orangefox.download/) and [TWRP](https://twrp.me/)
 
 ## License and source code

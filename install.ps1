@@ -11,7 +11,7 @@
   This script never formats, wipes or erases anything.
 
 .EXAMPLE
-  powershell -ExecutionPolicy Bypass -File install.ps1 -Zip .\S20FE-OneUI9-2026.12.07.zip
+  powershell -ExecutionPolicy Bypass -File install.ps1 -Zip .\S20FE-OneUI9-2026.12.15.zip
 #>
 param(
     [Parameter(Mandatory = $true)][string]$Zip
@@ -174,9 +174,23 @@ if ($state -ne 'sideload') {
 
 Say "Sending $([IO.Path]::GetFileName($Zip))"
 Write-Host "    Progress may stop around 47% with 'Total xfer: 1.00x'. That is normal: the phone keeps installing."
+$sendStart = Get-Date
 & $adb sideload $Zip
 $rc = $LASTEXITCODE
-if ($rc -ne 0) { Write-Host "adb ended with code $rc. Check the recovery's screen before you restart the phone." -ForegroundColor Yellow }
+$sendSeconds = ((Get-Date) - $sendStart).TotalSeconds
+$zipBytes = (Get-Item $Zip).Length
+# A failed transfer must never end with "Done": the phone could then be restarted with a half-written system.
+if ($rc -ne 0) {
+    Fail ("The transfer did not finish (adb exit code $rc). Do not restart into the system. Stay in the recovery, " +
+          "check its screen for an error, put it back on its sideload screen and run this script again.")
+}
+# adb can also end with code 0 although almost nothing was sent (for example when the recovery left sideload mode).
+# Even over a fast cable a full ROM takes minutes, so a few seconds means the zip did not go through.
+if ($zipBytes -gt 1GB -and $sendSeconds -lt 30) {
+    Fail ("The transfer ended after $([int]$sendSeconds) seconds, too quickly for a $([math]::Round($zipBytes / 1GB, 1)) GB zip; " +
+          "it most likely did not go through. Do not restart into the system. Put the recovery back on its sideload " +
+          "screen and run this script again.")
+}
 
 # After the transfer OrangeFox often stays on the sideload screen although the install has finished.
 # 'adb reboot recovery' from there only returns to the recovery's main screen; it does not start Android.

@@ -4,6 +4,42 @@ Galaxy S20 FE için Raito ROM'un bütün sürümleri, en yenisi üstte. İndirme
 Önceki herhangi bir sürümden güncellemek verilerinizi korur: [Güncelleme](README.tr.md#bu-rom-zaten-kurulu-mu-güncelleme).
 ROM'un stok yazılımı neden değiştirdiği: [CHANGES.md](CHANGES.md) (İngilizce). English: [CHANGELOG.md](CHANGELOG.md).
 
+## 2026.12.15
+
+_15 Aralık 2026 · çekirdek [`83f57f4d1a94`](https://github.com/YatogamiRaito/s20fe-kernel/commit/83f57f4d1a94)_
+
+### Eklenenler
+- **Çekirdekte SuSFS 2.4.0.** BakaSU ile root'u, BakaSU bağlamalarını ve değişen dosyaları seçtiğiniz uygulamalardan
+  gizleyebilir. SuSFS modülünü kurana kadar hiçbir şey değişmez ([susfs4ksu](https://gitlab.com/simonpunk/susfs4ksu)
+  `gki-android12-5.10`, v2.4.0, sürüme ekli); başka SuSFS sürümleri bu çekirdekle uyuşmaz. [Neko-k8](https://github.com/Neko-k8)'in
+  1 numaralı PR'ına dayanır (commit'ler Shiroyura'nın, yazarlık korundu).
+- **SuSFS'in bağlandığı çekirdek bölümleri yeni Linux'a taşındı:** klasör okuma (5.8), yolla dosya bulma (5.12), program
+  başlatma (5.9) ve bağlama kimlikli dosya bilgisi (`statx`, 6.8'e kadar). `#!` satırı 127 karakterden uzun programlar artık açılıyor.
+- **Galaxy S20 FE 5G (SM-G781B) desteği.** İki model için tek ROM ve tek çekirdek. SM-G781B'de ROM o modelin NFC çipini (Samsung),
+  ses ayarını, kamera ayarını ve IPA yazılımını kullanır; çekirdekte NFC ve güvenli öğe sürücüleri vardır. Diğer SM-G781 türleri
+  (U, W, N, …) karşılaştırılmadı, kurulum betiği reddeder.
+- **Performans profili** (Raito Kernel uygulaması): **Serin** (varsayılan) ya da **Agresif**; Agresif'te işlemci 42 °C'ye
+  kadar tam hızda kalır, sonra kademeli düşer (2,27 GHz; 45 °C'de 1,75 GHz; 47 °C'de 1,52 GHz). Değiştirmek telefonu yeniden başlatır.
+- **GPU: 750 MHz üst seviye**, stok tavanı 587 ya da 670 MHz olan çiplerde Qualcomm'un 670 MHz'inin üstünde, stok en üst gerilim
+  seviyesiyle (gerilim düşürme yok). Zayıf çipler (525 MHz tavan) değişmedi.
+
+### Değişenler
+- **Isınınca daha akıcı:** 38–45 °C arasında işlemci tavanı 1,75 yerine 2,17 GHz, GPU tavanı 441 yerine 490 MHz (ağır yük
+  uygulamaları: 305 yerine 400 MHz); uygulamaya özel sınırlar 38 yerine 40 °C'de başlıyor.
+- **Kurulu uygulamalar için ARMv8.2:** güncellemeden sonra bir kez, telefon ekran kapalıyken şarj olurken uygulamalar işlemcinin
+  özellikleri için yeniden derlenir (2026.12.13 yalnız yeni derlenen kodu geçirmişti).
+- **Bulanıklık efektleri varsayılan olarak kapalı** (UN1CA Ayarları'ndan açılabilir).
+- **Raito Kernel uygulaması 2.1.9:** sistem kontrolü ve sağlık denetimi kartları; model önyükleyiciden okunuyor (SM-G781B
+  doğru görünür); çekirdek güncellemeleri iki modele de geliyor; 16 yeni dil; test kanalı düğmesi gizli (logoya uzun basın) ve
+  onay istiyor.
+- **64-bit CAS servisi:** vendor'un 32-bit servisi yerine AOSP AIDL CAS.
+- **Kurulum betiği:** aktarım başarısız olursa "Done" demek yerine hatayla durur; Skyward ve OrangeFox recovery'lerinde aynı şekilde çalışıyor; başta güncellemenin Odin, stok yazılım ya da Format Data gerektirmediğini yazıyor; sideload ekranındaki
+  onayda "YES" yerine model adı soruluyor.
+
+### Düzeltilenler
+- **Raito Kernel uygulaması kendini güncelleyemiyordu** (2.1.2–2.1.5): indirmeden sonra kurulum başarısız oluyordu.
+- **UN1CA Ayarları**, yeniden başlatma isteyen bir anahtar (Vulkan, bulanıklık, …) kullanılınca yeniden başlatmayı sormak yerine kapanıyordu.
+
 ## 2026.12.13
 
 _13 Aralık 2026 · çekirdek [`59a10e2721a7`](https://github.com/YatogamiRaito/s20fe-kernel/commit/59a10e2721a7)_

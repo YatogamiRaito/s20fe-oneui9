@@ -64,7 +64,10 @@ changes are **required** just to boot and keep hardware working. Others are fixe
 | Manager: update check off, no "unofficial" notice | The bundled manager is BakaSU v4.2.0-rc3 (35308, commit `ee6f4c6d`, GPL-3.0). Official managers cannot work with this kernel, so the manager does not offer updates and does not warn that it is not the official build. Only these two code paths were changed. |
 
 ## Installer
-- The package checks `ro.boot.em.model` and refuses to install on anything but the SM-G780G, because it ships the 4G model's vendor software.
+- The package checks `ro.boot.em.model` and refuses to install on anything but the SM-G780G and the SM-G781B. It ships the
+  SM-G780G vendor software; on an SM-G781B that model's own audio calibration, camera tuning and IPA firmware (from stock
+  G781BXXSIHYJ1) are bind-mounted over the G780G files at early boot, and the kernel carries the SM-G781B's Samsung LSI NFC/eSE
+  drivers.
 
 ## Kernel
 The kernel is the [UN1CA](https://github.com/salvogiangri/UN1CA) S20 FE kernel (Linux 4.19) with many subsystems brought forward

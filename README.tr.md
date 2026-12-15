@@ -1,6 +1,6 @@
 [English](README.md) | **Türkçe**
 
-# Galaxy S20 FE Snapdragon (SM-G780G, r8q) için One UI 9 (Android 17)
+# Galaxy S20 FE Snapdragon (SM-G780G, SM-G781B, r8q) için One UI 9 (Android 17)
 
 **Snapdragon** işlemcili Galaxy S20 FE için resmî olmayan One UI 9 / Android 17 sürümü. [UN1CA](https://github.com/salvogiangri/UN1CA)
 tabanlıdır ve büyük ölçüde güncellenmiş özel bir çekirdekle gelir.
@@ -24,26 +24,27 @@ tabanlıdır ve büyük ölçüde güncellenmiş özel bir çekirdekle gelir.
 
 | | |
 |---|---|
-| **Desteklenen model** | **SM-G780G** (S20 FE, Snapdragon 865, kod adı `r8q`); denenen tek model |
-| **Desteklenmeyen** | SM-G780F (Exynos) ve SM-G781x (5G). Donanım ve yazılımları farklıdır, kurmayın |
+| **Desteklenen modeller** | **SM-G780G** (S20 FE, Snapdragon 865, kod adı `r8q`) ve **SM-G781B** (S20 FE 5G, aynı kart); ikisi için tek ROM ve tek çekirdek |
+| **Desteklenmeyen** | SM-G780F (Exynos) ve diğer SM-G781 türevleri (SM-G781U, U1, W, N, V, 0). Donanım ve yazılımları farklıdır, kurmayın; kurulum betiği bunları reddeder |
 | **Temel yazılım** | Vendor: G780G stok One UI (BTU); sistem: Galaxy S23 (SM-S911B) One UI 9 |
 | **Android** | 17 (SDK 37), One UI 9 |
 | **Dil** | Çok dilli; Türkçe ilk açılışta seçilebilir |
 | **Çekirdek** | Linux 4.19.325-cip137 ve yeni sürümlerden taşınan çok sayıda bileşen |
 | **Root** | BakaSU (KernelSU tabanlı), gömülü; siz izin verene kadar kapalı |
 | **Durum** | Tek bir cihazda günlük kullanılıyor. [Bilinen sorunlara](#bilinen-sorunlar) bakın |
-| **Son sürüm** | [2026.12.13](../../releases/latest) |
+| **Son sürüm** | [2026.12.15](../../releases/latest) |
 
 ---
 
-## 2026.12.13 sürümünde neler var
+## 2026.12.15 sürümünde neler var
 
-- **BakaSU ile root**: root yeniden çalışıyor (2026.12.12'de çalışmıyordu); yönetici hazır kurulu.
-- **Raito Kernel uygulaması**: yeni görünüm, indirme ilerlemesi ve daha güvenli çekirdek kurulumu.
-- **S20 FE işlemcisi için derleme (ARMv8.2)**: uygulama çalışma ortamı ve çekirdek işlemcinin kendi komutlarını kullanıyor.
-- **4 MiB çekirdek günlüğü**: açılışın tamamı hata bildirimleri için saklanıyor.
+- **S20 FE 5G (SM-G781B) desteği**: iki model için tek ROM ve çekirdek.
+- **Çekirdekte SuSFS 2.4.0**: root'u seçtiğiniz uygulamalardan gizleme (SuSFS modülüyle).
+- **Performans profili**: Raito Kernel uygulamasında Serin ya da Agresif.
+- **750 MHz'e kadar GPU** ve telefon ılıkken daha yüksek işlemci/GPU tavanları.
+- **Uygulamalar ARMv8.2 için** güncellemeden sonra bir kez yeniden derleniyor.
 
-Bütün sürümler ve her birinde ne değiştiği: **[CHANGELOG.tr.md](CHANGELOG.tr.md)**. ROM'un stok yazılımı neden değiştirdiği: [CHANGES.md](CHANGES.md) (İngilizce).
+Bütün sürümler ve değişiklikleri: **[CHANGELOG.tr.md](CHANGELOG.tr.md)**.
 
 ---
 
@@ -68,7 +69,8 @@ Bütün sürümler ve her birinde ne değiştiği: **[CHANGELOG.tr.md](CHANGELOG
 | Gece fotoğrafı | ✅ | Samsung gece işleme adımı geri geldi |
 | Diğer kamera uygulamalarında gece modu (ör. Instagram) | ✅ | Ön ve arka kamera tek kare kullanır |
 | Root (BakaSU) | ✅ | Yönetici hazır kurulu; root yalnız izin verdiğiniz uygulamalara |
-| Yalnız çekirdek güncellemeleri | ✅ | "Kernel updates" uygulaması |
+| SuSFS (root'u seçili uygulamalardan gizleme) | ✅ | Çekirdek tarafı hazır; sürümdeki SuSFS modülü v2.4.0'ı kurun |
+| Yalnız çekirdek güncellemeleri | ✅ | "Raito Kernel" uygulaması |
 | Now Brief | ✅ | Galaxy S26'dan |
 | Fotoğraflarda her zaman HDR anahtarı | ✅ | UN1CA ayarları → Ek ayarlar |
 | Galeri uzun pozlama | ⚠️ | Deneysel |
@@ -87,13 +89,14 @@ Bütün sürümler ve her birinde ne değiştiği: **[CHANGELOG.tr.md](CHANGELOG
 | Windows bilgisayar ve USB-C kablo | | Her zaman |
 | Samsung USB sürücüsü | [developer.samsung.com/android-usb-driver](https://developer.samsung.com/android-usb-driver) (resmî) | İlk kurulum |
 | Odin3 | Samsung yayınlamıyor, birçok sitede var; indirdiğiniz dosyanın sağlama toplamını kontrol edin | Yalnız ilk kurulum |
-| OrangeFox recovery ve vbmeta `.tar` dosyaları | [Releases](../../releases) | Yalnız ilk kurulum |
+| Recovery ve vbmeta `.tar` dosyaları (OrangeFox ya da Skyward, ikisi de sürümle gelir) | [Releases](../../releases) | Yalnız ilk kurulum |
 | `install.ps1`, ROM zip'i ve `.sha256` dosyası | [Releases](../../releases) | Her kurulum ve güncelleme |
 | Android platform-tools (adb) | `install.ps1` Google'dan kendisi indirir | Her kurulum ve güncelleme |
 
 ROM recovery'den ADB sideload ile kurulur. **Skyward** ve **OrangeFox** ile çalışır: bu rehberdeki her komut (`install.ps1`,
 `adb sideload`, `adb shell twrp sideload`) ikisinde de aynı şekilde çalışır; ikisi aynı USB kimliklerini, dolayısıyla aynı
-sürücüyü kullanır. İlk kurulumda kullanılan **OrangeFox R12.0_3** (r8q) ve ona uygun `vbmeta` dosyası sürümle birlikte gelir.
+sürücüyü kullanır. Sürümle birlikte r8q için **OrangeFox R12.0_3** ve **Skyward** (güvenle denemek için salt okunur imajıyla
+birlikte) ile ilk kurulum için uygun `vbmeta` dosyası gelir.
 Kaynak ve emeği geçenler: [recovery/README.md](recovery/README.md).
 
 ### Bu ROM zaten kurulu mu? Güncelleme
@@ -110,7 +113,8 @@ silme yok.** Uygulamalarınız, dosyalarınız ve ayarlarınız korunur. Bu ROM'
 
 ### İlk kurulum (stok yazılımdan)
 1. **Her şeyi yedekleyin.** Bu işlem telefonu siler.
-   Telefon Android 13 stok yazılımında olmalı (önyükleyici `G780GXXU3DVK5` ya da daha yeni); değilse önce güncelleyin.
+   Telefon Android 13 stok yazılımında olmalı (önyükleyici SM-G780G'de `G780GXXU3DVK5`, SM-G781B'de `G781BXXU4GVK6` ya da daha
+   yeni); değilse önce güncelleyin.
 2. Bootloader kilidini açın: Geliştirici seçenekleri → OEM kilidi açma; sonra indirme (download) modunda Ses Açma tuşuna uzun basın.
    Telefon sıfırlanır.
 3. İndirme modunda Odin'i açın, "Auto Reboot" işaretini kaldırın. `OrangeFox-R12.0_3-Unofficial-r8q.tar` dosyasını **AP**,
@@ -154,6 +158,9 @@ OrangeFox'u sideload ekranından kendisi çıkarır), sonra Reboot → System se
   çekirdek yalnız ROM'un anahtarıyla imzalı, birlikte gelen yöneticiyi kabul eder. Güncelleme denetimi kapalıdır.
 - **Bir root modülü telefonun açılmasını engellerse:** Samsung logosu görünürken ses kısma tuşuna birkaç kez basın. O açılışta
   modüller devre dışı kalır, modülü kaldırabilirsiniz.
+- **Play Integrity:** kilidi açık telefon yalnız temel bütünlüğü geçer; cihaz bütünlüğü kilitli önyükleyici onayı ister.
+- **Zygisk:** GKI çekirdek modülü yükleyen modüller (ör. YukiZygisk) bu 4.19 çekirdekte çalışamaz; Zygisk Next çalışır.
+- **SM-G781B:** henüz bir SM-G781B sahibi tarafından doğrulanmadı; lütfen arama, ses, NFC ve 5G sonucunu bildirin.
 - **Game Booster+** çöküyor (Galaxy Store'un eski önbellek verisi).
 - TV'ye fotoğraf/video gönderme (medya paylaşımı) henüz denenmedi.
 - Günlükte kamera ve DRK hizmetlerinden gelen bazı zararsız SELinux kayıtları görülür.
