@@ -130,15 +130,16 @@ Android 11 vendor drivers.
 | Windows PC + USB-C cable | — | everything |
 | Samsung USB driver for Windows | [developer.samsung.com/android-usb-driver](https://developer.samsung.com/android-usb-driver) (official) | first install |
 | Odin3 (Samsung's download-mode flasher) | not published by Samsung; widely mirrored, check the checksum of what you download | first install only |
-| Recovery + vbmeta `.tar` (OrangeFox or Skyward, both shipped) | this project's [Releases](../../releases), see [Recovery](#recovery) | first install only |
+| Recovery + vbmeta `.tar` (Skyward; OrangeFox for the first install's Format Data) | this project's [Releases](../../releases), see [Recovery](#recovery) | first install only |
 | `install.ps1` + the release zip and its `.sha256` | [Releases](../../releases) | every install/update |
 | Android platform-tools (adb) | downloaded automatically by `install.ps1` from [Google](https://developer.android.com/tools/releases/platform-tools) | every install/update |
 
 ### Recovery
-The ROM is installed with ADB sideload from the recovery. It works with **Skyward** and with **OrangeFox**: every command in
+The ROM is installed with ADB sideload from the recovery. **Skyward** is this project's recovery; **OrangeFox** works the same
+and is used once, for the Format Data of the first install (Skyward's Format Data has not been tested on this phone yet). Every command in
 this guide (`install.ps1`, `adb sideload`, `adb shell twrp sideload`) works the same in both, and both use the same USB ids, so
-the same driver. The release includes **OrangeFox R12.0_3** and **Skyward** (also as a read-only image for trying it safely)
-for r8q, and a matching `vbmeta` file for the first install.
+the same driver. The release includes **Skyward** (also as a read-only image for trying it safely), **OrangeFox R12.0_3** and
+the `vbmeta` files for the first install. Already on OrangeFox? You do not have to switch: updates work the same.
 Source and credits: [recovery/README.md](recovery/README.md).
 
 ### Already on this ROM? Updating
@@ -160,11 +161,13 @@ no wipe.** Your apps, files and settings are kept. This works from any earlier r
 2. Unlock the bootloader: Developer options → OEM unlocking, then in download mode long-press Volume Up. The phone resets.
 3. In download mode, open Odin, untick "Auto Reboot", put `OrangeFox-R12.0_3-Unofficial-r8q.tar` in **AP** and
    `vbmeta_disabled_G780G.tar` in **USERDATA**, and press Start. Then hold Volume Up + Power to boot straight into recovery
-   (if stock Android boots first, it replaces the custom recovery).
-4. In recovery: **Wipe → Format Data** and type `yes` (only this once, when coming from stock or another ROM, because of
+   (if stock Android boots first, it replaces the custom recovery). On the SM-G781B use `vbmeta-disabled-SM-G781B.tar.md5`.
+4. In OrangeFox: **Wipe → Format Data** and type `yes` (only this once, when coming from stock or another ROM, because of
    encryption; it erases everything).
 5. Run the installer (see below). The progress stops around 47% with "Total xfer: 1.00x" — that is normal.
 6. Reboot to system. The first boot takes several minutes.
+7. Optional, recommended: switch to Skyward for later updates. In download mode, put `Skyward-r8q-…-AP.tar.md5` in **AP** only
+   (no vbmeta this time) and press Start. Your data is kept.
 
 ### Installer
 `install.ps1` downloads adb from Google if needed, checks that the connected phone is a supported model, verifies the file

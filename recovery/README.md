@@ -1,14 +1,17 @@
 # Recovery for r8q: OrangeFox and Skyward
 
-The ROM is installed with ADB sideload from a recovery. The release ships two recoveries as Odin `.tar` files attached to the
-GitHub release; use either one. `install.ps1` and every command in the install guide (`adb sideload`, `adb shell twrp sideload`)
-work the same in both, and both use the same USB ids, so the same driver.
+The ROM is installed with ADB sideload from a recovery. **Skyward** is this project's recovery. **OrangeFox** is used once,
+for the Format Data of the first install from stock, because Skyward's Format Data has not been tested on this phone yet.
+`install.ps1` and every command in the install guide (`adb sideload`, `adb shell twrp sideload`) work the same in both, and both
+use the same USB ids, so the same driver. If you already use OrangeFox, you do not have to switch. Skyward also has its own
+releases: [YatogamiRaito/skyward](https://github.com/YatogamiRaito/skyward/releases).
 
 | File | What |
 |---|---|
 | `OrangeFox-R12.0_3-Unofficial-r8q.tar` | OrangeFox Recovery R12.0_3, unofficial build for the Galaxy S20 FE Snapdragon (r8q). Flash in the Odin **AP** slot. |
 | `Skyward-r8q-<commit>-<date>-AP.tar.md5` | Skyward recovery (see below). Flash in the Odin **AP** slot. |
 | `Skyward-r8q-<commit>-<date>-readonly-AP.tar.md5` | The same Skyward in read-only mode: it never writes a partition, so it installs nothing. For trying Skyward safely first. |
+| `vbmeta-disabled-SM-G781B.tar.md5` | The same for the SM-G781B (its own stock `vbmeta`). Odin **USERDATA** slot, first install only. |
 | `vbmeta_disabled_G780G.tar` | Stock SM-G780G `vbmeta` with verification turned off. Flash in the Odin **USERDATA** slot together with the recovery, otherwise a custom recovery does not boot on a stock phone. Only for the first install: if you already run this ROM, your vbmeta is already disabled. |
 
 SHA-256 checksums are listed in the release notes.
