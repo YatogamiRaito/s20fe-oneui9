@@ -73,6 +73,7 @@ Bütün sürümler ve değişiklikleri: **[CHANGELOG.tr.md](CHANGELOG.tr.md)**.
 | Yalnız çekirdek güncellemeleri | ✅ | "Raito Kernel" uygulaması |
 | Now Brief | ✅ | Galaxy S26'dan |
 | Fotoğraflarda her zaman HDR anahtarı | ✅ | UN1CA ayarları → Ek ayarlar |
+| Google Fotoğraflar'da sınırsız depolama (orijinal kalite) | ⚠️ | UN1CA'dan, varsayılan açık: UN1CA ayarları → Ek ayarlar → "Unlimited storage on Google Photos". Bu portta henüz kontrol edilmedi |
 | Galeri uzun pozlama | ⚠️ | Deneysel |
 | Game Booster+ | ❌ | Bilinen sorunlara bakın |
 
