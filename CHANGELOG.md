@@ -25,6 +25,7 @@ _18 December 2026 · kernel [`9ec7ac88ce7a`](https://github.com/YatogamiRaito/s2
   the Rust Binder driver, as it already did by default.
 
 ### Fixed
+- **Portrait mode** on the front and the rear camera.
 - **Face recognition setup:** the camera preview while registering a face stayed black.
 
 ## 2026.12.15

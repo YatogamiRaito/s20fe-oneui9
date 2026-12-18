@@ -41,7 +41,7 @@ with a heavily updated custom kernel.
 - **NoMount** in the kernel, for the NoMount module (thanks to Shiroyura).
 - **One UI 9 apps** instead of older copies: Game Booster 9.0 (Game Booster+ works), wallpapers, media search, Link to Windows.
 - **Rust Binder only**: the C Binder driver is removed from the kernel.
-- **Fixed:** black camera preview in face recognition setup.
+- **Fixed:** portrait mode on the front and rear camera; black camera preview in face recognition setup.
 
 Every release and what changed in it: **[CHANGELOG.md](CHANGELOG.md)**. Why the ROM changes the stock firmware: [CHANGES.md](CHANGES.md).
 

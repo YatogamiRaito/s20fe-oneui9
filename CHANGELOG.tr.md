@@ -25,6 +25,7 @@ _18 Aralık 2026 · çekirdek [`9ec7ac88ce7a`](https://github.com/YatogamiRaito/
   iletişimi, zaten varsayılan olduğu gibi Rust Binder sürücüsüyle çalışır.
 
 ### Düzeltilenler
+- **Portre modu** ön ve arka kamerada.
 - **Yüz tanıma kurulumu:** yüz kaydederken kamera önizlemesi siyah kalıyordu.
 
 ## 2026.12.15

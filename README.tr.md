@@ -42,7 +42,7 @@ tabanlıdır ve büyük ölçüde güncellenmiş özel bir çekirdekle gelir.
 - Çekirdekte **NoMount**, NoMount modülü için (Shiroyura'ya teşekkürler).
 - Eski kopyalar yerine **One UI 9 uygulamaları**: Game Booster 9.0 (Game Booster+ çalışıyor), duvar kâğıtları, medya arama, Windows'a Bağlan.
 - **Yalnız Rust Binder**: C Binder sürücüsü çekirdekten çıkarıldı.
-- **Düzeltildi:** yüz tanıma kurulumunda siyah kamera önizlemesi.
+- **Düzeltildi:** ön ve arka kamerada portre modu; yüz tanıma kurulumunda siyah kamera önizlemesi.
 
 Bütün sürümler ve değişiklikleri: **[CHANGELOG.tr.md](CHANGELOG.tr.md)**.
 
