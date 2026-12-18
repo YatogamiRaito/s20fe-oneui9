@@ -77,7 +77,7 @@ Every release and what changed in it: **[CHANGELOG.md](CHANGELOG.md)**. Why the 
 | Kernel-only updates | ✅ | "Raito Kernel" app |
 | Now Brief | ✅ | From Galaxy S26 |
 | Always-on photo HDR switch | ✅ | UN1CA settings → Extra settings |
-| Google Photos unlimited storage (original quality) | ⚠️ | From UN1CA, on by default: UN1CA settings → Extra settings → "Unlimited storage on Google Photos". Not yet checked on this port |
+| Google Photos unlimited storage (original quality) | ✅ | From UN1CA, on by default: UN1CA settings → Extra settings → "Unlimited storage on Google Photos". Confirmed by a user |
 | Gallery long exposure | ⚠️ | Experimental |
 | Game Booster 9.0 and Game Booster+ | ✅ | One UI 9 version from the S23 firmware |
 

@@ -77,7 +77,7 @@ Bütün sürümler ve değişiklikleri: **[CHANGELOG.tr.md](CHANGELOG.tr.md)**.
 | Yalnız çekirdek güncellemeleri | ✅ | "Raito Kernel" uygulaması |
 | Now Brief | ✅ | Galaxy S26'dan |
 | Fotoğraflarda her zaman HDR anahtarı | ✅ | UN1CA ayarları → Ek ayarlar |
-| Google Fotoğraflar'da sınırsız depolama (orijinal kalite) | ⚠️ | UN1CA'dan, varsayılan açık: UN1CA ayarları → Ek ayarlar → "Unlimited storage on Google Photos". Bu portta henüz kontrol edilmedi |
+| Google Fotoğraflar'da sınırsız depolama (orijinal kalite) | ✅ | UN1CA'dan, varsayılan açık: UN1CA ayarları → Ek ayarlar → "Unlimited storage on Google Photos". Bir kullanıcı doğruladı |
 | Galeri uzun pozlama | ⚠️ | Deneysel |
 | Game Booster 9.0 ve Game Booster+ | ✅ | S23 yazılımındaki One UI 9 sürümü |
 
