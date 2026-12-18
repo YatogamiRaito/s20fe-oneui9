@@ -37,6 +37,12 @@ changes are **required** just to boot and keep hardware working. Others are fixe
 | Battery information page | Shows health/cycle count without the battery authentication chip the S23 has. |
 | Adaptive refresh rate | Adds the 60/120 Hz idle timers for the S20 FE panel. |
 | Power HAL with hint sessions | Lets apps and SurfaceFlinger use performance hint sessions (smoother frames). |
+| Samsung Camera 17.0 from the source firmware | The camera of the S23 One UI 9 firmware this ROM is built from (UN1CA put an older 16.x build over it). Fitted to the S20 FE by a script that changes only what does not fit this phone: |
+| &nbsp;· EXIF model | Pictures the app encodes itself named the S23 (SM-S911B): the app targets Android 17, where the ROM's model override does not reach it, so the two places that name the phone for EXIF read the real model. |
+| &nbsp;· 0.5x distortion correction | The S23 lens correction engine has its GPU program for the S23's Adreno 730 only, so 0.5x pictures were saved uncorrected. The S20 FE's own correction libraries (Adreno 650) are used. |
+| &nbsp;· Back picture size button | 17.x shows a 12M / high resolution button on every phone, assuming a 50 MP main camera; on the 12 MP S20 FE its icon is missing and the camera crashed. It is shown only with a high resolution mode, as in 16.x. |
+| Face recognition setup preview | The S20 FE face HAL sends each preview frame to the app instead of drawing it; the S23 Settings app does not draw them, so the preview stayed black. The frames are drawn as the stock app did. |
+| Apps of the source firmware kept | UN1CA wrote older copies over seven One UI 9 apps (Game Booster 8.0 from a store cache, wallpapers and media search from the Galaxy S25+, a Link to Windows stub). They are removed so the firmware's own apps stay; Game Booster+ works again. The OK Google enrollment apps stay at the Ex3 generation: the S20 FE's audio DSP rejects Ex4 voice models. |
 | Camera HDR switch | Adds the stock S20 FE "always apply HDR" option to UN1CA settings; the S23 camera app has no such menu item. |
 | Front camera 32 MP toggle | Shown only in 3:4, where it changes the picture size. |
 | Camera Assistant auto lens | Lets the auto lens switching option work, so the telephoto lens can stay at 3x. |
@@ -60,6 +66,7 @@ changes are **required** just to boot and keep hardware working. Others are fixe
 |---|---|
 | BakaSU (formerly ReSukiSU, a KernelSU fork) in the kernel, manual hooks | Root that apps only get when the user grants it in the manager. Replaces KernelSU Next (legacy branch), whose bundled manager the 2026.12.12 kernel rejected: its certificate is larger than the 1 KiB the upstream code accepted; the limit is now 4 KiB. |
 | Bundled manager, allowed as a system preload | One UI skips system apps that are not in its preload allow list; a sysconfig entry allows the manager. |
+| NoMount in the kernel | Lets the NoMount module (a BakaSU metamodule) place module files by path redirection in the kernel instead of mounts, which apps can see. Imported by Shiroyura (s20fe-kernel pull request #2) from [maxsteeel/nomount](https://github.com/maxsteeel/nomount). |
 | Manager signature | The kernel accepts only the bundled manager, signed with this ROM's key; other manager builds, including the official ones, are not recognised. |
 | Manager: update check off, no "unofficial" notice | The bundled manager is BakaSU v4.2.0-rc3 (35308, commit `ee6f4c6d`, GPL-3.0). Official managers cannot work with this kernel, so the manager does not offer updates and does not warn that it is not the official build. Only these two code paths were changed. |
 
@@ -72,4 +79,5 @@ changes are **required** just to boot and keep hardware working. Others are fixe
 ## Kernel
 The kernel is the [UN1CA](https://github.com/salvogiangri/UN1CA) S20 FE kernel (Linux 4.19) with many subsystems brought forward
 from newer upstream Linux and the Android Common Kernel. Every backported change keeps a reference to the upstream commit it comes from.
+Binder (Android's IPC) runs only on the Rust Binder driver; the C driver, kept as a fallback until 2026.12.15, is removed.
 See the kernel repository for the full source.

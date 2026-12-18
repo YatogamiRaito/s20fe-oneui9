@@ -70,12 +70,16 @@ Bütün sürümler ve değişiklikleri: **[CHANGELOG.tr.md](CHANGELOG.tr.md)**.
 | Diğer kamera uygulamalarında gece modu (ör. Instagram) | ✅ | Ön ve arka kamera tek kare kullanır |
 | Root (BakaSU) | ✅ | Yönetici hazır kurulu; root yalnız izin verdiğiniz uygulamalara |
 | SuSFS (root'u seçili uygulamalardan gizleme) | ✅ | Çekirdek tarafı hazır; sürümdeki SuSFS modülü v2.4.0'ı kurun |
+| NoMount (modül dosyaları bağlamasız) | ✅ | Çekirdek tarafı hazır; [NoMount](https://github.com/maxsteeel/nomount) modülü kullanır |
+| Samsung Kamera 17.0 | ✅ | One UI 9 kamerası, S20 FE'ye uyarlandı: EXIF modeli, 0,5x mercek bozulması düzeltmesi, hareketli fotoğraf |
+| Yüz tanıma | ✅ | Yüz kaydederken kamera önizlemesi düzeltildi |
+| Çekirdekte yalnız Rust Binder | ✅ | C Binder sürücüsü çıkarıldı |
 | Yalnız çekirdek güncellemeleri | ✅ | "Raito Kernel" uygulaması |
 | Now Brief | ✅ | Galaxy S26'dan |
 | Fotoğraflarda her zaman HDR anahtarı | ✅ | UN1CA ayarları → Ek ayarlar |
 | Google Fotoğraflar'da sınırsız depolama (orijinal kalite) | ⚠️ | UN1CA'dan, varsayılan açık: UN1CA ayarları → Ek ayarlar → "Unlimited storage on Google Photos". Bu portta henüz kontrol edilmedi |
 | Galeri uzun pozlama | ⚠️ | Deneysel |
-| Game Booster+ | ❌ | Bilinen sorunlara bakın |
+| Game Booster 9.0 ve Game Booster+ | ✅ | S23 yazılımındaki One UI 9 sürümü |
 
 Çekirdeğin ayrıntıları ve yol haritası [İngilizce sayfada](README.md#kernel).
 
@@ -90,12 +94,12 @@ Bütün sürümler ve değişiklikleri: **[CHANGELOG.tr.md](CHANGELOG.tr.md)**.
 | Windows bilgisayar ve USB-C kablo | | Her zaman |
 | Samsung USB sürücüsü | [developer.samsung.com/android-usb-driver](https://developer.samsung.com/android-usb-driver) (resmî) | İlk kurulum |
 | Odin3 | Samsung yayınlamıyor, birçok sitede var; indirdiğiniz dosyanın sağlama toplamını kontrol edin | Yalnız ilk kurulum |
-| Recovery (Skyward) ve vbmeta `.tar.md5` dosyaları | [Releases](../../releases) | Yalnız ilk kurulum |
+| Recovery (Skyward) ve vbmeta `.tar.md5` dosyaları | Skyward: [kendi sürümü](https://github.com/YatogamiRaito/skyward/releases/tag/r8q-2026.12.15); vbmeta: [Releases](../../releases) | Yalnız ilk kurulum |
 | `install.ps1`, ROM zip'i ve `.sha256` dosyası | [Releases](../../releases) | Her kurulum ve güncelleme |
 | Android platform-tools (adb) | `install.ps1` Google'dan kendisi indirir | Her kurulum ve güncelleme |
 
-ROM recovery'den ADB sideload ile kurulur. Sürümle birlikte projenin recovery'si **Skyward** (güvenle denemek için salt okunur
-imajıyla) ve ilk kurulum için `vbmeta` dosyaları gelir. Bu rehberdeki her komut (`install.ps1`, `adb sideload`,
+ROM recovery'den ADB sideload ile kurulur. Projenin recovery'si **Skyward** [kendi sürümüyle](https://github.com/YatogamiRaito/skyward/releases/tag/r8q-2026.12.15) yayımlanır (güvenle
+denemek için salt okunur imajıyla); ilk kurulum için `vbmeta` dosyaları ROM sürümündedir. Bu rehberdeki her komut (`install.ps1`, `adb sideload`,
 `adb shell twrp sideload`) OrangeFox ve TWRP'de de çalışır; bunlardan birini kullanıyorsanız değiştirmeniz gerekmez.
 Kaynak ve emeği geçenler: [recovery/README.md](recovery/README.md).
 

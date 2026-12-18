@@ -67,16 +67,19 @@ Every release and what changed in it: **[CHANGELOG.md](CHANGELOG.md)**. Why the 
 | Video playback in apps (e.g. X) | ✅ | Decoder reconnect bug fixed |
 | Smart View and wireless DeX | ✅ | Gray picture fixed |
 | Document scanning (Samsung Notes) | ✅ | Automatic page detection and flattening |
+| Samsung Camera 17.0 | ✅ | One UI 9 camera, fitted to the S20 FE: EXIF model, 0.5x lens distortion correction, motion photos |
 | Night photos | ✅ | Samsung night processing step restored |
 | Night mode in third-party camera apps (e.g. Instagram) | ✅ | Front and rear camera use a single frame |
 | Root (BakaSU) | ✅ | Manager preinstalled; root only for apps you allow |
 | SuSFS (hide root from chosen apps) | ✅ | Kernel side built in; install the SuSFS module v2.4.0 from the release |
+| NoMount (module files without mounts) | ✅ | Kernel side built in; used by the [NoMount](https://github.com/maxsteeel/nomount) module |
+| Face recognition | ✅ | Camera preview while registering a face fixed |
 | Kernel-only updates | ✅ | "Raito Kernel" app |
 | Now Brief | ✅ | From Galaxy S26 |
 | Always-on photo HDR switch | ✅ | UN1CA settings → Extra settings |
 | Google Photos unlimited storage (original quality) | ⚠️ | From UN1CA, on by default: UN1CA settings → Extra settings → "Unlimited storage on Google Photos". Not yet checked on this port |
 | Gallery long exposure | ⚠️ | Experimental |
-| Game Booster+ | ❌ | See known issues |
+| Game Booster 9.0 and Game Booster+ | ✅ | One UI 9 version from the S23 firmware |
 
 ### Kernel
 
@@ -90,7 +93,7 @@ forward. Android sees it as a 5.10 kernel.
 | Memory reclaim | Classic LRU | **Multi-Gen LRU** (upstream 7.3 level) |
 | Memory map | rbtree VMAs | **Maple tree + per-VMA locking** (6.x design) |
 | RCU, locking, timekeeping/timers/vDSO, signals | 4.19 | **Upstream 5.10** |
-| Binder (Android IPC) | C binder 4.19 | **Rust binder** from Android common kernel 6.18 (C binder kept as fallback) |
+| Binder (Android IPC) | C binder 4.19 | **Rust binder** from Android common kernel 6.18, the only binder driver (C binder removed) |
 | Rust in kernel | — | **Rust support**, rustc 1.100 |
 | File notifications | inotify 4.19 | **fanotify / inotify v7.4** |
 | BPF | 4.19 | Verifier ≈5.12, BTF, cgroup BPF 5.18 features |
@@ -99,6 +102,7 @@ forward. Android sees it as a 5.10 kernel.
 | EROFS (system partitions) | 4.19 | **Upstream 5.15** |
 | zram | 4.19 | Recompression, multiple algorithms (6.x) |
 | Root | — | **BakaSU** (KernelSU fork; built in, manual hooks) |
+| Systemless modules | Mounts | **NoMount** (path redirection in the VFS, no mounts) and SuSFS 2.4.0 |
 | Hardening | — | mseal, clang FORTIFY, init-on-alloc, KFENCE, shadow call stack |
 | Kernel image | 60 MB raw | 22 MB (gzip) |
 
@@ -131,13 +135,14 @@ Android 11 vendor drivers.
 | Windows PC + USB-C cable | — | everything |
 | Samsung USB driver for Windows | [developer.samsung.com/android-usb-driver](https://developer.samsung.com/android-usb-driver) (official) | first install |
 | Odin3 (Samsung's download-mode flasher) | not published by Samsung; widely mirrored, check the checksum of what you download | first install only |
-| Recovery (Skyward) + vbmeta `.tar.md5` | this project's [Releases](../../releases), see [Recovery](#recovery) | first install only |
+| Recovery (Skyward) + vbmeta `.tar.md5` | Skyward: [its release](https://github.com/YatogamiRaito/skyward/releases/tag/r8q-2026.12.15); vbmeta: this project's [Releases](../../releases). See [Recovery](#recovery) | first install only |
 | `install.ps1` + the release zip and its `.sha256` | [Releases](../../releases) | every install/update |
 | Android platform-tools (adb) | downloaded automatically by `install.ps1` from [Google](https://developer.android.com/tools/releases/platform-tools) | every install/update |
 
 ### Recovery
-The ROM is installed with ADB sideload from the recovery. The release ships **Skyward**, this project's recovery (also as a
-read-only image for trying it safely), and the `vbmeta` files for the first install. Every command in this guide
+The ROM is installed with ADB sideload from the recovery. This project's recovery is **Skyward**, published as
+[its own release](https://github.com/YatogamiRaito/skyward/releases/tag/r8q-2026.12.15) (also as a read-only image for trying it safely); the ROM release carries the `vbmeta` files for the
+first install. Every command in this guide
 (`install.ps1`, `adb sideload`, `adb shell twrp sideload`) also works in OrangeFox and TWRP, so if you already use one of them
 you do not have to switch. Source and credits: [recovery/README.md](recovery/README.md).
 
@@ -210,6 +215,7 @@ end of the log; the installer takes OrangeFox off the sideload screen by itself)
 - The Linux kernel community, [CIP](https://www.cip-project.org/) and the [Android Common Kernel](https://android.googlesource.com/kernel/common/)
 - Samsung for the original firmware and kernel sources
 - [SuSFS](https://gitlab.com/simonpunk/susfs4ksu) by simonpunk; its port to this kernel started from pull request #1 by Neko-k8 (Shiroyura)
+- [NoMount](https://github.com/maxsteeel/nomount) by maxsteeel; brought to this kernel by Shiroyura (pull request #2)
 - [Skyward](https://github.com/kirklin/skyward) by kirklin and contributors — the recovery this ROM ships, ported to the S20 FE in
   [YatogamiRaito/skyward](https://github.com/YatogamiRaito/skyward)
 - [OrangeFox Recovery](https://orangefox.download/) (r8q build by R0Xofficial) and [TWRP](https://twrp.me/), used by earlier releases
