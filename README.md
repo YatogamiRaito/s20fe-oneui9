@@ -194,19 +194,13 @@ end of the log; the installer takes OrangeFox off the sideload screen by itself)
 
 ## Known issues
 
-- **6 GB models:** this build uses the stock S20 FE memory limits on 6 GB phones (8 GB phones are unchanged). It has only been
-  tested on an 8 GB phone, so feedback from 6 GB owners is welcome: please open an issue if apps reload often or the phone stutters.
-- **Night photos in third-party apps** (e.g. Instagram) use a single frame, so they can be noisier than with the Samsung Camera
-  app. Multi-frame processing in these apps restarted the phone (it also did on the older One UI 8 builds of this port).
-- **Banking apps:** some banking apps may not open on this build.
+- **Banking apps:** some banking apps with strict security checks may not open on this build.
 - **BakaSU manager:** keep the bundled version. Do not install a BakaSU or KernelSU manager from GitHub or elsewhere: the kernel
   accepts only the bundled manager, which is signed with this ROM's key. Update checks are off.
 - **A root module stops the phone from booting:** press volume down a few times while the Samsung logo is shown. Modules are
   disabled for that boot, so you can remove the module.
 - **Zygisk:** modules that load a GKI kernel module (e.g. YukiZygisk) cannot work on this 4.19 kernel; Zygisk Next works.
-- **Game Booster+** crashes (outdated cached Galaxy Store data).
-- Sending photos/videos to a TV (media sharing) is not tested yet.
-- Some harmless SELinux denials from camera/DRK services in the log.
+- Some harmless SELinux denials in the log (vendor and Knox services looking up services or properties they are not allowed to use).
 
 ---
 

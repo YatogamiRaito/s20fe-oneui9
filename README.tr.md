@@ -151,20 +151,13 @@ OrangeFox'u sideload ekranından kendisi çıkarır), sonra Reboot → System se
 
 ## Bilinen sorunlar
 
-- **6 GB modeller:** bu sürüm 6 GB telefonlarda stok S20 FE bellek sınırlarını kullanır (8 GB telefonlarda değişiklik yok). Yalnız
-  8 GB telefonda denendi; 6 GB kullanıcılarının geri bildirimini bekliyoruz. Uygulamalar sık yeniden yükleniyorsa ya da telefon
-  takılıyorsa lütfen bir issue açın.
-- **Diğer uygulamalarda gece fotoğrafı** (ör. Instagram) tek kareyle çekilir, bu yüzden Samsung Kamera'dakinden daha gürültülü
-  olabilir. Bu uygulamalarda çok kareli işleme telefonu yeniden başlatıyordu (bu portun eski One UI 8 sürümlerinde de oluyordu).
-- **Banka uygulamaları:** bazı banka uygulamaları bu sürümde açılmayabilir.
+- **Banka uygulamaları:** güvenlik denetimi sıkı olan bazı banka uygulamaları bu sürümde açılmayabilir.
 - **BakaSU yöneticisi:** birlikte gelen sürümde kalın. GitHub'dan ya da başka yerden BakaSU veya KernelSU yöneticisi kurmayın:
   çekirdek yalnız ROM'un anahtarıyla imzalı, birlikte gelen yöneticiyi kabul eder. Güncelleme denetimi kapalıdır.
 - **Bir root modülü telefonun açılmasını engellerse:** Samsung logosu görünürken ses kısma tuşuna birkaç kez basın. O açılışta
   modüller devre dışı kalır, modülü kaldırabilirsiniz.
 - **Zygisk:** GKI çekirdek modülü yükleyen modüller (ör. YukiZygisk) bu 4.19 çekirdekte çalışamaz; Zygisk Next çalışır.
-- **Game Booster+** çöküyor (Galaxy Store'un eski önbellek verisi).
-- TV'ye fotoğraf/video gönderme (medya paylaşımı) henüz denenmedi.
-- Günlükte kamera ve DRK hizmetlerinden gelen bazı zararsız SELinux kayıtları görülür.
+- Günlükte bazı zararsız SELinux kayıtları görülür (vendor ve Knox hizmetlerinin izinli olmadıkları hizmet ya da ayarları sorgulaması).
 
 ---
 
