@@ -32,17 +32,17 @@ tabanlıdır ve büyük ölçüde güncellenmiş özel bir çekirdekle gelir.
 | **Çekirdek** | Linux 4.19.325-cip137 ve yeni sürümlerden taşınan çok sayıda bileşen |
 | **Root** | BakaSU (KernelSU tabanlı), gömülü; siz izin verene kadar kapalı |
 | **Durum** | Tek bir cihazda günlük kullanılıyor. [Bilinen sorunlara](#bilinen-sorunlar) bakın |
-| **Son sürüm** | [2026.12.15](../../releases/latest) |
+| **Son sürüm** | [2026.12.18](../../releases/latest) |
 
 ---
 
-## 2026.12.15 sürümünde neler var
+## 2026.12.18 sürümünde neler var
 
-- **S20 FE 5G (SM-G781B) desteği**: iki model için tek ROM ve çekirdek.
-- **Çekirdekte SuSFS 2.4.0**: root'u seçtiğiniz uygulamalardan gizleme (SuSFS modülüyle).
-- **Performans profili**: Raito Kernel uygulamasında Serin ya da Agresif.
-- **750 MHz'e kadar GPU** ve telefon ılıkken daha yüksek işlemci/GPU tavanları.
-- **Uygulamalar ARMv8.2 için** güncellemeden sonra bir kez yeniden derleniyor.
+- **Samsung Kamera 17.0**, S20 FE'ye uyarlandı (EXIF modeli, 0,5x bozulma düzeltmesi, hareketli fotoğraf).
+- Çekirdekte **NoMount**, NoMount modülü için (Shiroyura'ya teşekkürler).
+- Eski kopyalar yerine **One UI 9 uygulamaları**: Game Booster 9.0 (Game Booster+ çalışıyor), duvar kâğıtları, medya arama, Windows'a Bağlan.
+- **Yalnız Rust Binder**: C Binder sürücüsü çekirdekten çıkarıldı.
+- **Düzeltildi:** yüz tanıma kurulumunda siyah kamera önizlemesi.
 
 Bütün sürümler ve değişiklikleri: **[CHANGELOG.tr.md](CHANGELOG.tr.md)**.
 

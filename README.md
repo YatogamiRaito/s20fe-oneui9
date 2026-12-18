@@ -31,17 +31,17 @@ with a heavily updated custom kernel.
 | **Kernel** | Linux 4.19.325-cip137 with large backports (see below) |
 | **Root** | BakaSU (a KernelSU fork), built in; off until you grant it |
 | **Status** | Daily-driven on one device. See [Known issues](#known-issues) |
-| **Latest release** | [2026.12.15](../../releases/latest) |
+| **Latest release** | [2026.12.18](../../releases/latest) |
 
 ---
 
-## What's new in 2026.12.15
+## What's new in 2026.12.18
 
-- **S20 FE 5G (SM-G781B) support**: one ROM and kernel for both models.
-- **SuSFS 2.4.0** in the kernel: hide root from the apps you choose (with the SuSFS module).
-- **Performance profile**: Cool or Aggressive, in the Raito Kernel app.
-- **GPU up to 750 MHz** and higher CPU/GPU limits when the phone is warm.
-- **Apps recompiled for ARMv8.2** once after updating.
+- **Samsung Camera 17.0**, fitted to the S20 FE (EXIF model, 0.5x distortion correction, motion photos).
+- **NoMount** in the kernel, for the NoMount module (thanks to Shiroyura).
+- **One UI 9 apps** instead of older copies: Game Booster 9.0 (Game Booster+ works), wallpapers, media search, Link to Windows.
+- **Rust Binder only**: the C Binder driver is removed from the kernel.
+- **Fixed:** black camera preview in face recognition setup.
 
 Every release and what changed in it: **[CHANGELOG.md](CHANGELOG.md)**. Why the ROM changes the stock firmware: [CHANGES.md](CHANGES.md).
 

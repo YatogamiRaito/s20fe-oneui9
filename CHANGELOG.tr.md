@@ -4,6 +4,29 @@ Galaxy S20 FE için Raito ROM'un bütün sürümleri, en yenisi üstte. İndirme
 Önceki herhangi bir sürümden güncellemek verilerinizi korur: [Güncelleme](README.tr.md#bu-rom-zaten-kurulu-mu-güncelleme).
 ROM'un stok yazılımı neden değiştirdiği: [CHANGES.md](CHANGES.md) (İngilizce). English: [CHANGELOG.md](CHANGELOG.md).
 
+## 2026.12.18
+
+_18 Aralık 2026 · çekirdek [`9ec7ac88ce7a`](https://github.com/YatogamiRaito/s20fe-kernel/commit/9ec7ac88ce7a)_
+
+### Eklenenler
+- **Çekirdekte NoMount** ([maxsteeel/nomount](https://github.com/maxsteeel/nomount), güncel geliştirme dalına kadar): çekirdek
+  modül dosyalarını bağlamak (mount) yerine yerlerine yönlendirir; uygulamaların bulabileceği fazladan bağlama kalmaz. Aynı
+  projenin NoMount modülü (bir BakaSU metamodülü) kullanır; o modül kurulmadıkça hiçbir şey değişmez. Çekirdeğe Shiroyura
+  2 numaralı PR ile getirdi. Teşekkürler!
+- **Samsung Kamera 17.0** (17.0.00.43), ROM'un tabanı olan One UI 9 yazılımının kamerası (önce 16.x). Bu telefona uyarlandı:
+  fotoğrafların EXIF bilgisinde S20 FE yazar, 0,5x fotoğraflar S20 FE'nin kendi kitaplıklarıyla mercek bozulması düzeltmesinden
+  geçer (S23'ün motoru yalnız S23'ün GPU'sunda çalışır), hareketli fotoğraf, galeri düğmesi ve 12M / yüksek çözünürlük düğmesi
+  stoktaki gibi çalışır.
+
+### Değişenler
+- **Eski kopyalar yerine One UI 9 yazılımının uygulamaları:** Game Booster 9.0 (Game Booster+ çalışıyor), Duvar kâğıtları 2.8
+  ve duvar kâğıdı paketi 17, medya arama 9.0, tam Windows'a Bağlan uygulaması (önce boş bir kabuktu) ve One UI 9'un Ayarlar araması.
+- **Yalnız Rust Binder:** şimdiye kadar yedek olarak tutulan C Binder sürücüsü çekirdekten çıkarıldı. Android'in süreçler arası
+  iletişimi, zaten varsayılan olduğu gibi Rust Binder sürücüsüyle çalışır.
+
+### Düzeltilenler
+- **Yüz tanıma kurulumu:** yüz kaydederken kamera önizlemesi siyah kalıyordu.
+
 ## 2026.12.15
 
 _15 Aralık 2026 · çekirdek [`83f57f4d1a94`](https://github.com/YatogamiRaito/s20fe-kernel/commit/83f57f4d1a94)_

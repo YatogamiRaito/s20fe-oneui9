@@ -4,6 +4,29 @@ Every release of Raito ROM for the Galaxy S20 FE, newest first. Downloads and ch
 Updating from any earlier release keeps your data: see [Updating](README.md#already-on-this-rom-updating).
 Why the ROM changes the stock firmware at all: [CHANGES.md](CHANGES.md). Türkçe: [CHANGELOG.tr.md](CHANGELOG.tr.md).
 
+## 2026.12.18
+
+_18 December 2026 · kernel [`9ec7ac88ce7a`](https://github.com/YatogamiRaito/s20fe-kernel/commit/9ec7ac88ce7a)_
+
+### Added
+- **NoMount in the kernel** ([maxsteeel/nomount](https://github.com/maxsteeel/nomount), up to its current development
+  branch): the kernel redirects module files to their place instead of mounting them, so no extra mounts are left for apps to
+  find. It is used by the NoMount module of the same project (a BakaSU metamodule); without that module nothing changes.
+  Brought to this kernel by Shiroyura in pull request #2. Thank you!
+- **Samsung Camera 17.0** (17.0.00.43), the camera of the One UI 9 firmware this ROM is built from (16.x before). Fitted to
+  this phone: pictures name the S20 FE in their EXIF data, 0.5x pictures get lens distortion correction from the S20 FE's own
+  libraries (the S23 engine runs only on the S23's GPU), motion photos, the gallery button and the 12M / high resolution
+  button work as on stock.
+
+### Changed
+- **Apps of the One UI 9 firmware instead of older copies:** Game Booster 9.0 (Game Booster+ works), wallpapers 2.8 with
+  wallpaper pack 17, media search 9.0, the full Link to Windows app (a stub before) and the Settings search of One UI 9.
+- **Rust Binder only:** the C Binder driver, kept until now as a fallback, is removed from the kernel. Android's IPC runs on
+  the Rust Binder driver, as it already did by default.
+
+### Fixed
+- **Face recognition setup:** the camera preview while registering a face stayed black.
+
 ## 2026.12.15
 
 _15 December 2026 · kernel [`83f57f4d1a94`](https://github.com/YatogamiRaito/s20fe-kernel/commit/83f57f4d1a94)_
