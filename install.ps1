@@ -47,7 +47,7 @@ Write-Host "for the first install from stock or another ROM. Do not use it to up
 Write-Host ""
 
 # 2. zip + checksum
-$Zip = (Resolve-Path $Zip).Path
+$Zip = (Resolve-Path -LiteralPath ($Zip.Trim().Trim('"', "'"))).Path
 $shaFile = "$Zip.sha256"
 if (-not (Test-Path $shaFile)) { Fail "Checksum file not found: $shaFile (download it from the same release)" }
 $expected = ((Get-Content $shaFile -Raw).Trim() -split '\s+')[0].ToLower()
