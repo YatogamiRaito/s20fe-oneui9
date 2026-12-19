@@ -172,7 +172,17 @@ no wipe.** Your apps, files and settings are kept. This works from any earlier r
    release and was not run on an S20 FE before it (earlier releases used OrangeFox for this step). If it stops with an error, do not start the system: note what the
    screen says and open an issue.
 5. Run the installer (see below). The progress stops around 47% with "Total xfer: 1.00x" — that is normal.
-6. Reboot to system. The first boot takes several minutes.
+6. Reboot to system. The first boot takes several minutes: the phone encrypts its storage and sets up every app. **Do not turn it
+   off or force a restart while the Samsung logo is shown.**
+
+**If the first boot does not finish** (Skyward comes back with "Can't start the system", the phone keeps restarting, or it is still
+on the logo after about 15 minutes):
+1. Go back to Skyward: hold Volume Down + Power until the screen goes off, then at once hold Volume Up + Power with the USB cable
+   connected.
+2. Before anything else, export the logs (Logs → Export) and copy them with `adb pull /skyward/run/logs`. They show why the boot
+   stopped, and they are gone after a reboot. Please attach them to an issue.
+3. Do step 4 again (**Keep nothing**) and reboot to system. The factory reset does not touch the installed ROM, so the zip is
+   needed again only if this does not help.
 
 ### Installer
 `install.ps1` downloads adb from Google if needed, checks that the connected phone is a supported model, verifies the file

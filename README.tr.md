@@ -130,7 +130,16 @@ silme yok.** Uygulamalarınız, dosyalarınız ve ayarlarınız korunur. Bu ROM'
    ve bu sürümden önce bir S20 FE'de çalıştırılmadı (önceki sürümlerde bu adım OrangeFox ile yapılıyordu). Hata verip durursa sistemi başlatmayın: ekranda yazanı not edip
    bir issue açın.
 5. Kurulum betiğini çalıştırın (aşağıda). İlerlemenin %47 civarında "Total xfer: 1.00x" yazısıyla bitmesi normaldir.
-6. Sistemi başlatın. İlk açılış birkaç dakika sürer.
+6. Sistemi başlatın. İlk açılış birkaç dakika sürer: telefon depolamasını şifreler ve bütün uygulamaları hazırlar. **Samsung logosu
+   görünürken telefonu kapatmayın, zorla yeniden başlatmayın.**
+
+**İlk açılış tamamlanmazsa** (Skyward "sistem başlatılamıyor" ekranıyla geri gelirse, telefon sürekli yeniden başlarsa ya da yaklaşık
+15 dakika sonra hâlâ logodaysa):
+1. Skyward'a dönün: ekran kapanana kadar Ses Kısma + Güç, hemen ardından USB kablosu takılıyken Ses Açma + Güç.
+2. Başka bir şey yapmadan günlükleri dışa aktarın (Logs → Export) ve `adb pull /skyward/run/logs` ile bilgisayara alın. Açılışın neden
+   durduğunu bunlar gösterir ve yeniden başlatınca silinirler. Lütfen bir issue'ya ekleyin.
+3. 4. adımı (**Keep nothing**) yeniden yapıp sistemi başlatın. Fabrika ayarı kurulu ROM'a dokunmaz; zip'i yeniden yüklemek ancak bu
+   işe yaramazsa gerekir.
 
 ### Kurulum betiği
 `install.ps1` gerekirse adb'yi indirir, bağlı telefonun desteklenen bir model olduğunu ve dosyanın sağlamasını kontrol eder,

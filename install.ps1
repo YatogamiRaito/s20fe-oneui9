@@ -206,4 +206,5 @@ if ($rc -eq 0 -and $recKind -eq 'orangefox') {
 }
 Say "Done. Check on the phone that the install ended without errors (Skyward: the result page; OrangeFox: the end of"
 Write-Host "    the install log), then restart into the system (Skyward: Reboot > System; OrangeFox: Reboot > System)."
-Write-Host "    The first start after an update can take a few minutes."
+Write-Host "    The first start can take several minutes. Do not turn the phone off while the Samsung logo is shown."
+Write-Host "    If it does not finish, see 'If the first boot does not finish' in the README before doing anything else."
