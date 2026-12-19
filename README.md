@@ -135,13 +135,13 @@ Android 11 vendor drivers.
 | Windows PC + USB-C cable | — | everything |
 | Samsung USB driver for Windows | [developer.samsung.com/android-usb-driver](https://developer.samsung.com/android-usb-driver) (official) | first install |
 | Odin3 (Samsung's download-mode flasher) | not published by Samsung; widely mirrored, check the checksum of what you download | first install only |
-| Recovery (Skyward) + vbmeta `.tar.md5` | Skyward: [its release](https://github.com/YatogamiRaito/skyward/releases/tag/r8q-2026.12.15); vbmeta: this project's [Releases](../../releases). See [Recovery](#recovery) | first install only |
+| Recovery (Skyward) + vbmeta `.tar.md5` | Skyward: [its release](https://github.com/YatogamiRaito/skyward/releases/tag/r8q-2026.12.19); vbmeta: this project's [Releases](../../releases). See [Recovery](#recovery) | first install only |
 | `install.ps1` + the release zip and its `.sha256` | [Releases](../../releases) | every install/update |
 | Android platform-tools (adb) | downloaded automatically by `install.ps1` from [Google](https://developer.android.com/tools/releases/platform-tools) | every install/update |
 
 ### Recovery
 The ROM is installed with ADB sideload from the recovery. This project's recovery is **Skyward**, published as
-[its own release](https://github.com/YatogamiRaito/skyward/releases/tag/r8q-2026.12.15) (also as a read-only image for trying it safely); the ROM release carries the `vbmeta` files for the
+[its own release](https://github.com/YatogamiRaito/skyward/releases/tag/r8q-2026.12.19) (also as a read-only image for trying it safely); the ROM release carries the `vbmeta` files for the
 first install. Every command in this guide
 (`install.ps1`, `adb sideload`, `adb shell twrp sideload`) also works in OrangeFox and TWRP, so if you already use one of them
 you do not have to switch. Source and credits: [recovery/README.md](recovery/README.md).
