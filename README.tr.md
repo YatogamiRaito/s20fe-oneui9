@@ -115,6 +115,9 @@ silme yok.** Uygulamalarınız, dosyalarınız ve ayarlarınız korunur. Bu ROM'
 > Recovery'deki **fabrika ayarı / Format Data** (Skyward: Wipe → Factory reset) telefondaki her şeyi siler. Yalnız stoktan ya da
 > başka bir ROM'dan ilk kurulum içindir. Güncellemek için asla kullanmayın.
 
+> **SM-G7810 ve SM-G781N:** aşağıdaki ilk kurulum bu modellerde henüz çalışmaz. vbmeta dosyaları yok ve Skyward bu
+> modellerde salt okunur açıldığı için fabrika ayarı yapamaz.
+
 ### İlk kurulum (stok yazılımdan)
 1. **Her şeyi yedekleyin.** Bu işlem telefonu siler.
    Telefon Android 13 stok yazılımında olmalı (önyükleyici SM-G780G'de `G780GXXU3DVK5`, SM-G781B'de `G781BXXU4GVK6`, SM-G7810'da `G7810ZCU3GVK7` / `G7810ZHU3GVK6`, SM-G781N'de `G781NKSU3FVK6` ya da daha

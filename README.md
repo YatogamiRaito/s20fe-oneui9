@@ -158,6 +158,9 @@ no wipe.** Your apps, files and settings are kept. This works from any earlier r
 > A **factory reset / Format Data** in the recovery (Skyward: Wipe → Factory reset) erases everything on the phone. It is only
 > for the first install from stock or another ROM. Never use it to update.
 
+> **SM-G7810 and SM-G781N:** the first-time install below does not work on these models yet. There is no vbmeta file
+> for them and Skyward starts read-only on them, so it cannot do the factory reset.
+
 ### First-time install (from stock)
 1. **Back up everything.** This process erases the phone.
    The phone must already be on Android 13 stock firmware (bootloader `G780GXXU3DVK5` or newer on the SM-G780G, `G781BXXU4GVK6`
