@@ -1,6 +1,6 @@
 **English** | [Türkçe](README.tr.md)
 
-# One UI 9 (Android 17) for Galaxy S20 FE — Snapdragon (SM-G780G, SM-G781B, r8q)
+# One UI 9 (Android 17) for Galaxy S20 FE — Snapdragon (SM-G780G, SM-G781B, SM-G7810, SM-G781N, r8q)
 
 An unofficial One UI 9 / Android 17 build for the **Snapdragon** Galaxy S20 FE, based on [UN1CA](https://github.com/salvogiangri/UN1CA),
 with a heavily updated custom kernel.
@@ -24,8 +24,8 @@ with a heavily updated custom kernel.
 
 | | |
 |---|---|
-| **Supported models** | **SM-G780G** (S20 FE, Snapdragon 865, codename `r8q`) and **SM-G781B** (S20 FE 5G, same board); one ROM and one kernel for both |
-| **Not supported** | SM-G780F (Exynos) and the other SM-G781 variants (SM-G781U, U1, W, N, V, 0). Different hardware/firmware; do not flash. The installer refuses them |
+| **Supported models** | **SM-G780G** (S20 FE, Snapdragon 865, codename `r8q`) and **SM-G781B** (S20 FE 5G, same board), plus the China/Hong Kong **SM-G7810** and the Korean **SM-G781N** (not yet tested on a phone); one ROM and one kernel for all |
+| **Not supported** | SM-G780F (Exynos) and the US/Canada variants (SM-G781U, U1, W, V). Different hardware/firmware; do not flash. The installer refuses them |
 | **Base firmware** | G780G stock One UI (BTU) vendor; system from Galaxy S23 (SM-S911B) One UI 9 |
 | **Android** | 17 (SDK 37), One UI 9 |
 | **Kernel** | Linux 4.19.325-cip137 with large backports (see below) |
@@ -161,7 +161,7 @@ no wipe.** Your apps, files and settings are kept. This works from any earlier r
 ### First-time install (from stock)
 1. **Back up everything.** This process erases the phone.
    The phone must already be on Android 13 stock firmware (bootloader `G780GXXU3DVK5` or newer on the SM-G780G, `G781BXXU4GVK6`
-   or newer on the SM-G781B); update it first if it is not.
+   or newer on the SM-G781B, `G7810ZCU3GVK7` / `G7810ZHU3GVK6` on the SM-G7810, `G781NKSU3FVK6` on the SM-G781N); update it first if it is not.
 2. Unlock the bootloader: Developer options → OEM unlocking, then in download mode long-press Volume Up. The phone resets.
 3. In download mode, open Odin, untick "Auto Reboot", put `Skyward-r8q-…-AP.tar.md5` in **AP** and the vbmeta file of your
    model (`vbmeta-disabled-SM-G780G.tar.md5` or `vbmeta-disabled-SM-G781B.tar.md5`) in **USERDATA**, and press Start. When

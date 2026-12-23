@@ -1,6 +1,6 @@
 [English](README.md) | **Türkçe**
 
-# Galaxy S20 FE Snapdragon (SM-G780G, SM-G781B, r8q) için One UI 9 (Android 17)
+# Galaxy S20 FE Snapdragon (SM-G780G, SM-G781B, SM-G7810, SM-G781N, r8q) için One UI 9 (Android 17)
 
 **Snapdragon** işlemcili Galaxy S20 FE için resmî olmayan One UI 9 / Android 17 sürümü. [UN1CA](https://github.com/salvogiangri/UN1CA)
 tabanlıdır ve büyük ölçüde güncellenmiş özel bir çekirdekle gelir.
@@ -24,8 +24,8 @@ tabanlıdır ve büyük ölçüde güncellenmiş özel bir çekirdekle gelir.
 
 | | |
 |---|---|
-| **Desteklenen modeller** | **SM-G780G** (S20 FE, Snapdragon 865, kod adı `r8q`) ve **SM-G781B** (S20 FE 5G, aynı kart); ikisi için tek ROM ve tek çekirdek |
-| **Desteklenmeyen** | SM-G780F (Exynos) ve diğer SM-G781 türevleri (SM-G781U, U1, W, N, V, 0). Donanım ve yazılımları farklıdır, kurmayın; kurulum betiği bunları reddeder |
+| **Desteklenen modeller** | **SM-G780G** (S20 FE, Snapdragon 865, kod adı `r8q`) ve **SM-G781B** (S20 FE 5G, aynı kart); ayrıca Çin/Hong Kong **SM-G7810** ve Kore **SM-G781N** (henüz telefonda denenmedi). Hepsi için tek ROM ve tek çekirdek |
+| **Desteklenmeyen** | SM-G780F (Exynos) ve ABD/Kanada modelleri (SM-G781U, U1, W, V). Donanım ve yazılımları farklıdır, kurmayın; kurulum betiği bunları reddeder |
 | **Temel yazılım** | Vendor: G780G stok One UI (BTU); sistem: Galaxy S23 (SM-S911B) One UI 9 |
 | **Android** | 17 (SDK 37), One UI 9 |
 | **Dil** | Çok dilli; Türkçe ilk açılışta seçilebilir |
@@ -117,7 +117,7 @@ silme yok.** Uygulamalarınız, dosyalarınız ve ayarlarınız korunur. Bu ROM'
 
 ### İlk kurulum (stok yazılımdan)
 1. **Her şeyi yedekleyin.** Bu işlem telefonu siler.
-   Telefon Android 13 stok yazılımında olmalı (önyükleyici SM-G780G'de `G780GXXU3DVK5`, SM-G781B'de `G781BXXU4GVK6` ya da daha
+   Telefon Android 13 stok yazılımında olmalı (önyükleyici SM-G780G'de `G780GXXU3DVK5`, SM-G781B'de `G781BXXU4GVK6`, SM-G7810'da `G7810ZCU3GVK7` / `G7810ZHU3GVK6`, SM-G781N'de `G781NKSU3FVK6` ya da daha
    yeni); değilse önce güncelleyin.
 2. Bootloader kilidini açın: Geliştirici seçenekleri → OEM kilidi açma; sonra indirme (download) modunda Ses Açma tuşuna uzun basın.
    Telefon sıfırlanır.

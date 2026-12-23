@@ -1,10 +1,10 @@
 <#
 .SYNOPSIS
-  Installs a One UI 9 for Galaxy S20 FE (SM-G780G or SM-G781B) release zip from Windows.
+  Installs a One UI 9 for Galaxy S20 FE (SM-G780G, SM-G781B, SM-G7810 or SM-G781N) release zip from Windows.
 
 .DESCRIPTION
   - Downloads Google's official Android platform-tools (adb) if adb is not found.
-  - Checks that the connected phone is an SM-G780G or SM-G781B (r8q).
+  - Checks that the connected phone is an SM-G780G, SM-G781B, SM-G7810 or SM-G781N (r8q).
   - Verifies the zip against its .sha256 file.
   - Reboots to recovery and sideloads the zip. Works the same with Skyward and OrangeFox: both start
     sideload with 'twrp sideload' and use the same USB ids.
@@ -93,19 +93,21 @@ function Show-UsbDiagnosis {
 
 # All S20 FE Snapdragon models are called r8q, so check the bootloader version, which names the real
 # model in Android and in recovery. Nothing can be read in sideload mode, so there the user confirms it.
-# Supported: SM-G780G (4G) and SM-G781B (5G, Europe). Other SM-G781 variants were not compared, so they are refused.
+# Supported: SM-G780G (4G), SM-G781B (5G, Europe), SM-G7810 (China/Hong Kong), SM-G781N (Korea). US/Canada models are refused.
 if ($state -eq 'sideload') {
     Write-Host "The phone is already in sideload mode, so its model cannot be read." -ForegroundColor Yellow
     # Ask for the model name, not "yes": OrangeFox's Format Data also asks for "yes", and an update must never format.
-    $answer = (Read-Host "Type the model from the phone's label or Settings > About phone (G780G or G781B)").Trim().ToUpper() -replace '^SM-', ''
-    if ($answer -ne 'G780G' -and $answer -ne 'G781B') { Fail "Not confirmed (only G780G and G781B are supported). Go back to the recovery's main screen and run this script again." }
+    $answer = (Read-Host "Type the model from the phone's label or Settings > About phone (G780G, G781B, G7810 or G781N)").Trim().ToUpper() -replace '^SM-', ''
+    if (@('G780G', 'G781B', 'G7810', 'G781N') -notcontains $answer) { Fail "Not confirmed (only G780G, G781B, G7810 and G781N are supported). Go back to the recovery's main screen and run this script again." }
     Say "Model confirmed by the user: SM-$answer"
 } else {
     $bootloader = Adb-Text shell getprop ro.boot.bootloader
     if ($bootloader -like 'G780G*') { $model = 'SM-G780G' }
     elseif ($bootloader -like 'G781B*') { $model = 'SM-G781B' }
+    elseif ($bootloader -like 'G7810*') { $model = 'SM-G7810' }
+    elseif ($bootloader -like 'G781N*') { $model = 'SM-G781N' }
     else {
-        Fail "This phone reports bootloader '$bootloader'. Only SM-G780G and SM-G781B are supported. Do not flash other models."
+        Fail "This phone reports bootloader '$bootloader'. Only SM-G780G, SM-G781B, SM-G7810 and SM-G781N are supported. Do not flash other models."
     }
     Say "Model OK: $model ($bootloader)"
 }
