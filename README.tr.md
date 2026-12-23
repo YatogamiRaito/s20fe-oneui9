@@ -24,8 +24,7 @@ tabanlıdır ve büyük ölçüde güncellenmiş özel bir çekirdekle gelir.
 
 | | |
 |---|---|
-| **Desteklenen modeller** | **SM-G780G** (S20 FE, Snapdragon 865, kod adı `r8q`) ve **SM-G781B** (S20 FE 5G, aynı kart); bütün modeller için tek ROM ve tek çekirdek |
-| **Sonraki sürümle gelecek** | **SM-G7810** (S20 FE 5G, Çin/Hong Kong) ve **SM-G781N** (S20 FE 5G, Kore). 2026.12.18 zip'i bunları reddeder. Destekleri henüz telefonda denenmedi |
+| **Desteklenen modeller** | **SM-G780G** (S20 FE, Snapdragon 865, kod adı `r8q`) ve **SM-G781B** (S20 FE 5G, aynı kart); **SM-G7810** (S20 FE 5G, Çin/Hong Kong) ve **SM-G781N** (S20 FE 5G, Kore) de desteklenir, ama telefonda biz denemedik. Bütün modeller için tek ROM ve tek çekirdek |
 | **Desteklenmeyen** | SM-G780F (Exynos) ve ABD/Kanada modelleri (SM-G781U, U1, W, V). Donanım ve yazılımları farklıdır, kurmayın; kurulum betiği bunları reddeder |
 | **Temel yazılım** | Vendor: G780G stok One UI (BTU); sistem: Galaxy S23 (SM-S911B) One UI 9 |
 | **Android** | 17 (SDK 37), One UI 9 |
@@ -33,17 +32,17 @@ tabanlıdır ve büyük ölçüde güncellenmiş özel bir çekirdekle gelir.
 | **Çekirdek** | Linux 4.19.325-cip137 ve yeni sürümlerden taşınan çok sayıda bileşen |
 | **Root** | BakaSU (KernelSU tabanlı), gömülü; siz izin verene kadar kapalı |
 | **Durum** | Tek bir cihazda günlük kullanılıyor. [Bilinen sorunlara](#bilinen-sorunlar) bakın |
-| **Son sürüm** | [2026.12.18](../../releases/latest) |
+| **Son sürüm** | [2026.12.23](../../releases/latest) |
 
 ---
 
-## 2026.12.18 sürümünde neler var
+## 2026.12.23 sürümünde neler var
 
-- **Samsung Kamera 17.0**, S20 FE'ye uyarlandı (EXIF modeli, 0,5x bozulma düzeltmesi, hareketli fotoğraf).
-- Çekirdekte **NoMount**, NoMount modülü için (Shiroyura'ya teşekkürler).
-- Eski kopyalar yerine **One UI 9 uygulamaları**: Game Booster 9.0 (Game Booster+ çalışıyor), duvar kâğıtları, medya arama, Windows'a Bağlan.
-- **Yalnız Rust Binder**: C Binder sürücüsü çekirdekten çıkarıldı.
-- **Düzeltildi:** ön ve arka kamerada portre modu; yüz tanıma kurulumunda siyah kamera önizlemesi.
+- **SM-G7810 ve SM-G781N** destekleniyor (telefonda biz denemedik).
+- **BakaSU v1.0.0** (UAPI 7). Root kullananlar: ilk açılışta modüller kapalı kalır; BakaSU'yu bir kez açın, sonra telefonu yeniden başlatın.
+- Galaxy S20 FE, S24 Ultra ve S26 Ultra **duvar kâğıtları**, etkileşimli olanlar dahil.
+- **Raito Kernel 2.4.0**: yeni tasarım, sorun raporu, günlük denetim, önceki çekirdeğe dönüş, recovery değiştirme.
+- **Düzeltildi:** yoğun depolama yükünde bir dakikaya varan donma; Photo Remaster'da siyah resim; "Hi Bixby"; SM-G781B'nin güvenli öğesi.
 
 Bütün sürümler ve değişiklikleri: **[CHANGELOG.tr.md](CHANGELOG.tr.md)**.
 
@@ -69,13 +68,14 @@ Bütün sürümler ve değişiklikleri: **[CHANGELOG.tr.md](CHANGELOG.tr.md)**.
 | Belge tarama (Samsung Notes) | ✅ | Sayfa otomatik bulunur ve düzleştirilir |
 | Gece fotoğrafı | ✅ | Samsung gece işleme adımı geri geldi |
 | Diğer kamera uygulamalarında gece modu (ör. Instagram) | ✅ | Ön ve arka kamera tek kare kullanır |
-| Root (BakaSU) | ✅ | Yönetici hazır kurulu; root yalnız izin verdiğiniz uygulamalara |
+| S20 FE, S24 Ultra ve S26 Ultra duvar kâğıtları | ✅ | S23'ün kendi duvar kâğıtlarının yanında, etkileşimli olanlar dahil |
+| Root (BakaSU) | ✅ | BakaSU v1.0.0 (UAPI 7); yönetici hazır kurulu; root yalnız izin verdiğiniz uygulamalara |
 | SuSFS (root'u seçili uygulamalardan gizleme) | ✅ | Çekirdek tarafı hazır; sürümdeki SuSFS modülü v2.4.0'ı kurun |
 | NoMount (modül dosyaları bağlamasız) | ✅ | Çekirdek tarafı hazır; [NoMount](https://github.com/maxsteeel/nomount) modülü kullanır |
 | Samsung Kamera 17.0 | ✅ | One UI 9 kamerası, S20 FE'ye uyarlandı: EXIF modeli, 0,5x mercek bozulması düzeltmesi, hareketli fotoğraf |
 | Yüz tanıma | ✅ | Yüz kaydederken kamera önizlemesi düzeltildi |
 | Çekirdekte yalnız Rust Binder | ✅ | C Binder sürücüsü çıkarıldı |
-| Yalnız çekirdek güncellemeleri | ✅ | "Raito Kernel" uygulaması |
+| Yalnız çekirdek güncellemeleri | ✅ | "Raito Kernel" uygulaması; önceki çekirdeğe dönebilir ve recovery'yi değiştirebilir |
 | Now Brief | ✅ | Galaxy S26'dan |
 | Fotoğraflarda her zaman HDR anahtarı | ✅ | UN1CA ayarları → Ek ayarlar |
 | Google Fotoğraflar'da sınırsız depolama (orijinal kalite) | ✅ | UN1CA'dan, varsayılan açık: UN1CA ayarları → Ek ayarlar → "Unlimited storage on Google Photos". Bir kullanıcı doğruladı |
@@ -95,12 +95,12 @@ Bütün sürümler ve değişiklikleri: **[CHANGELOG.tr.md](CHANGELOG.tr.md)**.
 | Windows bilgisayar ve USB-C kablo | | Her zaman |
 | Samsung USB sürücüsü | [developer.samsung.com/android-usb-driver](https://developer.samsung.com/android-usb-driver) (resmî) | İlk kurulum |
 | Odin3 | Samsung yayınlamıyor, birçok sitede var; indirdiğiniz dosyanın sağlama toplamını kontrol edin | Yalnız ilk kurulum |
-| Recovery (Skyward) ve vbmeta `.tar.md5` dosyaları | Skyward: [kendi sürümü](https://github.com/YatogamiRaito/skyward/releases/tag/r8q-2026.12.19); vbmeta: [Releases](../../releases) | Yalnız ilk kurulum |
+| Recovery (Skyward) ve vbmeta `.tar.md5` dosyaları | Skyward: [kendi sürümü](https://github.com/YatogamiRaito/skyward/releases/tag/r8q-2026.12.23); vbmeta: [Releases](../../releases) | Yalnız ilk kurulum |
 | Kurulum uygulaması **Raito Kernel Uploader** (`raito-kernel-uploader.exe`) | [Kendi sürümü](https://github.com/YatogamiRaito/raito-kernel-uploader/releases/latest) | Her kurulum ve güncelleme |
 | ROM zip'i ve `.sha256` dosyası | [Releases](../../releases) | Her kurulum ve güncelleme |
 | Android platform-tools (adb) | Kurulum uygulaması Google'dan kendisi indirir | Her kurulum ve güncelleme |
 
-ROM recovery'den ADB sideload ile kurulur. Projenin recovery'si **Skyward** [kendi sürümüyle](https://github.com/YatogamiRaito/skyward/releases/tag/r8q-2026.12.19) yayımlanır (güvenle
+ROM recovery'den ADB sideload ile kurulur. Projenin recovery'si **Skyward** [kendi sürümüyle](https://github.com/YatogamiRaito/skyward/releases/tag/r8q-2026.12.23) yayımlanır (güvenle
 denemek için salt okunur imajıyla); ilk kurulum için `vbmeta` dosyaları ROM sürümündedir. Bu rehberdeki her yol (kurulum uygulaması, `adb sideload`,
 `adb shell twrp sideload`) OrangeFox ve TWRP'de de çalışır; bunlardan birini kullanıyorsanız değiştirmeniz gerekmez.
 Kaynak ve emeği geçenler: [recovery/README.md](recovery/README.md).
@@ -117,8 +117,8 @@ silme yok.** Uygulamalarınız, dosyalarınız ve ayarlarınız korunur. Bu ROM'
 > Recovery'deki **fabrika ayarı / Format Data** (Skyward: Wipe → Factory reset) telefondaki her şeyi siler. Yalnız stoktan ya da
 > başka bir ROM'dan ilk kurulum içindir. Güncellemek için asla kullanmayın.
 
-> **SM-G7810 ve SM-G781N:** sonraki sürümü bekleyin. 2026.12.18 zip'i bu modelleri reddeder; aşağıdaki ilk kurulum da bu
-> modellerde henüz çalışmaz: vbmeta dosyaları yok ve Skyward salt okunur açıldığı için fabrika ayarı yapamaz.
+> **SM-G7810 ve SM-G781N:** bu sürümü ya da daha yenisini, aynı tarihli Skyward ile kullanın. Eskileri bu modelleri reddeder. Bu modellerde ilk
+> kurulumu biz denemedik; bir sorun çıkarsa lütfen issue açın.
 
 ### İlk kurulum (stok yazılımdan)
 1. **Her şeyi yedekleyin.** Bu işlem telefonu siler.
@@ -127,12 +127,12 @@ silme yok.** Uygulamalarınız, dosyalarınız ve ayarlarınız korunur. Bu ROM'
 2. Bootloader kilidini açın: Geliştirici seçenekleri → OEM kilidi açma; sonra indirme (download) modunda Ses Açma tuşuna uzun basın.
    Telefon sıfırlanır.
 3. İndirme modunda Odin'i açın, "Auto Reboot" işaretini kaldırın. `Skyward-r8q-…-AP.tar.md5` dosyasını **AP**'ye, modelinizin
-   vbmeta dosyasını (`vbmeta-disabled-SM-G780G.tar.md5` ya da `vbmeta-disabled-SM-G781B.tar.md5`) **USERDATA**'ya koyup Start'a
+   vbmeta dosyasını (`vbmeta-disabled-SM-….tar.md5`, adında modeliniz yazar) **USERDATA**'ya koyup Start'a
    basın. Odin PASS deyince Ses Kısma + Güç ile ekran kapanana kadar basılı tutun, hemen ardından USB kablosu takılıyken Ses Açma +
    Güç'e Skyward görünene kadar basın (önce stok Android açılırsa özel recovery'nin yerine kendi recovery'sini yazar).
 4. Skyward'da **Wipe → Factory reset → Keep nothing** seçin ve kaydırarak onaylayın. Şifreleme nedeniyle **yalnız bir kez**,
-   stoktan ya da başka bir ROM'dan gelirken gerekir ve her şeyi siler. Skyward'ın fabrika ayarı bu telefonda bu sürümle yeni
-   ve bu sürümden önce bir S20 FE'de çalıştırılmadı (önceki sürümlerde bu adım OrangeFox ile yapılıyordu). Hata verip durursa sistemi başlatmayın: ekranda yazanı not edip
+   stoktan ya da başka bir ROM'dan gelirken gerekir ve her şeyi siler. Skyward'ın fabrika ayarını
+   bir S20 FE'de biz çalıştırmadık (2026.12.15'ten önceki sürümlerde bu adım OrangeFox ile yapılıyordu). Hata verip durursa sistemi başlatmayın: ekranda yazanı not edip
    bir issue açın.
 5. Kurulum uygulamasını çalıştırın (aşağıda). İlerlemenin %47 civarında "Total xfer: 1.00x" yazısıyla bitmesi normaldir.
 6. Sistemi başlatın. İlk açılış birkaç dakika sürer: telefon depolamasını şifreler ve bütün uygulamaları hazırlar. **Samsung logosu

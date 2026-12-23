@@ -47,7 +47,12 @@ changes are **required** just to boot and keep hardware working. Others are fixe
 | Front camera 32 MP toggle | Shown only in 3:4, where it changes the picture size. |
 | Camera Assistant auto lens | Lets the auto lens switching option work, so the telephoto lens can stay at 3x. |
 | Now Brief (Galaxy S26 Smart suggestions + Moments) | The S23 firmware ships the "basic" Smart suggestions build without the service the One UI 9 lock screen binds to for the Now Brief card. The apps are not in the patch (Samsung binaries); see the README for where builders get them. |
-| Raito Kernel app (formerly "Kernel updates") | Installs kernel-only update packages without a full ROM flash. Source: [s20fe-updates](https://github.com/YatogamiRaito/s20fe-updates). |
+| "Hi Bixby" | The S23 app sent the audio DSP a voice model it cannot read, and the DSP crashed again and again. It now gets the 32-bit model. |
+| Secure element on the 5G models | On the SM-G781B its service never started, because the bootloader does not report the chip. The stock agent app (`ESEServiceAgent`) is included on the 5G models. |
+| Photo Remaster | Small pictures came out black or crashed the app, because the upscaler model the S23 configuration names was missing. The models already in the ROM are used. |
+| Status bar size | A preference, not a fix: the clock, network speed, battery and notification icons are 15% larger. |
+| Wallpapers | The wallpapers of the Galaxy S20 FE, S24 Ultra and S26 Ultra are added to the list of the S23's wallpaper package. The interactive ones run on the Samsung wallpaper app that is already in the ROM; their videos are re-encoded for this phone's screen. |
+| Raito Kernel app (formerly "Kernel updates") | Installs kernel-only update packages without a full ROM flash. It can also record a problem report, with personal data removed, for you to share. It checks the signed list once a day and notifies, can put back the kernel the last update replaced, and can replace the recovery with Skyward or OrangeFox. Source: [s20fe-updates](https://github.com/YatogamiRaito/s20fe-updates). |
 
 ## Memory and storage
 
@@ -68,13 +73,17 @@ changes are **required** just to boot and keep hardware working. Others are fixe
 | Bundled manager, allowed as a system preload | One UI skips system apps that are not in its preload allow list; a sysconfig entry allows the manager. |
 | NoMount in the kernel | Lets the NoMount module (a BakaSU metamodule) place module files by path redirection in the kernel instead of mounts, which apps can see. Imported by Shiroyura (s20fe-kernel pull request #2) from [maxsteeel/nomount](https://github.com/maxsteeel/nomount). |
 | Manager signature | The kernel accepts only the bundled manager, signed with this ROM's key; other manager builds, including the official ones, are not recognised. |
-| Manager: update check off, no "unofficial" notice | The bundled manager is BakaSU v4.2.0-rc3 (35308, commit `ee6f4c6d`, GPL-3.0). Official managers cannot work with this kernel, so the manager does not offer updates and does not warn that it is not the official build. Only these two code paths were changed. |
+| Manager: update check off, no "unofficial" notice | The bundled manager is BakaSU v1.0.0 (35341, commit `5a0e8dd6`, GPL-3.0; UAPI 7, the same as the kernel part: the two are updated together). Official managers cannot work with this kernel, so the manager does not offer updates and does not warn that it is not the official build. Only these two code paths were changed. |
 
 ## Installer
-- The package checks `ro.boot.em.model` and refuses to install on anything but the SM-G780G and the SM-G781B. It ships the
-  SM-G780G vendor software; on an SM-G781B that model's own audio calibration, camera tuning and IPA firmware (from stock
-  G781BXXSIHYJ1) are bind-mounted over the G780G files at early boot, and the kernel carries the SM-G781B's Samsung LSI NFC/eSE
-  drivers.
+- The package checks `ro.boot.em.model` and installs only on the SM-G780G, SM-G781B, SM-G7810 and SM-G781N. It ships the SM-G780G vendor
+  software; on the three 5G models, that model's own audio calibration, camera tuning, IPA firmware and secure element library are bind-mounted over
+  the G780G files at early boot. The kernel carries their Samsung LSI NFC/eSE drivers and, for the SM-G781N, the Melfas touchscreen driver. The
+  SM-G7810 and SM-G781N have not been tested on a phone.
+
+## Removed apps
+- Samsung's analytics agents (DeviceQualityAgent, DiagMonAgent, SOAgent), the Knox analytics uploader, ad consent, Amazon App Manager, OMC Agent
+  (carrier app installer), the Samsung Kids installer, AR Emoji and Sticker Center, and two test apps.
 
 ## Kernel
 The kernel is the [UN1CA](https://github.com/salvogiangri/UN1CA) S20 FE kernel (Linux 4.19) with many subsystems brought forward

@@ -24,25 +24,24 @@ with a heavily updated custom kernel.
 
 | | |
 |---|---|
-| **Supported models** | **SM-G780G** (S20 FE, Snapdragon 865, codename `r8q`) and **SM-G781B** (S20 FE 5G, same board); one ROM and one kernel for all models |
-| **Coming with the next release** | **SM-G7810** (S20 FE 5G, China/Hong Kong) and **SM-G781N** (S20 FE 5G, Korea). The 2026.12.18 zip refuses them. Their support has not been tested on a phone yet |
+| **Supported models** | **SM-G780G** (S20 FE, Snapdragon 865, codename `r8q`) and **SM-G781B** (S20 FE 5G, same board); **SM-G7810** (S20 FE 5G, China/Hong Kong) and **SM-G781N** (S20 FE 5G, Korea) are supported but not tested on a phone by us. One ROM and one kernel for all models |
 | **Not supported** | SM-G780F (Exynos) and the US/Canada variants (SM-G781U, U1, W, V). Different hardware/firmware; do not flash. The installer refuses them |
 | **Base firmware** | G780G stock One UI (BTU) vendor; system from Galaxy S23 (SM-S911B) One UI 9 |
 | **Android** | 17 (SDK 37), One UI 9 |
 | **Kernel** | Linux 4.19.325-cip137 with large backports (see below) |
 | **Root** | BakaSU (a KernelSU fork), built in; off until you grant it |
 | **Status** | Daily-driven on one device. See [Known issues](#known-issues) |
-| **Latest release** | [2026.12.18](../../releases/latest) |
+| **Latest release** | [2026.12.23](../../releases/latest) |
 
 ---
 
-## What's new in 2026.12.18
+## What's new in 2026.12.23
 
-- **Samsung Camera 17.0**, fitted to the S20 FE (EXIF model, 0.5x distortion correction, motion photos).
-- **NoMount** in the kernel, for the NoMount module (thanks to Shiroyura).
-- **One UI 9 apps** instead of older copies: Game Booster 9.0 (Game Booster+ works), wallpapers, media search, Link to Windows.
-- **Rust Binder only**: the C Binder driver is removed from the kernel.
-- **Fixed:** portrait mode on the front and rear camera; black camera preview in face recognition setup.
+- **SM-G7810 and SM-G781N** are accepted (not tested on a phone by us).
+- **BakaSU v1.0.0** (UAPI 7). Root users: modules stay off on the first start; open BakaSU once, then restart the phone.
+- **Wallpapers** of the Galaxy S20 FE, S24 Ultra and S26 Ultra, the interactive ones included.
+- **Raito Kernel 2.4.0**: new design, problem report, daily check, return to the previous kernel, change of the recovery.
+- **Fixed:** freezes of up to a minute under heavy storage load; black pictures in Photo Remaster; "Hi Bixby"; the secure element of the SM-G781B.
 
 Every release and what changed in it: **[CHANGELOG.md](CHANGELOG.md)**. Why the ROM changes the stock firmware: [CHANGES.md](CHANGES.md).
 
@@ -71,11 +70,12 @@ Every release and what changed in it: **[CHANGELOG.md](CHANGELOG.md)**. Why the 
 | Samsung Camera 17.0 | ✅ | One UI 9 camera, fitted to the S20 FE: EXIF model, 0.5x lens distortion correction, motion photos |
 | Night photos | ✅ | Samsung night processing step restored |
 | Night mode in third-party camera apps (e.g. Instagram) | ✅ | Front and rear camera use a single frame |
-| Root (BakaSU) | ✅ | Manager preinstalled; root only for apps you allow |
+| Wallpapers of the S20 FE, S24 Ultra and S26 Ultra | ✅ | Next to the S23's own, the interactive ones included |
+| Root (BakaSU) | ✅ | BakaSU v1.0.0 (UAPI 7); manager preinstalled; root only for apps you allow |
 | SuSFS (hide root from chosen apps) | ✅ | Kernel side built in; install the SuSFS module v2.4.0 from the release |
 | NoMount (module files without mounts) | ✅ | Kernel side built in; used by the [NoMount](https://github.com/maxsteeel/nomount) module |
 | Face recognition | ✅ | Camera preview while registering a face fixed |
-| Kernel-only updates | ✅ | "Raito Kernel" app |
+| Kernel-only updates | ✅ | "Raito Kernel" app; it can also return to the previous kernel and change the recovery |
 | Now Brief | ✅ | From Galaxy S26 |
 | Always-on photo HDR switch | ✅ | UN1CA settings → Extra settings |
 | Google Photos unlimited storage (original quality) | ✅ | From UN1CA, on by default: UN1CA settings → Extra settings → "Unlimited storage on Google Photos". Confirmed by a user |
@@ -93,12 +93,12 @@ forward. Android sees it as a 5.10 kernel.
 | Memory management | 4.19 | **Largely upstream 5.10** |
 | Memory reclaim | Classic LRU | **Multi-Gen LRU** (upstream 7.3 level) |
 | Memory map | rbtree VMAs | **Maple tree + per-VMA locking** (6.x design) |
-| RCU, locking, timekeeping/timers/vDSO, signals | 4.19 | **Upstream 5.10** |
+| RCU, locking, timekeeping/timers/vDSO, signals | 4.19 | **Upstream 5.15** |
 | Binder (Android IPC) | C binder 4.19 | **Rust binder** from Android common kernel 6.18, the only binder driver (C binder removed) |
 | Rust in kernel | — | **Rust support**, rustc 1.100 |
 | File notifications | inotify 4.19 | **fanotify / inotify v7.4** |
 | BPF | 4.19 | Verifier ≈5.12, BTF, cgroup BPF 5.18 features |
-| Block layer, SCSI, device mapper | 4.19 | **Brought forward towards upstream 5.10** (in progress) |
+| Block layer, SCSI, device mapper | 4.19 | **Brought forward towards upstream 5.15** (in progress) |
 | Storage | Legacy block path | **UFS blk-mq + SSG scheduler + HPB** |
 | EROFS (system partitions) | 4.19 | **Upstream 5.15** |
 | zram | 4.19 | Recompression, multiple algorithms (6.x) |
@@ -116,9 +116,9 @@ Android 11 vendor drivers.
 
 | Area | Status |
 |---|---|
-| RCU, timekeeping, locking/IRQ core, signals | ✅ upstream 5.10 |
+| RCU, timekeeping, locking/IRQ core, signals | ✅ upstream 5.15 |
 | Memory management | ✅ largely upstream 5.10 |
-| Block layer + UFS | 🔄 brought forward towards 5.10, then 5.15 |
+| Block layer + UFS | 🔄 brought forward towards 5.15 |
 | VFS, ext4, new mount API, `openat2` | ⏳ |
 | Networking core + netfilter | ⏳ |
 | arm64 core | ⏳ |
@@ -136,14 +136,14 @@ Android 11 vendor drivers.
 | Windows PC + USB-C cable | — | everything |
 | Samsung USB driver for Windows | [developer.samsung.com/android-usb-driver](https://developer.samsung.com/android-usb-driver) (official) | first install |
 | Odin3 (Samsung's download-mode flasher) | not published by Samsung; widely mirrored, check the checksum of what you download | first install only |
-| Recovery (Skyward) + vbmeta `.tar.md5` | Skyward: [its release](https://github.com/YatogamiRaito/skyward/releases/tag/r8q-2026.12.19); vbmeta: this project's [Releases](../../releases). See [Recovery](#recovery) | first install only |
+| Recovery (Skyward) + vbmeta `.tar.md5` | Skyward: [its release](https://github.com/YatogamiRaito/skyward/releases/tag/r8q-2026.12.23); vbmeta: this project's [Releases](../../releases). See [Recovery](#recovery) | first install only |
 | **Raito Kernel Uploader** (`raito-kernel-uploader.exe`), the installer | [its release](https://github.com/YatogamiRaito/raito-kernel-uploader/releases/latest) | every install/update |
 | The release zip and its `.sha256` | [Releases](../../releases) | every install/update |
 | Android platform-tools (adb) | downloaded automatically by the installer from [Google](https://developer.android.com/tools/releases/platform-tools) | every install/update |
 
 ### Recovery
 The ROM is installed with ADB sideload from the recovery. This project's recovery is **Skyward**, published as
-[its own release](https://github.com/YatogamiRaito/skyward/releases/tag/r8q-2026.12.19) (also as a read-only image for trying it safely); the ROM release carries the `vbmeta` files for the
+[its own release](https://github.com/YatogamiRaito/skyward/releases/tag/r8q-2026.12.23) (also as a read-only image for trying it safely); the ROM release carries the `vbmeta` files for the
 first install. Every command in this guide
 (the installer, `adb sideload`, `adb shell twrp sideload`) also works in OrangeFox and TWRP, so if you already use one of them
 you do not have to switch. Source and credits: [recovery/README.md](recovery/README.md).
@@ -160,9 +160,8 @@ no wipe.** Your apps, files and settings are kept. This works from any earlier r
 > A **factory reset / Format Data** in the recovery (Skyward: Wipe → Factory reset) erases everything on the phone. It is only
 > for the first install from stock or another ROM. Never use it to update.
 
-> **SM-G7810 and SM-G781N:** wait for the next release. The 2026.12.18 zip refuses these models, and the first-time install
-> below does not work on them yet: there is no vbmeta file for them, and Skyward starts read-only on them, so it cannot do the
-> factory reset.
+> **SM-G7810 and SM-G781N:** use this release or a newer one, with the Skyward of the same date. Older ones refuse these models. We have
+> not tried the first-time install on them; if something goes wrong, please open an issue.
 
 ### First-time install (from stock)
 1. **Back up everything.** This process erases the phone.
@@ -170,12 +169,12 @@ no wipe.** Your apps, files and settings are kept. This works from any earlier r
    or newer on the SM-G781B, `G7810ZCU3GVK7` / `G7810ZHU3GVK6` on the SM-G7810, `G781NKSU3FVK6` on the SM-G781N); update it first if it is not.
 2. Unlock the bootloader: Developer options → OEM unlocking, then in download mode long-press Volume Up. The phone resets.
 3. In download mode, open Odin, untick "Auto Reboot", put `Skyward-r8q-…-AP.tar.md5` in **AP** and the vbmeta file of your
-   model (`vbmeta-disabled-SM-G780G.tar.md5` or `vbmeta-disabled-SM-G781B.tar.md5`) in **USERDATA**, and press Start. When
+   model (`vbmeta-disabled-SM-….tar.md5`, with the name of your model) in **USERDATA**, and press Start. When
    Odin says PASS, hold Volume Down + Power until the screen goes off, then at once hold Volume Up + Power with the USB cable
    connected until Skyward appears (if stock Android boots first, it replaces the custom recovery).
 4. In Skyward: **Wipe → Factory reset → Keep nothing**, then slide to confirm. This is needed only this once, when coming from
-   stock or another ROM, because of encryption; it erases everything. Skyward's factory reset is new on this phone in this
-   release and was not run on an S20 FE before it (earlier releases used OrangeFox for this step). If it stops with an error, do not start the system: note what the
+   stock or another ROM, because of encryption; it erases everything. We have not run Skyward's
+   factory reset on an S20 FE ourselves (releases before 2026.12.15 used OrangeFox for this step). If it stops with an error, do not start the system: note what the
    screen says and open an issue.
 5. Run the installer (see below). The progress stops around 47% with "Total xfer: 1.00x" — that is normal.
 6. Reboot to system. The first boot takes several minutes: the phone encrypts its storage and sets up every app. **Do not turn it
@@ -254,9 +253,10 @@ The kernel is licensed under **GPL-2.0** and the build system under **GPL-3.0**.
   The Galaxy S26 Now Brief apps are Samsung binaries and are not in the patch: copy `system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk`
   and `system/priv-app/Moments/Moments.apk` from the SM-S948B firmware `S948BXXS7BZL3` into `target/r8q/patches/nowbrief_s26/`
   (same paths) before building.
-- **BakaSU manager:** the bundled APK is the [BakaSU](https://github.com/ReSukiSU/ReSukiSU) manager v4.2.0-rc3 (35308,
-  commit `ee6f4c6d`, GPL-3.0), arm64 release build, with two changes in its code: the "check for updates" setting defaults to off,
-  and the "not the official manager" notice is not shown (official managers cannot work with this kernel). It is re-signed with
+  The wallpapers in `target/r8q/patches/wallpapers/res` are Samsung's and are not in the patch either.
+- **BakaSU manager:** the bundled APK is the [BakaSU](https://github.com/ReSukiSU/ReSukiSU) manager v1.0.0 (35341,
+  commit `5a0e8dd6`, GPL-3.0), arm64 release build, with two changes in its code: the update checks default to off,
+  and the "not the official manager" check expects this ROM's key (official managers cannot work with this kernel). It is re-signed with
   this ROM's own key, which the kernel accepts as the only manager.
 - **Kernel:** [YatogamiRaito/s20fe-kernel](https://github.com/YatogamiRaito/s20fe-kernel) (build notes in `README.r8q.md`,
   list of backported upstream commits in `BACKPORTS.tsv`)

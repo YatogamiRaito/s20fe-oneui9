@@ -22,16 +22,16 @@ SHA-256 checksums are listed in the release notes.
   ROM and kernel zips write only what they need (system partitions, boot, dtbo);
 - does the factory reset of the first install (Wipe → Factory reset → Keep nothing): it makes the data partition afresh and
   the ROM encrypts it on its first start. Before erasing it checks that the tools, the partitions and the charge are ready.
-  This is new on this phone in release 2026.12.15 and was not run on an S20 FE before it; until then the first install used
-  OrangeFox for this step.
+  We have not run it on an S20 FE ourselves; releases before 2026.12.15 used OrangeFox for this step.
+- installs its own updates from the Skyward releases. This is new in 2026.12.23 and has not been tried on a phone yet.
 
 Like other recoveries for this ROM, Skyward cannot decrypt the data partition. It does not need to: it sideloads and resets.
 
-On the SM-G7810 and SM-G781N, which the ROM supports from the next release on, Skyward starts read-only and no vbmeta file is
-provided yet.
+On the SM-G7810 and SM-G781N, use the Skyward of release 2026.12.23 or newer: older ones start read-only on them. The vbmeta files of
+all four models are in the ROM release.
 
-Tested on the SM-G780G. On the SM-G781B it uses the same kernel, but it has not been confirmed by an SM-G781B owner yet; try the
-read-only image first.
+Tested on the SM-G780G. On the SM-G781B it uses the same kernel, but it has not been confirmed by an SM-G781B owner yet, and nobody has
+tried it on the SM-G7810 and SM-G781N; try the read-only image first.
 
 ## Source and credits
 - Source: [YatogamiRaito/skyward](https://github.com/YatogamiRaito/skyward) (AGPL-3.0-or-later), branch `main`; the commit is in

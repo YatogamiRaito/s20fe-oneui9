@@ -4,6 +4,39 @@ Galaxy S20 FE için Raito ROM'un bütün sürümleri, en yenisi üstte. İndirme
 Önceki herhangi bir sürümden güncellemek verilerinizi korur: [Güncelleme](README.tr.md#bu-rom-zaten-kurulu-mu-güncelleme).
 ROM'un stok yazılımı neden değiştirdiği: [CHANGES.md](CHANGES.md) (İngilizce). English: [CHANGELOG.md](CHANGELOG.md).
 
+## 2026.12.23
+
+_23 Aralık 2026 · çekirdek [`212d688391bb`](https://github.com/YatogamiRaito/s20fe-kernel/commit/212d688391bb)_
+
+> **Root kullananlar:** çekirdek ve BakaSU uygulaması birlikte değişir. Güncellemeden sonraki ilk açılışta root modülleri kapalı kalır: BakaSU'yu bir kez
+> açın, sonra telefonu yeniden başlatın.
+
+### Eklenenler
+- **SM-G7810 (Çin/Hong Kong) ve SM-G781N (Kore):** ROM, çekirdek ve Skyward bu iki 5G modelini kabul eder. Her biri kendi ses, kamera ve IPA dosyalarını
+  kullanır; çekirdekte SM-G781N'in dokunmatik ekran sürücüsü vardır. Bu modelleri telefonda biz denemedik.
+- **BakaSU v1.0.0** (UAPI 7): root yöneticisi ve çekirdek tarafı. Yeni Zygisk Next sürümleri bunu ister.
+- S23'ün kendi duvar kâğıtlarının yanında **Galaxy S20 FE, S24 Ultra ve S26 Ultra duvar kâğıtları**, etkileşimli olanlar dahil. Varsayılan duvar kâğıdı değişmez.
+- **Raito Kernel 2.4.0:** yeni tasarım; kişisel bilgileri silinmiş hâlde kaydedip paylaşabileceğiniz sorun raporu; yeni sürümleri haber veren günlük
+  denetim; önceki çekirdeğe dönüş; recovery'yi Skyward ile OrangeFox arasında değiştirme.
+- **Skyward ve Windows kurulum uygulaması bu sürüme eklendi**; gereken her şey tek yerde.
+
+### Değişenler
+- **Kurulum aracı artık bir uygulama:** `install.ps1` yerine `raito-kernel-uploader.exe`. İlk kurulumda adım adım yol gösterir, 17 dil bilir.
+- **Üst çubuk:** saat, ağ hızı, pil ve bildirim simgeleri %15 daha büyük.
+- **Daha yeni çekirdek altyapısı, Linux 5.15'e kadar:** RCU, zamanlayıcılar, kilitler, kesmeler ve sinyaller (578 upstream commit) ile blok, SCSI ve UFS
+  depolama katmanları (351 upstream commit).
+- **Kaldırılan uygulamalar:** Samsung'un analiz araçları (DeviceQualityAgent, DiagMonAgent, SOAgent: önceki sürümlerde gözden kaçmıştı), Knox analiz
+  yükleyicisi, reklam onayı, Amazon App Manager, OMC Agent (operatör uygulaması yükleyicisi), Çocuk Modu yükleyicisi, AR Emoji ve Çıkartma Merkezi, iki test uygulaması.
+
+### Düzeltilenler
+- **Telefon yoğun depolama yükünde bir dakikaya kadar donabiliyordu**, açılışta da. Bir işlemci çekirdeği depolama kuyruğunda sonsuz döngüye giriyordu. Bu
+  hata 2026.12.18 çekirdeğinde var.
+- **Photo Remaster:** küçük resimler siyah çıkıyor ya da uygulama çöküyordu.
+- **"Hi Bixby":** açılınca ses işlemcisi art arda çöküyor, yeniden başlarken ses kesiliyordu.
+- **SM-G781B, güvenli öğe:** servisi hiç başlamıyor, onu bekleyen uygulamalar yanıt vermiyordu. 5G modellerine stok yazılımdaki güvenli öğe aracısı da eklendi.
+- F2FS, zram, FUSE, ALSA, USB, HID, SCSI ve AIO'da bellek güvenliği ve veri hataları için **40 düzeltme**.
+- **USB Ethernet bağdaştırıcıları ve oyun kolları:** stok çekirdeğin sürücü ayarları geri geldi.
+
 ## 2026.12.18
 
 _18 Aralık 2026 · çekirdek [`9ec7ac88ce7a`](https://github.com/YatogamiRaito/s20fe-kernel/commit/9ec7ac88ce7a)_

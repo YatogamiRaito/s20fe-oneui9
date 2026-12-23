@@ -4,6 +4,40 @@ Every release of Raito ROM for the Galaxy S20 FE, newest first. Downloads and ch
 Updating from any earlier release keeps your data: see [Updating](README.md#already-on-this-rom-updating).
 Why the ROM changes the stock firmware at all: [CHANGES.md](CHANGES.md). Türkçe: [CHANGELOG.tr.md](CHANGELOG.tr.md).
 
+## 2026.12.23
+
+_23 December 2026 · kernel [`212d688391bb`](https://github.com/YatogamiRaito/s20fe-kernel/commit/212d688391bb)_
+
+> **Root users:** the kernel and the BakaSU app change together. On the first start after the update the root modules stay off: open BakaSU once,
+> then restart the phone.
+
+### Added
+- **SM-G7810 (China/Hong Kong) and SM-G781N (Korea):** the ROM, the kernel and Skyward accept these two 5G models. Each uses its own audio, camera and IPA
+  files, and the kernel has the touchscreen driver of the SM-G781N. They have not been tested on a phone by us.
+- **BakaSU v1.0.0** (UAPI 7), the root manager and its kernel part. Newer Zygisk Next builds ask for it.
+- **Wallpapers of the Galaxy S20 FE, S24 Ultra and S26 Ultra** next to the S23's own, the interactive ones included. The default wallpaper does not change.
+- **Raito Kernel 2.4.0:** a new design; a problem report you can record and share, with personal data removed; a daily check that notifies you about new
+  versions; return to the previous kernel; and a change of the recovery between Skyward and OrangeFox.
+- **Skyward and the Windows installer are attached to this release**, so everything needed is in one place.
+
+### Changed
+- **The installer is now an app:** `raito-kernel-uploader.exe` replaces `install.ps1`. It guides you through the first installation and speaks 17 languages.
+- **Status bar:** the clock, network speed, battery and notification icons are 15% larger.
+- **Newer kernel core, from Linux up to 5.15:** RCU, timers, locking, interrupts and signals (578 upstream commits), and the block, SCSI and UFS storage
+  layers (351 upstream commits).
+- **Removed apps:** Samsung's analytics agents (DeviceQualityAgent, DiagMonAgent, SOAgent: earlier releases missed them), the Knox analytics uploader, ad
+  consent, Amazon App Manager, OMC Agent (carrier app installer), the Samsung Kids installer, AR Emoji and Sticker Center, and two test apps.
+
+### Fixed
+- **The phone could freeze for up to a minute** under heavy storage load, also while starting. A processor core was caught in an endless loop in the
+  storage queue. The 2026.12.18 kernel has this bug.
+- **Photo Remaster:** small pictures came out black or the app crashed.
+- **"Hi Bixby":** turning it on crashed the audio processor again and again, with no sound while it restarted.
+- **SM-G781B, secure element:** its service never started, and apps that waited for it stopped responding. Samsung's secure element agent of the stock
+  firmware is included on the 5G models.
+- **40 fixes** for memory-safety and data bugs in F2FS, zram, FUSE, ALSA, USB, HID, SCSI and AIO.
+- **USB Ethernet adapters and game controllers:** the driver settings of the stock kernel are back.
+
 ## 2026.12.18
 
 _18 December 2026 · kernel [`9ec7ac88ce7a`](https://github.com/YatogamiRaito/s20fe-kernel/commit/9ec7ac88ce7a)_
