@@ -27,7 +27,8 @@ SHA-256 checksums are listed in the release notes.
 
 Like other recoveries for this ROM, Skyward cannot decrypt the data partition. It does not need to: it sideloads and resets.
 
-On the SM-G7810 and SM-G781N Skyward starts read-only, and no vbmeta file is provided for them yet.
+On the SM-G7810 and SM-G781N, which the ROM supports from the next release on, Skyward starts read-only and no vbmeta file is
+provided yet.
 
 Tested on the SM-G780G. On the SM-G781B it uses the same kernel, but it has not been confirmed by an SM-G781B owner yet; try the
 read-only image first.

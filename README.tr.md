@@ -24,7 +24,8 @@ tabanlıdır ve büyük ölçüde güncellenmiş özel bir çekirdekle gelir.
 
 | | |
 |---|---|
-| **Desteklenen modeller** | **SM-G780G** (S20 FE, Snapdragon 865, kod adı `r8q`) ve **SM-G781B** (S20 FE 5G, aynı kart); ayrıca Çin/Hong Kong **SM-G7810** ve Kore **SM-G781N** (henüz telefonda denenmedi). Hepsi için tek ROM ve tek çekirdek |
+| **Desteklenen modeller** | **SM-G780G** (S20 FE, Snapdragon 865, kod adı `r8q`) ve **SM-G781B** (S20 FE 5G, aynı kart); bütün modeller için tek ROM ve tek çekirdek |
+| **Sonraki sürümle gelecek** | **SM-G7810** (S20 FE 5G, Çin/Hong Kong) ve **SM-G781N** (S20 FE 5G, Kore). 2026.12.18 zip'i bunları reddeder. Destekleri henüz telefonda denenmedi |
 | **Desteklenmeyen** | SM-G780F (Exynos) ve ABD/Kanada modelleri (SM-G781U, U1, W, V). Donanım ve yazılımları farklıdır, kurmayın; kurulum betiği bunları reddeder |
 | **Temel yazılım** | Vendor: G780G stok One UI (BTU); sistem: Galaxy S23 (SM-S911B) One UI 9 |
 | **Android** | 17 (SDK 37), One UI 9 |
@@ -115,8 +116,8 @@ silme yok.** Uygulamalarınız, dosyalarınız ve ayarlarınız korunur. Bu ROM'
 > Recovery'deki **fabrika ayarı / Format Data** (Skyward: Wipe → Factory reset) telefondaki her şeyi siler. Yalnız stoktan ya da
 > başka bir ROM'dan ilk kurulum içindir. Güncellemek için asla kullanmayın.
 
-> **SM-G7810 ve SM-G781N:** aşağıdaki ilk kurulum bu modellerde henüz çalışmaz. vbmeta dosyaları yok ve Skyward bu
-> modellerde salt okunur açıldığı için fabrika ayarı yapamaz.
+> **SM-G7810 ve SM-G781N:** sonraki sürümü bekleyin. 2026.12.18 zip'i bu modelleri reddeder; aşağıdaki ilk kurulum da bu
+> modellerde henüz çalışmaz: vbmeta dosyaları yok ve Skyward salt okunur açıldığı için fabrika ayarı yapamaz.
 
 ### İlk kurulum (stok yazılımdan)
 1. **Her şeyi yedekleyin.** Bu işlem telefonu siler.

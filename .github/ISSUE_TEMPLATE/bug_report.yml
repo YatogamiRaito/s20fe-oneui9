@@ -12,7 +12,7 @@ body:
     id: model
     attributes:
       label: Phone model
-      description: Settings > About phone > Model number. The ROM supports the SM-G780G, SM-G781B, SM-G7810 and SM-G781N.
+      description: Settings > About phone > Model number. The ROM supports the SM-G780G and SM-G781B; the SM-G7810 and SM-G781N only in releases after 2026.12.18.
       options:
         - SM-G780G
         - SM-G781B

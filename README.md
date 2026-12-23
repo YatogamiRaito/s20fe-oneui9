@@ -24,7 +24,8 @@ with a heavily updated custom kernel.
 
 | | |
 |---|---|
-| **Supported models** | **SM-G780G** (S20 FE, Snapdragon 865, codename `r8q`) and **SM-G781B** (S20 FE 5G, same board), plus the China/Hong Kong **SM-G7810** and the Korean **SM-G781N** (not yet tested on a phone); one ROM and one kernel for all |
+| **Supported models** | **SM-G780G** (S20 FE, Snapdragon 865, codename `r8q`) and **SM-G781B** (S20 FE 5G, same board); one ROM and one kernel for all models |
+| **Coming with the next release** | **SM-G7810** (S20 FE 5G, China/Hong Kong) and **SM-G781N** (S20 FE 5G, Korea). The 2026.12.18 zip refuses them. Their support has not been tested on a phone yet |
 | **Not supported** | SM-G780F (Exynos) and the US/Canada variants (SM-G781U, U1, W, V). Different hardware/firmware; do not flash. The installer refuses them |
 | **Base firmware** | G780G stock One UI (BTU) vendor; system from Galaxy S23 (SM-S911B) One UI 9 |
 | **Android** | 17 (SDK 37), One UI 9 |
@@ -158,8 +159,9 @@ no wipe.** Your apps, files and settings are kept. This works from any earlier r
 > A **factory reset / Format Data** in the recovery (Skyward: Wipe → Factory reset) erases everything on the phone. It is only
 > for the first install from stock or another ROM. Never use it to update.
 
-> **SM-G7810 and SM-G781N:** the first-time install below does not work on these models yet. There is no vbmeta file
-> for them and Skyward starts read-only on them, so it cannot do the factory reset.
+> **SM-G7810 and SM-G781N:** wait for the next release. The 2026.12.18 zip refuses these models, and the first-time install
+> below does not work on them yet: there is no vbmeta file for them, and Skyward starts read-only on them, so it cannot do the
+> factory reset.
 
 ### First-time install (from stock)
 1. **Back up everything.** This process erases the phone.
