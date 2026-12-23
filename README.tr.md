@@ -32,11 +32,16 @@ tabanlıdır ve büyük ölçüde güncellenmiş özel bir çekirdekle gelir.
 | **Çekirdek** | Linux 4.19.325-cip137 ve yeni sürümlerden taşınan çok sayıda bileşen |
 | **Root** | BakaSU (KernelSU tabanlı), gömülü; siz izin verene kadar kapalı |
 | **Durum** | Tek bir cihazda günlük kullanılıyor. [Bilinen sorunlara](#bilinen-sorunlar) bakın |
-| **Son sürüm** | [2026.12.23](../../releases/latest) |
+| **Son sürüm** | [2026.12.23-2](../../releases/latest) |
 
 ---
 
-## 2026.12.23 sürümünde neler var
+## 2026.12.23-2 sürümünde neler var
+
+- **Düzeltildi:** duvar kâğıdı seçici her türden yalnız bir duvar kâğıdı gösteriyordu; eklenen etkileşimli duvar kâğıtları oynamıyordu; yüz tanıma kamerası
+  açılamayabiliyordu; korumalı kamera tamponlarında bellek sızıntısı vardı.
+
+2026.12.23'te gelenler:
 
 - **SM-G7810 ve SM-G781N** destekleniyor (telefonda biz denemedik).
 - **BakaSU v1.0.0** (UAPI 7). Root kullananlar: ilk açılışta modüller kapalı kalır; BakaSU'yu bir kez açın, sonra telefonu yeniden başlatın.

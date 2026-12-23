@@ -4,6 +4,19 @@ Galaxy S20 FE için Raito ROM'un bütün sürümleri, en yenisi üstte. İndirme
 Önceki herhangi bir sürümden güncellemek verilerinizi korur: [Güncelleme](README.tr.md#bu-rom-zaten-kurulu-mu-güncelleme).
 ROM'un stok yazılımı neden değiştirdiği: [CHANGES.md](CHANGES.md) (İngilizce). English: [CHANGELOG.md](CHANGELOG.md).
 
+## 2026.12.23-2
+
+_23 Aralık 2026 · çekirdek [`cdf3a55c5dc7`](https://github.com/YatogamiRaito/s20fe-kernel/commit/cdf3a55c5dc7)_
+
+2026.12.23'ün küçük güncellemesi, dört model için de.
+
+### Düzeltilenler
+- **Duvar kâğıtları:** seçici her türden yalnız bir duvar kâğıdı gösteriyordu (bir resim, bir video, bir etkileşimli). Artık 44'ü de listelenir: Galaxy S20 FE,
+  S24 Ultra ve S26 Ultra'dan 32, S23'ün kendisinden 12.
+- **Etkileşimli duvar kâğıtları:** eklenen on tanesi oynamıyordu ve önizlemesi bozuktu.
+- **Yüz tanıma:** bellek parçalandığında kamera açılamayabiliyordu (Rust Binder).
+- Yüz tanımanın kullandığı korumalı kamera tamponlarındaki **çekirdek bellek sızıntısı**.
+
 ## 2026.12.23
 
 _23 Aralık 2026 · çekirdek [`212d688391bb`](https://github.com/YatogamiRaito/s20fe-kernel/commit/212d688391bb)_

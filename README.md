@@ -31,11 +31,16 @@ with a heavily updated custom kernel.
 | **Kernel** | Linux 4.19.325-cip137 with large backports (see below) |
 | **Root** | BakaSU (a KernelSU fork), built in; off until you grant it |
 | **Status** | Daily-driven on one device. See [Known issues](#known-issues) |
-| **Latest release** | [2026.12.23](../../releases/latest) |
+| **Latest release** | [2026.12.23-2](../../releases/latest) |
 
 ---
 
-## What's new in 2026.12.23
+## What's new in 2026.12.23-2
+
+- **Fixed:** the wallpaper picker showed only one wallpaper of each kind; the added interactive wallpapers did not play; the camera of face recognition could
+  fail to start; a memory leak in the protected camera buffers.
+
+And in 2026.12.23:
 
 - **SM-G7810 and SM-G781N** are accepted (not tested on a phone by us).
 - **BakaSU v1.0.0** (UAPI 7). Root users: modules stay off on the first start; open BakaSU once, then restart the phone.

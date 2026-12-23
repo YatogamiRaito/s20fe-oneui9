@@ -51,7 +51,7 @@ changes are **required** just to boot and keep hardware working. Others are fixe
 | Secure element on the 5G models | On the SM-G781B its service never started, because the bootloader does not report the chip. The stock agent app (`ESEServiceAgent`) is included on the 5G models. |
 | Photo Remaster | Small pictures came out black or crashed the app, because the upscaler model the S23 configuration names was missing. The models already in the ROM are used. |
 | Status bar size | A preference, not a fix: the clock, network speed, battery and notification icons are 15% larger. |
-| Wallpapers | The wallpapers of the Galaxy S20 FE, S24 Ultra and S26 Ultra are added to the list of the S23's wallpaper package. The interactive ones run on the Samsung wallpaper app that is already in the ROM; their videos are re-encoded for this phone's screen. |
+| Wallpapers | The wallpapers of the Galaxy S20 FE, S24 Ultra and S26 Ultra are added to the list of the S23's wallpaper package. The interactive ones run on the Samsung wallpaper app that is already in the ROM; their videos are re-encoded for this phone's screen. The picker of One UI 9 shows only the first wallpaper of each kind; this limit is removed. |
 | Raito Kernel app (formerly "Kernel updates") | Installs kernel-only update packages without a full ROM flash. It can also record a problem report, with personal data removed, for you to share. It checks the signed list once a day and notifies, can put back the kernel the last update replaced, and can replace the recovery with Skyward or OrangeFox. Source: [s20fe-updates](https://github.com/YatogamiRaito/s20fe-updates). |
 
 ## Memory and storage

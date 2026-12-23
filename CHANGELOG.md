@@ -4,6 +4,19 @@ Every release of Raito ROM for the Galaxy S20 FE, newest first. Downloads and ch
 Updating from any earlier release keeps your data: see [Updating](README.md#already-on-this-rom-updating).
 Why the ROM changes the stock firmware at all: [CHANGES.md](CHANGES.md). Türkçe: [CHANGELOG.tr.md](CHANGELOG.tr.md).
 
+## 2026.12.23-2
+
+_23 December 2026 · kernel [`cdf3a55c5dc7`](https://github.com/YatogamiRaito/s20fe-kernel/commit/cdf3a55c5dc7)_
+
+A small update of 2026.12.23, for all four models.
+
+### Fixed
+- **Wallpapers:** the picker showed only one wallpaper of each kind (one picture, one video, one interactive). All 44 are listed now: 32 of the Galaxy S20 FE,
+  S24 Ultra and S26 Ultra, and the 12 of the S23.
+- **Interactive wallpapers:** the ten added ones did not play and had a broken preview.
+- **Face recognition:** the camera could fail to start when the memory was fragmented (Rust Binder).
+- **Kernel memory leak** in the protected camera buffers that face recognition uses.
+
 ## 2026.12.23
 
 _23 December 2026 · kernel [`212d688391bb`](https://github.com/YatogamiRaito/s20fe-kernel/commit/212d688391bb)_
