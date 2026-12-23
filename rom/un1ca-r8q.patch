@@ -644030,10 +644030,10 @@ index 0000000000000000000000000000000000000000..62716200aa48bfd2bc5e3f57a7c9d982
 +    json.dump(info, f, ensure_ascii=False, indent=2)
 diff --git a/target/r8q/patches/wallpapers/customize.sh b/target/r8q/patches/wallpapers/customize.sh
 new file mode 100644
-index 0000000000000000000000000000000000000000..d43131e97d73ba8af867eeaf237bc62e9c9c3069
+index 0000000000000000000000000000000000000000..8f5ad7e2cf89a9f899ec1803eb5f4f9b2012b82d
 --- /dev/null
 +++ b/target/r8q/patches/wallpapers/customize.sh
-@@ -0,0 +1,14 @@
+@@ -0,0 +1,26 @@
 +SKIPUNZIP=1
 +
 +# The donor's wallpaper package lists its wallpapers in res/raw/resources_info.json; the picker and the framework read
@@ -644041,12 +644041,24 @@ index 0000000000000000000000000000000000000000..d43131e97d73ba8af867eeaf237bc62e
 +# The interactive ones (type 10, "infinity") are played by com.samsung.android.wallpaper.live, which is the same version
 +# (2.8.78.0) on the S23 and the S26 Ultra. Their videos are re-encoded from 1440x3120 to 2400 lines; the frame count,
 +# the frame rate and "every frame is a key frame" are kept, because the list addresses them by frame number.
++# They have to be labelled Main 10: x265 calls such a stream RExt, which the SM8250 decoder refuses.
 +# Sources: SM-G780G stock, SM-S928B S928BXXS6EZK1, SM-S948B S948BXXS7BZL3.
 +LOG_STEP_IN "- Adding Galaxy S20 FE, S24 Ultra and S26 Ultra wallpapers"
 +DECODE_APK "system" "system/priv-app/wallpaper-res/wallpaper-res.apk"
 +EVAL "cp -f \"$MODPATH/res/drawable-nodpi/\"*.webp \"$APKTOOL_DIR/system/priv-app/wallpaper-res/wallpaper-res.apk/res/drawable-nodpi/\""
 +EVAL "cp -f \"$MODPATH/res/raw/\"*.mp4 \"$APKTOOL_DIR/system/priv-app/wallpaper-res/wallpaper-res.apk/res/raw/\""
 +EVAL "python3 \"$MODPATH/add_to_list.py\" \"$MODPATH/list.json\" \"$APKTOOL_DIR/system/priv-app/wallpaper-res/wallpaper-res.apk/res\""
++
++# The picker (One UI 9) keeps only the first video, the first interactive and the first still picture of that list and
++# drops the rest, the donor's own ones included. These are the three "already have one" checks of its Featured list.
++for i in "v1, :cond_4" "v4, :cond_6" "v3, :cond_8"; do
++    SMALI_PATCH "system" "system/priv-app/DressRoom/DressRoom.apk" \
++        "smali_classes2/o4/n.smali" "replace" \
++        "d(Z)Ljava/util/List;" \
++        "if-gtz $i" \
++        "nop"
++done
++unset i
 +LOG_STEP_OUT
 diff --git a/target/r8q/patches/wallpapers/list.json b/target/r8q/patches/wallpapers/list.json
 new file mode 100644
