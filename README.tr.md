@@ -97,7 +97,7 @@ Bütün sürümler ve değişiklikleri: **[CHANGELOG.tr.md](CHANGELOG.tr.md)**.
 | Odin3 | Samsung yayınlamıyor, birçok sitede var; indirdiğiniz dosyanın sağlama toplamını kontrol edin | Yalnız ilk kurulum |
 | Recovery (Skyward) ve vbmeta `.tar.md5` dosyaları | Skyward: [kendi sürümü](https://github.com/YatogamiRaito/skyward/releases/tag/r8q-2026.12.23); vbmeta: [Releases](../../releases) | Yalnız ilk kurulum |
 | Kurulum uygulaması **Raito Kernel Uploader** (`raito-kernel-uploader.exe`) | [Kendi sürümü](https://github.com/YatogamiRaito/raito-kernel-uploader/releases/latest) | Her kurulum ve güncelleme |
-| ROM zip'i ve `.sha256` dosyası | [Releases](../../releases) | Her kurulum ve güncelleme |
+| ROM zip'i ve `.sha256` dosyası | [yatogami.com/s20fe](https://yatogami.com/s20fe/?lang=tr) (en yeni sürüm; kurulum uygulaması ve recovery de orada) | Her kurulum ve güncelleme |
 | Android platform-tools (adb) | Kurulum uygulaması Google'dan kendisi indirir | Her kurulum ve güncelleme |
 
 ROM recovery'den ADB sideload ile kurulur. Projenin recovery'si **Skyward** [kendi sürümüyle](https://github.com/YatogamiRaito/skyward/releases/tag/r8q-2026.12.23) yayımlanır (güvenle

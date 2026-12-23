@@ -138,7 +138,7 @@ Android 11 vendor drivers.
 | Odin3 (Samsung's download-mode flasher) | not published by Samsung; widely mirrored, check the checksum of what you download | first install only |
 | Recovery (Skyward) + vbmeta `.tar.md5` | Skyward: [its release](https://github.com/YatogamiRaito/skyward/releases/tag/r8q-2026.12.23); vbmeta: this project's [Releases](../../releases). See [Recovery](#recovery) | first install only |
 | **Raito Kernel Uploader** (`raito-kernel-uploader.exe`), the installer | [its release](https://github.com/YatogamiRaito/raito-kernel-uploader/releases/latest) | every install/update |
-| The release zip and its `.sha256` | [Releases](../../releases) | every install/update |
+| The ROM zip and its `.sha256` | [yatogami.com/s20fe](https://yatogami.com/s20fe/) (the newest version; the installer and the recovery are there too) | every install/update |
 | Android platform-tools (adb) | downloaded automatically by the installer from [Google](https://developer.android.com/tools/releases/platform-tools) | every install/update |
 
 ### Recovery
