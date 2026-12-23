@@ -137,22 +137,23 @@ Android 11 vendor drivers.
 | Samsung USB driver for Windows | [developer.samsung.com/android-usb-driver](https://developer.samsung.com/android-usb-driver) (official) | first install |
 | Odin3 (Samsung's download-mode flasher) | not published by Samsung; widely mirrored, check the checksum of what you download | first install only |
 | Recovery (Skyward) + vbmeta `.tar.md5` | Skyward: [its release](https://github.com/YatogamiRaito/skyward/releases/tag/r8q-2026.12.19); vbmeta: this project's [Releases](../../releases). See [Recovery](#recovery) | first install only |
-| `install.ps1` + the release zip and its `.sha256` | [Releases](../../releases) | every install/update |
-| Android platform-tools (adb) | downloaded automatically by `install.ps1` from [Google](https://developer.android.com/tools/releases/platform-tools) | every install/update |
+| **Raito Kernel Uploader** (`raito-kernel-uploader.exe`), the installer | [its release](https://github.com/YatogamiRaito/raito-kernel-uploader/releases/latest) | every install/update |
+| The release zip and its `.sha256` | [Releases](../../releases) | every install/update |
+| Android platform-tools (adb) | downloaded automatically by the installer from [Google](https://developer.android.com/tools/releases/platform-tools) | every install/update |
 
 ### Recovery
 The ROM is installed with ADB sideload from the recovery. This project's recovery is **Skyward**, published as
 [its own release](https://github.com/YatogamiRaito/skyward/releases/tag/r8q-2026.12.19) (also as a read-only image for trying it safely); the ROM release carries the `vbmeta` files for the
 first install. Every command in this guide
-(`install.ps1`, `adb sideload`, `adb shell twrp sideload`) also works in OrangeFox and TWRP, so if you already use one of them
+(the installer, `adb sideload`, `adb shell twrp sideload`) also works in OrangeFox and TWRP, so if you already use one of them
 you do not have to switch. Source and credits: [recovery/README.md](recovery/README.md).
 
 ### Already on this ROM? Updating
-You need only the new release zip, its `.sha256` and the new `install.ps1`. **No Odin, no stock firmware, no Format Data,
+You need only the new release zip, its `.sha256` and the installer, `raito-kernel-uploader.exe`. **No Odin, no stock firmware, no Format Data,
 no wipe.** Your apps, files and settings are kept. This works from any earlier release of this ROM.
 1. Put the three files in one folder on the PC.
 2. Connect the phone (Android with USB debugging on, or in the recovery).
-3. Run `powershell -ExecutionPolicy Bypass -File install.ps1 -Zip .\<file>.zip` (see [Installer](#installer)).
+3. Double-click `raito-kernel-uploader.exe` and press **Check the zip and the phone** (see [Installer](#installer)).
 4. When it finishes, choose Reboot → System.
 
 > [!CAUTION]
@@ -190,13 +191,19 @@ on the logo after about 15 minutes):
    needed again only if this does not help.
 
 ### Installer
-`install.ps1` downloads adb from Google if needed, checks that the connected phone is a supported model, verifies the file
-checksum, reboots to recovery and sideloads the zip. It works the same with Skyward and OrangeFox and never formats or wipes
-anything. Put the zip and its `.sha256` next to it, then:
+[Raito Kernel Uploader](https://github.com/YatogamiRaito/raito-kernel-uploader) is a single Windows exe; nothing has to be
+installed. It downloads adb from Google if needed, checks that the connected phone is a supported model, verifies the file
+checksum, says whether the phone needs stock firmware or Format Data first, reboots to recovery and sideloads the zip. It works
+the same with Skyward and OrangeFox and never formats or wipes anything.
 
-```powershell
-powershell -ExecutionPolicy Bypass -File install.ps1 -Zip .\<file>.zip
-```
+1. Download `raito-kernel-uploader.exe` from [its release](https://github.com/YatogamiRaito/raito-kernel-uploader/releases/latest) and
+   put it in the same folder as the zip and its `.sha256`.
+2. Double-click it. The exe is not signed, so Windows may say "Windows protected your PC": choose **More info**, then
+   **Run anyway**.
+3. Press **Check the zip and the phone**. It asks once more before the phone restarts.
+
+It also runs in a terminal: `raito-kernel-uploader.exe <file>.zip`. If something goes wrong on the phone, **Save a log** in the
+same window makes the file to attach to an issue.
 
 The phone can be running Android (USB debugging on), be in recovery, or already be on the sideload screen (the installer then asks
 you to confirm the model).

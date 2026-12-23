@@ -96,20 +96,21 @@ Bütün sürümler ve değişiklikleri: **[CHANGELOG.tr.md](CHANGELOG.tr.md)**.
 | Samsung USB sürücüsü | [developer.samsung.com/android-usb-driver](https://developer.samsung.com/android-usb-driver) (resmî) | İlk kurulum |
 | Odin3 | Samsung yayınlamıyor, birçok sitede var; indirdiğiniz dosyanın sağlama toplamını kontrol edin | Yalnız ilk kurulum |
 | Recovery (Skyward) ve vbmeta `.tar.md5` dosyaları | Skyward: [kendi sürümü](https://github.com/YatogamiRaito/skyward/releases/tag/r8q-2026.12.19); vbmeta: [Releases](../../releases) | Yalnız ilk kurulum |
-| `install.ps1`, ROM zip'i ve `.sha256` dosyası | [Releases](../../releases) | Her kurulum ve güncelleme |
-| Android platform-tools (adb) | `install.ps1` Google'dan kendisi indirir | Her kurulum ve güncelleme |
+| Kurulum uygulaması **Raito Kernel Uploader** (`raito-kernel-uploader.exe`) | [Kendi sürümü](https://github.com/YatogamiRaito/raito-kernel-uploader/releases/latest) | Her kurulum ve güncelleme |
+| ROM zip'i ve `.sha256` dosyası | [Releases](../../releases) | Her kurulum ve güncelleme |
+| Android platform-tools (adb) | Kurulum uygulaması Google'dan kendisi indirir | Her kurulum ve güncelleme |
 
 ROM recovery'den ADB sideload ile kurulur. Projenin recovery'si **Skyward** [kendi sürümüyle](https://github.com/YatogamiRaito/skyward/releases/tag/r8q-2026.12.19) yayımlanır (güvenle
-denemek için salt okunur imajıyla); ilk kurulum için `vbmeta` dosyaları ROM sürümündedir. Bu rehberdeki her komut (`install.ps1`, `adb sideload`,
+denemek için salt okunur imajıyla); ilk kurulum için `vbmeta` dosyaları ROM sürümündedir. Bu rehberdeki her yol (kurulum uygulaması, `adb sideload`,
 `adb shell twrp sideload`) OrangeFox ve TWRP'de de çalışır; bunlardan birini kullanıyorsanız değiştirmeniz gerekmez.
 Kaynak ve emeği geçenler: [recovery/README.md](recovery/README.md).
 
 ### Bu ROM zaten kurulu mu? Güncelleme
-Yalnız yeni sürümün zip'i, `.sha256` dosyası ve yeni `install.ps1` gerekir. **Odin yok, stok yazılım yok, Format Data yok,
+Yalnız yeni sürümün zip'i, `.sha256` dosyası ve kurulum uygulaması `raito-kernel-uploader.exe` gerekir. **Odin yok, stok yazılım yok, Format Data yok,
 silme yok.** Uygulamalarınız, dosyalarınız ve ayarlarınız korunur. Bu ROM'un daha önceki her sürümünden geçilebilir.
 1. Üç dosyayı bilgisayarda aynı klasöre koyun.
 2. Telefonu bağlayın (Android açık ve USB hata ayıklama açık, ya da recovery'de).
-3. `powershell -ExecutionPolicy Bypass -File install.ps1 -Zip .\<dosya>.zip` komutunu çalıştırın ([Kurulum betiği](#kurulum-betiği)).
+3. `raito-kernel-uploader.exe`'ye çift tıklayıp **Check the zip and the phone** düğmesine basın ([Kurulum uygulaması](#kurulum-uygulaması)).
 4. Bitince Reboot → System ile sistemi başlatın.
 
 > [!CAUTION]
@@ -133,7 +134,7 @@ silme yok.** Uygulamalarınız, dosyalarınız ve ayarlarınız korunur. Bu ROM'
    stoktan ya da başka bir ROM'dan gelirken gerekir ve her şeyi siler. Skyward'ın fabrika ayarı bu telefonda bu sürümle yeni
    ve bu sürümden önce bir S20 FE'de çalıştırılmadı (önceki sürümlerde bu adım OrangeFox ile yapılıyordu). Hata verip durursa sistemi başlatmayın: ekranda yazanı not edip
    bir issue açın.
-5. Kurulum betiğini çalıştırın (aşağıda). İlerlemenin %47 civarında "Total xfer: 1.00x" yazısıyla bitmesi normaldir.
+5. Kurulum uygulamasını çalıştırın (aşağıda). İlerlemenin %47 civarında "Total xfer: 1.00x" yazısıyla bitmesi normaldir.
 6. Sistemi başlatın. İlk açılış birkaç dakika sürer: telefon depolamasını şifreler ve bütün uygulamaları hazırlar. **Samsung logosu
    görünürken telefonu kapatmayın, zorla yeniden başlatmayın.**
 
@@ -145,23 +146,28 @@ silme yok.** Uygulamalarınız, dosyalarınız ve ayarlarınız korunur. Bu ROM'
 3. 4. adımı (**Keep nothing**) yeniden yapıp sistemi başlatın. Fabrika ayarı kurulu ROM'a dokunmaz; zip'i yeniden yüklemek ancak bu
    işe yaramazsa gerekir.
 
-### Kurulum betiği
-`install.ps1` gerekirse adb'yi indirir, bağlı telefonun desteklenen bir model olduğunu ve dosyanın sağlamasını kontrol eder,
-recovery'ye geçip zip'i yükler. Skyward ve OrangeFox'ta aynı şekilde çalışır; hiçbir şeyi silmez ya da biçimlendirmez. Zip'i ve
-`.sha256` dosyasını betikle aynı klasöre koyup çalıştırın:
+### Kurulum uygulaması
+[Raito Kernel Uploader](https://github.com/YatogamiRaito/raito-kernel-uploader/blob/main/README.tr.md) tek bir Windows exe
+dosyasıdır, kurulum gerektirmez. Gerekirse adb'yi indirir, bağlı telefonun desteklenen bir model olduğunu ve dosyanın sağlamasını
+kontrol eder, önce stok yazılım ya da Format Data gerekip gerekmediğini söyler, recovery'ye geçip zip'i yükler. Skyward ve
+OrangeFox'ta aynı şekilde çalışır; hiçbir şeyi silmez ya da biçimlendirmez.
 
-```powershell
-powershell -ExecutionPolicy Bypass -File install.ps1 -Zip .\<dosya>.zip
-```
+1. `raito-kernel-uploader.exe`'yi [kendi sürümünden](https://github.com/YatogamiRaito/raito-kernel-uploader/releases/latest) indirip
+   zip ve `.sha256` dosyasıyla aynı klasöre koyun.
+2. Çift tıklayın. Exe imzalı değil; Windows "Windows bilgisayarınızı korudu" derse **Ek bilgi**, sonra **Yine de çalıştır**.
+3. **Check the zip and the phone** düğmesine basın. Telefon yeniden başlamadan önce bir kez daha sorar.
 
-Telefon açık (USB hata ayıklama etkin), recovery'de ya da zaten sideload ekranında olabilir (betik bu durumda modeli onaylamanızı ister).
+Terminalden de çalışır: `raito-kernel-uploader.exe <dosya>.zip`. Telefonda bir sorun olursa aynı penceredeki **Save a log**, issue'ya
+eklenecek dosyayı hazırlar.
+
+Telefon açık (USB hata ayıklama etkin), recovery'de ya da zaten sideload ekranında olabilir (uygulama bu durumda modeli onaylamanızı ister).
 
 Zip beklenirken Skyward kendi sideload sayfasını gösterir; OrangeFox **"Installing OTA..."**, "Running OpenRecoveryScript" ve
-"Starting ADB sideload feature..." yazar. Bu hata değildir. Windows telefonu bu modda görmezse betik Windows'un ne gördüğünü (`USB:` ile başlayan satırlar) ve ne yapılacağını
+"Starting ADB sideload feature..." yazar. Bu hata değildir. Windows telefonu bu modda görmezse uygulama Windows'un ne gördüğünü (`USB:` ile başlayan satırlar) ve ne yapılacağını
 yazar: kabloyu çıkarıp yeniden takın (gerekirse USB-C ucunu ters çevirin) ya da `SAMSUNG_Android` aygıtının sürücüsünü düzeltin.
 Yine olmazsa çıktının tamamını bir issue'ya yapıştırın.
 
-Gönderim bitince kurulumun hatasız bittiğini telefonda kontrol edin (Skyward: sonuç sayfası; OrangeFox: günlüğün sonu; betik
+Gönderim bitince kurulumun hatasız bittiğini telefonda kontrol edin (Skyward: sonuç sayfası; OrangeFox: günlüğün sonu; uygulama
 OrangeFox'u sideload ekranından kendisi çıkarır), sonra Reboot → System seçin.
 
 ---

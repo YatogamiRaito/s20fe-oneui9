@@ -2,7 +2,7 @@
 
 The ROM is installed with ADB sideload from a recovery. This project's recovery is **Skyward**, shipped as Odin `.tar.md5`
 files attached to the GitHub release and to [Skyward's own releases](https://github.com/YatogamiRaito/skyward/releases).
-`install.ps1` and every command in the install guide (`adb sideload`, `adb shell twrp sideload`) also work in OrangeFox and
+The installer (Raito Kernel Uploader) and every command in the install guide (`adb sideload`, `adb shell twrp sideload`) also work in OrangeFox and
 TWRP, so if you already use one of them you do not have to switch.
 
 | File | What |

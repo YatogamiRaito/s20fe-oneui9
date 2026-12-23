@@ -43,8 +43,8 @@ body:
     attributes:
       label: How was it installed?
       options:
-        - install.ps1 from the release (clean install)
-        - install.ps1 from the release (update over an older build)
+        - Raito Kernel Uploader (clean install)
+        - Raito Kernel Uploader (update over an older build)
         - Manual sideload (Skyward or OrangeFox)
         - Other
     validations:
