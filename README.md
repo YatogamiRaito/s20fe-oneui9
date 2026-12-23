@@ -32,6 +32,7 @@ with a heavily updated custom kernel.
 | **Root** | BakaSU (a KernelSU fork), built in; off until you grant it |
 | **Status** | Daily-driven on one device. See [Known issues](#known-issues) |
 | **Latest release** | [2026.12.23-2](../../releases/latest) |
+| **Telegram group** | [t.me/raitoproject](https://t.me/raitoproject) |
 
 ---
 

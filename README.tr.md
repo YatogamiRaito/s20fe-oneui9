@@ -33,6 +33,7 @@ tabanlıdır ve büyük ölçüde güncellenmiş özel bir çekirdekle gelir.
 | **Root** | BakaSU (KernelSU tabanlı), gömülü; siz izin verene kadar kapalı |
 | **Durum** | Tek bir cihazda günlük kullanılıyor. [Bilinen sorunlara](#bilinen-sorunlar) bakın |
 | **Son sürüm** | [2026.12.23-2](../../releases/latest) |
+| **Telegram grubu** | [t.me/raitoproject](https://t.me/raitoproject) |
 
 ---
 
