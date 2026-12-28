@@ -689,7 +689,7 @@ index ea0c1303e26a7350a096c1fc2e0fe332b8fdae5b..72a54f94b59033c3e7f63e1d3c8c1695
  TARGET_WLAN_SUPPORT_MOBILEAP_6G=false
  TARGET_WLAN_SUPPORT_MOBILEAP_DUALAP=false
 diff --git a/target/r8q/dvfs/siop_model.xml b/target/r8q/dvfs/siop_model.xml
-index c904a4851950ccd2de668a3f60e6ac52e6fd6cde..5efb7f8ad2b42d5c6b6078914a0d3f062f74044b 100644
+index c904a4851950ccd2de668a3f60e6ac52e6fd6cde..152bbcdcec27099cac65fd3c9c8985f9f9b341dc 100644
 --- a/target/r8q/dvfs/siop_model.xml
 +++ b/target/r8q/dvfs/siop_model.xml
 @@ -59,7 +59,6 @@
@@ -711,7 +711,21 @@ index c904a4851950ccd2de668a3f60e6ac52e6fd6cde..5efb7f8ad2b42d5c6b6078914a0d3f06
              <limiter name="AppInstallDelay" value="5000" />
              <limiter name="BackgroundCpuset" temp="360" gap="20" value="-1:100:200:300" />
          </component>
-@@ -118,12 +117,12 @@
+@@ -99,8 +98,11 @@
+             <limiter name="SADisable" temp="420"     value="-1:1" />
+         </component>
+ 
+-        <component name="CHG+DISPLAY" tempType="SKIN">
+-            <limiter name="Charging" temp="350" value="-1:70" />
++        <!-- Raito: stock slows charging with the screen on (Charging 70, about 6 W from a fast charger) once the skin is
++             at 35.0 C, which it is in ordinary use while the battery is still cool. Go by the battery instead. The limits
++             the kernel keeps for a hot battery are apart from this and stay. -->
++        <component name="CHG+DISPLAY" tempType="BAT">
++            <limiter name="Charging" temp="400" value="-1:70" />
+         </component>
+ 
+     </components>
+@@ -118,12 +120,12 @@
  
          <scenario name="AppStart" tempType="LRP" priority="2" >
              <limiter name="CPUFreqMax" cond="for_temporary" temp="450"         value="-1:1747200"   />
@@ -726,7 +740,7 @@ index c904a4851950ccd2de668a3f60e6ac52e6fd6cde..5efb7f8ad2b42d5c6b6078914a0d3f06
          </scenario>
  
          <scenario name="WakeUp" tempType="LRP" priority="2" >
-@@ -217,7 +216,7 @@
+@@ -217,7 +219,7 @@
  
          <scenario name="HeavyLoadApp" tempType="SKIN" priority="1">
              <limiter name="CPUFreqMax" temp="340" value="-1:1632000:1516800:1075200:854400" />
@@ -735,7 +749,7 @@ index c904a4851950ccd2de668a3f60e6ac52e6fd6cde..5efb7f8ad2b42d5c6b6078914a0d3f06
              <limiter name="Brightness" temp="410:430:530:550" value="224:169:169:104" />
          </scenario>
  
-@@ -263,27 +262,27 @@
+@@ -263,27 +265,27 @@
  
          <scenario_group name="GameThermalCpuControl" tempType="LRP" >
              <scenario id="-7"  limiter="CPUFreqMax"                             value="1075200" />
@@ -780,10 +794,10 @@ index c904a4851950ccd2de668a3f60e6ac52e6fd6cde..5efb7f8ad2b42d5c6b6078914a0d3f06
  
 diff --git a/target/r8q/dvfs/siop_model_aggressive.xml b/target/r8q/dvfs/siop_model_aggressive.xml
 new file mode 100755
-index 0000000000000000000000000000000000000000..01b7acac1616978286262e416f4760f519782b91
+index 0000000000000000000000000000000000000000..927153ee9e63d9774cf8e4572ebacd03db99cd5d
 --- /dev/null
 +++ b/target/r8q/dvfs/siop_model_aggressive.xml
-@@ -0,0 +1,291 @@
+@@ -0,0 +1,294 @@
 +<?xml version="1.0" encoding="UTF-8"?>
 +
 +<!DOCTYPE siop_document [
@@ -884,8 +898,11 @@ index 0000000000000000000000000000000000000000..01b7acac1616978286262e416f4760f5
 +            <limiter name="SADisable" temp="420"     value="-1:1" />
 +        </component>
 +
-+        <component name="CHG+DISPLAY" tempType="SKIN">
-+            <limiter name="Charging" temp="350" value="-1:70" />
++        <!-- Raito: stock slows charging with the screen on (Charging 70, about 6 W from a fast charger) once the skin is
++             at 35.0 C, which it is in ordinary use while the battery is still cool. Go by the battery instead. The limits
++             the kernel keeps for a hot battery are apart from this and stay. -->
++        <component name="CHG+DISPLAY" tempType="BAT">
++            <limiter name="Charging" temp="400" value="-1:70" />
 +        </component>
 +
 +    </components>
@@ -655281,7 +655298,7 @@ index 28f4868fa289db6d9814cc97a92657143c5b029e..6894272954c3508dcaadc5e152241974
 +SOURCE_WLAN_SUPPORT_TWT_CONTROL=false
  SOURCE_WLAN_SUPPORT_WIFI_TO_CELLULAR=true
 diff --git a/unica/configs/version.sh b/unica/configs/version.sh
-index c7d8407db496ae33213c263950e50c3bbb822eef..ebf16a55c9bf2a32c8986bf734cbf03c969143ed 100644
+index c7d8407db496ae33213c263950e50c3bbb822eef..0de1ee3115f49ad34be016c143e65984b8cd5ee6 100644
 --- a/unica/configs/version.sh
 +++ b/unica/configs/version.sh
 @@ -1,25 +1,26 @@
@@ -655291,12 +655308,11 @@ index c7d8407db496ae33213c263950e50c3bbb822eef..ebf16a55c9bf2a32c8986bf734cbf03c
 -# Only the below variable(s) need to be changed!
 -VERSION_MAJOR=3
 -VERSION_MINOR=2
--VERSION_PATCH=1
 +# Raito ROM's own version, not UN1CA's (this tree is UN1CA 3.2.1). The last number goes up for fixes, the middle one for
 +# new things, the first one for a new Android or One UI. A release is never built twice under one number.
 +VERSION_MAJOR=1
 +VERSION_MINOR=0
-+VERSION_PATCH=0
+ VERSION_PATCH=1
  
  # The below variables will be generated automatically
  #

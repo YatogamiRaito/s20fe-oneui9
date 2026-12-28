@@ -4,14 +4,16 @@ Every release of Raito ROM for the Galaxy S20 FE, newest first. Downloads and ch
 Updating from any earlier release keeps your data: see [Updating](README.md#already-on-this-rom-updating).
 Why the ROM changes the stock firmware at all: [CHANGES.md](CHANGES.md). Türkçe: [CHANGELOG.tr.md](CHANGELOG.tr.md).
 
-## 1.0.0
+## 1.0.1
 
-_28 December 2026 · kernel [`9881966d54ad`](https://github.com/YatogamiRaito/s20fe-kernel/commit/9881966d54ad)_
+_29 December 2026 · kernel [`3b4c4de95ede`](https://github.com/YatogamiRaito/s20fe-kernel/commit/3b4c4de95ede)_
 
-> **Releases have numbers now.** 1.0.0 follows 2026.12.23-2. The last number goes up for fixes, the middle one for new things, the first one for a new Android
+Everything new since 2026.12.23-2, for all four models. It replaces 1.0.0, which was withdrawn, and adds two fixes to it: the restart loop and slow charging.
+
+> **Releases have numbers now.** 1.0.0 and 1.0.1 follow 2026.12.23-2. The last number goes up for fixes, the middle one for new things, the first one for a new Android
 > or One UI.
 
-> **Installing 1.0.0:** once more with the whole ROM zip, as before; your data stays. The releases after it can come as small updates (see below).
+> **Installing 1.0.1:** with the whole ROM zip, as before, also over 1.0.0; your data stays. The releases after it can come as small updates (see below).
 
 ### Added
 - **Small updates from the app:** Raito Kernel 2.5.0 downloads only what changed since the ROM you have, usually tens of megabytes instead of 7 GB, and the
@@ -37,6 +39,9 @@ _28 December 2026 · kernel [`9881966d54ad`](https://github.com/YatogamiRaito/s2
 - **The "Vulkan renderer" switch is gone:** it gave some videos wrong colours on this phone.
 
 ### Fixed
+- **Restart loop of 1.0.0:** on phones whose grip sensor is an A96T3X6, the kernel crashed about 21 seconds into every start. Thanks to Talesz for the report and the log
+  ([#10](https://github.com/YatogamiRaito/s20fe-oneui9/issues/10)). The driver of the sensor now reads its file the way the newer kernel core expects, and so does every other driver with the same mistake.
+- **Slow charging with the screen on:** a rule of the stock firmware cut the charging power when the surface of the phone reached 35 °C, even with a cool battery. It now goes by the battery, from 40 °C.
 - **HDR videos** on YouTube and Facebook made the whole screen jump in brightness and back.
 - **Gallery's private album** did not work.
 - **Weather:** the animated character stood still.
@@ -48,9 +53,15 @@ _28 December 2026 · kernel [`9881966d54ad`](https://github.com/YatogamiRaito/s2
 - **Camera:** the beauty settings of the source firmware were missing.
 
 ### Known
-- We tested this release on the SM-G780G; users report that it works on the 5G model too.
-- Charging can slow down to about 5 to 6 W while the screen is on and the phone is warm. We are looking into it for a later release.
+- Our own phone does not have the A96T3X6 grip sensor. gagzr found the same fix independently ([pull request #4](https://github.com/YatogamiRaito/s20fe-kernel/pull/4)) and ran it on an SM-G781B that has it: the phone starts and stays on. Thank you! The 1.0.1 build itself has not been tried on such a phone yet; please report how it goes.
+- The new charging rule has not been measured with a fast charger yet.
 - Expert RAW: a click from the lens when changing between 1x and 3x. A fix is being tested for a later release.
+
+## 1.0.0
+
+_28 December 2026 · kernel [`9881966d54ad`](https://github.com/YatogamiRaito/s20fe-kernel/commit/9881966d54ad)_
+
+**Withdrawn on 28 December 2026:** it restarts again and again on phones whose grip sensor is an A96T3X6 ([#10](https://github.com/YatogamiRaito/s20fe-oneui9/issues/10)). Everything in it is part of 1.0.1.
 
 ## 2026.12.23-2
 

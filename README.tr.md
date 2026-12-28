@@ -32,19 +32,21 @@ tabanlıdır ve büyük ölçüde güncellenmiş özel bir çekirdekle gelir.
 | **Çekirdek** | Linux 4.19.325-cip137 ve yeni sürümlerden taşınan çok sayıda bileşen |
 | **Root** | BakaSU (KernelSU tabanlı), gömülü; siz izin verene kadar kapalı |
 | **Durum** | Tek bir cihazda günlük kullanılıyor. [Bilinen sorunlara](#bilinen-sorunlar) bakın |
-| **Son sürüm** | [1.0.0](../../releases/latest) |
+| **Son sürüm** | [1.0.1](../../releases/latest) |
 | **Telegram grubu** | [t.me/raitoproject](https://t.me/raitoproject) |
 
 ---
 
-## 1.0.0 sürümünde neler var
+## 1.0.1 sürümünde neler var
 
-- **Sürümlerin numarası var.** 1.0.0, 2026.12.23-2'den sonra gelir ve bir kez daha zip'in tamamıyla kurulur; verileriniz korunur.
+- **Sürümlerin numarası var.** 1.0.0, 2026.12.23-2'den sonra gelir. 1.0.0 ve 1.0.1 zip'in tamamıyla kurulur; verileriniz korunur.
 - **Küçük güncellemeler:** bu sürümden sonra Raito Kernel uygulaması yalnız telefonunuzdaki ROM'dan sonra değişeni indirebilir. Bu sürümün Skyward'ı gerekir.
 - **Daha yeni çekirdek altyapısı, Linux 5.15'e kadar:** ağ, bellek yönetimi, işlemci zamanlayıcısı, BPF, ext4, F2FS ve dosya sistemi katmanı.
 - **Sistem uygulamaları derlenmiş gelir**; telefon güncellemeden hemen sonra daha akıcıdır.
 - **Yeni:** aramalarda Canlı Altyazı, USB Power Delivery'yi duraklatma, Wi-Fi Target Wake Time, Expert RAW desteği.
 - **Düzeltildi:** HDR videolarda parlaklık sıçraması, Galeri'nin özel albümü, Hava durumu karakteri, bildirim simgeleri, kavrama sensörü beklemeleri (SM-G780G).
+- **1.0.0'ın açılış döngüsü düzeltildi:** kavrama sensörü A96T3X6 olan telefonlar sürekli yeniden başlıyordu ([#10](../../issues/10)).
+- **Ekran açıkken yavaş şarj düzeltildi:** sınır artık telefonun yüzeyine değil pile bakıyor.
 
 Bütün sürümler ve değişiklikleri: **[CHANGELOG.tr.md](CHANGELOG.tr.md)**.
 

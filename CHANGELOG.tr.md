@@ -4,14 +4,16 @@ Galaxy S20 FE için Raito ROM'un bütün sürümleri, en yenisi üstte. İndirme
 Önceki herhangi bir sürümden güncellemek verilerinizi korur: [Güncelleme](README.tr.md#bu-rom-zaten-kurulu-mu-güncelleme).
 ROM'un stok yazılımı neden değiştirdiği: [CHANGES.md](CHANGES.md) (İngilizce). English: [CHANGELOG.md](CHANGELOG.md).
 
-## 1.0.0
+## 1.0.1
 
-_28 Aralık 2026 · çekirdek [`9881966d54ad`](https://github.com/YatogamiRaito/s20fe-kernel/commit/9881966d54ad)_
+_29 Aralık 2026 · çekirdek [`3b4c4de95ede`](https://github.com/YatogamiRaito/s20fe-kernel/commit/3b4c4de95ede)_
 
-> **Sürümlerin artık numarası var.** 1.0.0, 2026.12.23-2'den sonra gelir. Son sayı düzeltmelerde, ortadaki yeniliklerde, ilki yeni Android ya da One UI
+2026.12.23-2'den sonraki bütün yenilikler, dört model için. Geri çekilen 1.0.0'ın yerine geçer ve ona iki düzeltme ekler: açılış döngüsü ve yavaş şarj.
+
+> **Sürümlerin artık numarası var.** 1.0.0 ve 1.0.1, 2026.12.23-2'den sonra gelir. Son sayı düzeltmelerde, ortadaki yeniliklerde, ilki yeni Android ya da One UI
 > sürümünde artar.
 
-> **1.0.0'ı kurmak:** bir kez daha, eskisi gibi ROM zip'inin tamamıyla; verileriniz korunur. Sonraki sürümler küçük güncelleme olarak gelebilir (aşağıda).
+> **1.0.1'i kurmak:** eskisi gibi ROM zip'inin tamamıyla, 1.0.0'ın üstüne de; verileriniz korunur. Sonraki sürümler küçük güncelleme olarak gelebilir (aşağıda).
 
 ### Eklenenler
 - **Uygulamadan küçük güncellemeler:** Raito Kernel 2.5.0 yalnız telefonunuzdaki ROM'dan sonra değişen kısmı indirir; 7 GB yerine genellikle onlarca
@@ -37,6 +39,9 @@ _28 Aralık 2026 · çekirdek [`9881966d54ad`](https://github.com/YatogamiRaito/
 - **"Vulkan renderer" anahtarı kaldırıldı:** bu telefonda bazı videoların renklerini bozuyordu.
 
 ### Düzeltilenler
+- **1.0.0'ın açılış döngüsü:** kavrama sensörü A96T3X6 olan telefonlarda çekirdek her açılışın yaklaşık 21. saniyesinde çöküyordu. Bildirim ve kayıt için Talesz'e
+  teşekkürler ([#10](https://github.com/YatogamiRaito/s20fe-oneui9/issues/10)). Sensörün sürücüsü artık dosyasını yeni çekirdek altyapısının beklediği gibi okuyor; aynı hatayı taşıyan öbür sürücüler de düzeltildi.
+- **Ekran açıkken yavaş şarj:** stok yazılımın bir kuralı, pil serinken bile telefonun yüzeyi 35 °C'ye ulaşınca şarj gücünü düşürüyordu. Artık pile bakıyor ve 40 °C'de başlıyor.
 - YouTube ve Facebook'taki **HDR videolar** bütün ekranın parlaklığını bir anda artırıp geri düşürüyordu.
 - **Galeri'nin özel albümü** çalışmıyordu.
 - **Hava durumu:** hareketli karakter yerinde duruyordu.
@@ -48,9 +53,16 @@ _28 Aralık 2026 · çekirdek [`9881966d54ad`](https://github.com/YatogamiRaito/
 - **Kamera:** kaynak yazılımın güzelleştirme ayarları eksikti.
 
 ### Bilinenler
-- Bu sürümü SM-G780G'de denedik; kullanıcılar 5G modelde de çalıştığını bildiriyor.
-- Ekran açıkken ve telefon ılıkken şarj yaklaşık 5–6 W'a yavaşlayabiliyor. Sonraki bir sürüm için inceliyoruz.
-- Expert RAW: 1x ile 3x arasında geçerken lensten klik sesi gelir. Düzeltmesi sonraki bir sürüm için deneniyor.
+- Bizim telefonumuzda A96T3X6 kavrama sensörü yok. gagzr aynı düzeltmeyi bizden bağımsız buldu ([PR #4](https://github.com/YatogamiRaito/s20fe-kernel/pull/4)) ve sensörü olan bir SM-G781B'de denedi: telefon açılıyor ve açık kalıyor. Teşekkürler!
+  1.0.1'in kendisi böyle bir telefonda henüz denenmedi; sonucu lütfen bildirin.
+- Yeni şarj kuralı hızlı şarj aletiyle henüz ölçülmedi.
+- Expert RAW: 1x ile 3x arasında geçerken lensten tık sesi gelir. Düzeltmesi sonraki bir sürüm için deneniyor.
+
+## 1.0.0
+
+_28 Aralık 2026 · çekirdek [`9881966d54ad`](https://github.com/YatogamiRaito/s20fe-kernel/commit/9881966d54ad)_
+
+**28 Aralık 2026'da geri çekildi:** kavrama sensörü A96T3X6 olan telefonlar sürekli yeniden başlıyor ([#10](https://github.com/YatogamiRaito/s20fe-oneui9/issues/10)). İçindeki her şey 1.0.1'de var.
 
 ## 2026.12.23-2
 

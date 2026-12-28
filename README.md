@@ -31,19 +31,21 @@ with a heavily updated custom kernel.
 | **Kernel** | Linux 4.19.325-cip137 with large backports (see below) |
 | **Root** | BakaSU (a KernelSU fork), built in; off until you grant it |
 | **Status** | Daily-driven on one device. See [Known issues](#known-issues) |
-| **Latest release** | [1.0.0](../../releases/latest) |
+| **Latest release** | [1.0.1](../../releases/latest) |
 | **Telegram group** | [t.me/raitoproject](https://t.me/raitoproject) |
 
 ---
 
-## What's new in 1.0.0
+## What's new in 1.0.1
 
-- **Releases have numbers.** 1.0.0 follows 2026.12.23-2 and is installed once more with the whole zip; your data stays.
+- **Releases have numbers.** 1.0.0 follows 2026.12.23-2. 1.0.0 and 1.0.1 are installed with the whole zip; your data stays.
 - **Small updates:** from this release on, the Raito Kernel app can download only what changed since the ROM you have. Needs the Skyward of this release.
 - **Newer kernel core, up to Linux 5.15:** networking, memory management, scheduler, BPF, ext4, F2FS and the file system layer.
 - **System apps come compiled**, for a smoother phone right after an update.
 - **New:** Live Caption during calls, Pause USB Power Delivery, Wi-Fi Target Wake Time, support for Expert RAW.
 - **Fixed:** brightness jumps with HDR videos, Gallery's private album, the Weather character, notification icons, delays from the grip sensor (SM-G780G).
+- **Fixed the restart loop of 1.0.0** on phones whose grip sensor is an A96T3X6 ([#10](../../issues/10)).
+- **Fixed slow charging with the screen on:** the limit now goes by the battery and not by the surface of the phone.
 
 Every release and what changed in it: **[CHANGELOG.md](CHANGELOG.md)**. Why the ROM changes the stock firmware: [CHANGES.md](CHANGES.md).
 
