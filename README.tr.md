@@ -39,14 +39,16 @@ tabanlıdır ve büyük ölçüde güncellenmiş özel bir çekirdekle gelir.
 
 ## 1.0.1 sürümünde neler var
 
+1.0.1'de yapılanlar: 1.0.0'ın A96T3X6 kavrama sensörlü telefonlardaki açılış döngüsü ([#10](../../issues/10)) ve ekran açıkken yavaş şarj düzeltildi.
+
+2026.12.23-2'den sonraki yenilikler:
+
 - **Sürümlerin numarası var.** 1.0.0, 2026.12.23-2'den sonra gelir. 1.0.0 ve 1.0.1 zip'in tamamıyla kurulur; verileriniz korunur.
 - **Küçük güncellemeler:** bu sürümden sonra Raito Kernel uygulaması yalnız telefonunuzdaki ROM'dan sonra değişeni indirebilir. Bu sürümün Skyward'ı gerekir.
 - **Daha yeni çekirdek altyapısı, Linux 5.15'e kadar:** ağ, bellek yönetimi, işlemci zamanlayıcısı, BPF, ext4, F2FS ve dosya sistemi katmanı.
 - **Sistem uygulamaları derlenmiş gelir**; telefon güncellemeden hemen sonra daha akıcıdır.
 - **Yeni:** aramalarda Canlı Altyazı, USB Power Delivery'yi duraklatma, Wi-Fi Target Wake Time, Expert RAW desteği.
 - **Düzeltildi:** HDR videolarda parlaklık sıçraması, Galeri'nin özel albümü, Hava durumu karakteri, bildirim simgeleri, kavrama sensörü beklemeleri (SM-G780G).
-- **1.0.0'ın açılış döngüsü düzeltildi:** kavrama sensörü A96T3X6 olan telefonlar sürekli yeniden başlıyordu ([#10](../../issues/10)).
-- **Ekran açıkken yavaş şarj düzeltildi:** sınır artık telefonun yüzeyine değil pile bakıyor.
 
 Bütün sürümler ve değişiklikleri: **[CHANGELOG.tr.md](CHANGELOG.tr.md)**.
 

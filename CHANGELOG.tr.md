@@ -8,61 +8,87 @@ ROM'un stok yazılımı neden değiştirdiği: [CHANGES.md](CHANGES.md) (İngili
 
 _29 Aralık 2026 · çekirdek [`3b4c4de95ede`](https://github.com/YatogamiRaito/s20fe-kernel/commit/3b4c4de95ede)_
 
-2026.12.23-2'den sonraki bütün yenilikler, dört model için. Geri çekilen 1.0.0'ın yerine geçer ve ona iki düzeltme ekler: açılış döngüsü ve yavaş şarj.
+1.0.0'ın üstüne de ROM zip'inin tamamıyla kurulur; verileriniz korunur.
 
-> **Sürümlerin artık numarası var.** 1.0.0 ve 1.0.1, 2026.12.23-2'den sonra gelir. Son sayı düzeltmelerde, ortadaki yeniliklerde, ilki yeni Android ya da One UI
-> sürümünde artar.
+### 1.0.1'de yapılanlar
+- **Çekirdek:** A96T3X6 kavrama sensörlü telefonlarda 1.0.0'ın açılış döngüsü düzeltildi ([3b4c4de95e](https://github.com/YatogamiRaito/s20fe-kernel/commit/3b4c4de95ede); [#10](https://github.com/YatogamiRaito/s20fe-oneui9/issues/10), bildiren [Talesz](https://github.com/Talesz); [çekirdek #4](https://github.com/YatogamiRaito/s20fe-kernel/pull/4), [gagzr](https://github.com/gagzr))
+- **Şarj:** Ekran açıkken yavaş şarj düzeltildi
 
-> **1.0.1'i kurmak:** eskisi gibi ROM zip'inin tamamıyla, 1.0.0'ın üstüne de; verileriniz korunur. Sonraki sürümler küçük güncelleme olarak gelebilir (aşağıda).
+**1.0.0 ile gelenler:**
 
 ### Eklenenler
-- **Uygulamadan küçük güncellemeler:** Raito Kernel 2.5.0 yalnız telefonunuzdaki ROM'dan sonra değişen kısmı indirir; 7 GB yerine genellikle onlarca
-  megabayt. Recovery bunu tek yeniden başlatmayla kurar. Sürüm atladıysanız hepsini sırayla kurar. Paketler ve sürüm listesi iki kez imzalıdır:
-  P-256 ve kuantum bilgisayarlara dayanacak biçimde tasarlanan ML-DSA-87. Bunun için bu sürümün Skyward recovery'si gerekir.
-- **Expert RAW'a hazır:** gereken ayar ve kamera kitaplığı değişikliği artık ROM'da; gagzr yazdı (pull request #8). Teşekkürler! Uygulama ROM'un içinde
-  değildir: root modülü olmadan gagzr'ın "v3.8 rootless" sürümünü ya da yenisini ister. Biz yalnız modülle birlikte çalıştırdık.
-- **Aramalarda Canlı Altyazı.**
-- Oyun ayarlarında **USB Power Delivery'yi duraklatma:** oynarken şarj aleti pili değil telefonu besler.
-- **Pil koruma:** çekirdek artık yalnız eski tek seviyeyi değil, One UI 9'un Uyarlamalı ve En yüksek kiplerini de %80-95 arası sınırla destekliyor.
-- **Wi-Fi Target Wake Time:** destekleyen yönlendiricilerde telefonun Wi-Fi'ı aktarımlar arasında uyuyabilir.
+- **Güncelleme:** Raito Kernel uygulamasında küçük ROM güncellemeleri: yalnız değişen kısım iner. Bu sürümün Skyward recovery'si gerekir
+- **Kamera:** Expert RAW'a hazır; uygulamanın kendisi ROM'da yok ([#8](https://github.com/YatogamiRaito/s20fe-oneui9/pull/8), [gagzr](https://github.com/gagzr))
+- **Arama:** Aramalarda Canlı Altyazı
+- **Oyun:** Oynarken USB Power Delivery'yi duraklatma
+- **Pil:** Uyarlamalı ve En yüksek koruma, %80-95 arası sınırla
+- **Wi-Fi:** Destekleyen yönlendiricilerde Target Wake Time
 
 ### Değişenler
-- **Daha yeni çekirdek altyapısı, Linux 5.15'e kadar** (9.349 upstream commit): ağ, bellek yönetimi, işlemci zamanlayıcısı, BPF, ext4, F2FS ve dosya
-  sistemi katmanı.
-- **Sistem uygulamaları derlenmiş olarak gelir:** önceki sürümler bunu telefona bırakıyordu, bu yüzden güncellemeden sonraki ilk günler yavaş geçiyordu.
-  En çok açtığınız uygulamalar güncellemeden birkaç dakika sonra, kalanlar telefon şarjdayken ve ekranı kapalıyken derlenir.
-- **Daha akıcı bildirim paneli ve ana ekran:** denememizde sayfalar arasında kaydırırken karelerin en yavaş onda biri 34 yerine 25 ms sürdü. Kısa
-  takılmalar yine olabilir.
-- **8 GB bellekli telefonlar** kullanılmayan uygulamaların daha fazlasını açık tutabilir.
-- **Uygulama gizleme**, bir uygulamanın diğerlerini arama yollarının daha fazlasını kapatır; root yöneticisi sıradan uygulamalardan her zaman gizlidir.
-- **Realtek yongalı USB Ethernet bağdaştırıcıları** upstream Linux'un sürücüsünü kullanır.
-- **"Vulkan renderer" anahtarı kaldırıldı:** bu telefonda bazı videoların renklerini bozuyordu.
+- **Çekirdek:** Daha yeni altyapı, Linux 5.15'e kadar (9.349 upstream commit)
+- **Uygulamalar:** Sistem uygulamaları derlenmiş gelir; güncellemeden sonraki ilk günler yavaş geçmez
+- **One UI:** Daha akıcı bildirim paneli ve ana ekran
+- **Bellek:** 8 GB bellekli telefonlar kullanılmayan uygulamaların daha fazlasını açık tutabilir
+- **Root:** Daha güçlü uygulama gizleme; root yöneticisi sıradan uygulamalardan her zaman gizli
+- **USB:** Realtek yongalı Ethernet bağdaştırıcıları upstream Linux'un sürücüsünü kullanır
+- **Ekran:** "Vulkan renderer" anahtarı kaldırıldı; bazı videoların renklerini bozuyordu
 
 ### Düzeltilenler
-- **1.0.0'ın açılış döngüsü:** kavrama sensörü A96T3X6 olan telefonlarda çekirdek her açılışın yaklaşık 21. saniyesinde çöküyordu. Bildirim ve kayıt için Talesz'e
-  teşekkürler ([#10](https://github.com/YatogamiRaito/s20fe-oneui9/issues/10)). Sensörün sürücüsü artık dosyasını yeni çekirdek altyapısının beklediği gibi okuyor; aynı hatayı taşıyan öbür sürücüler de düzeltildi.
-- **Ekran açıkken yavaş şarj:** stok yazılımın bir kuralı, pil serinken bile telefonun yüzeyi 35 °C'ye ulaşınca şarj gücünü düşürüyordu. Artık pile bakıyor ve 40 °C'de başlıyor.
-- YouTube ve Facebook'taki **HDR videolar** bütün ekranın parlaklığını bir anda artırıp geri düşürüyordu.
-- **Galeri'nin özel albümü** çalışmıyordu.
-- **Hava durumu:** hareketli karakter yerinde duruyordu.
-- İndirme, uyarı ve eşitleme **bildirimlerinde** beyaz simgenin arkasında beyaz daire vardı.
-- **SM-G780G:** kavrama sensörünün kapanması parlaklığı, kilit ekranını ve uygulama açılışını 2-4 saniye bekletiyordu.
-- **Thales güvenli öğeli telefonlar** (bazı SM-G781B) açılıştan sonra donuyordu; bir servis belleği dolduruyordu. Böyle bir telefonda henüz doğrulanmadı.
-- **Yeniden başlatma:** parmak izi servisi, dosyalar kaydedilmeden telefonu sıfırlayabiliyordu.
-- **Always On Display** açıkken uygulamalar güncellemeden sonra hiç yeniden derlenmiyordu.
-- **Kamera:** kaynak yazılımın güzelleştirme ayarları eksikti.
+- **Video:** YouTube ve Facebook'taki HDR videolar bütün ekranın parlaklığını sıçratıyordu
+- **Galeri:** Özel albüm çalışmıyordu
+- **Hava durumu:** Hareketli karakter yerinde duruyordu
+- **Bildirimler:** İndirme, uyarı ve eşitleme simgelerinin arkasında beyaz daire vardı
+- **Parmak izi:** Servisi, dosyalar kaydedilmeden telefonu yeniden başlatabiliyordu
+- **Always On Display:** Açıkken uygulamalar güncellemeden sonra hiç yeniden derlenmiyordu
+- **Kamera:** Güzelleştirme ayarları eksikti
+
+#### Yalnız SM-G780G
+- **Kavrama sensörü:** Kapanması parlaklığı, kilit ekranını ve uygulama açılışını 2-4 saniye bekletiyordu
+
+#### Yalnız SM-G781B
+- **Güvenli öğe:** Thales yongalı telefonlar açılıştan sonra donuyordu. Böyle bir telefonda henüz doğrulanmadı
 
 ### Bilinenler
-- Bizim telefonumuzda A96T3X6 kavrama sensörü yok. gagzr aynı düzeltmeyi bizden bağımsız buldu ([PR #4](https://github.com/YatogamiRaito/s20fe-kernel/pull/4)) ve sensörü olan bir SM-G781B'de denedi: telefon açılıyor ve açık kalıyor. Teşekkürler!
-  1.0.1'in kendisi böyle bir telefonda henüz denenmedi; sonucu lütfen bildirin.
-- Yeni şarj kuralı hızlı şarj aletiyle henüz ölçülmedi.
-- Expert RAW: 1x ile 3x arasında geçerken lensten tık sesi gelir. Düzeltmesi sonraki bir sürüm için deneniyor.
+- **Expert RAW:** 1x ile 3x arasında geçerken lensten tık sesi gelir
+- **Henüz denenmedi:** Bu derleme A96T3X6 sensörlü bir telefonda, şarj düzeltmesi de hızlı şarj aletiyle. Sonucu lütfen bildirin
 
 ## 1.0.0
 
 _28 Aralık 2026 · çekirdek [`9881966d54ad`](https://github.com/YatogamiRaito/s20fe-kernel/commit/9881966d54ad)_
 
-**28 Aralık 2026'da geri çekildi:** kavrama sensörü A96T3X6 olan telefonlar sürekli yeniden başlıyor ([#10](https://github.com/YatogamiRaito/s20fe-oneui9/issues/10)). İçindeki her şey 1.0.1'de var.
+> **Geri çekildi:** A96T3X6 kavrama sensörlü telefonlar sürekli yeniden başlıyor ([#10](https://github.com/YatogamiRaito/s20fe-oneui9/issues/10)). 1.0.1'i kurun.
+
+### Eklenenler
+- **Güncelleme:** Raito Kernel uygulamasında küçük ROM güncellemeleri: yalnız değişen kısım iner. Bu sürümün Skyward recovery'si gerekir
+- **Kamera:** Expert RAW'a hazır; uygulamanın kendisi ROM'da yok ([#8](https://github.com/YatogamiRaito/s20fe-oneui9/pull/8), [gagzr](https://github.com/gagzr))
+- **Arama:** Aramalarda Canlı Altyazı
+- **Oyun:** Oynarken USB Power Delivery'yi duraklatma
+- **Pil:** Uyarlamalı ve En yüksek koruma, %80-95 arası sınırla
+- **Wi-Fi:** Destekleyen yönlendiricilerde Target Wake Time
+
+### Değişenler
+- **Çekirdek:** Daha yeni altyapı, Linux 5.15'e kadar (9.349 upstream commit)
+- **Uygulamalar:** Sistem uygulamaları derlenmiş gelir; güncellemeden sonraki ilk günler yavaş geçmez
+- **One UI:** Daha akıcı bildirim paneli ve ana ekran
+- **Bellek:** 8 GB bellekli telefonlar kullanılmayan uygulamaların daha fazlasını açık tutabilir
+- **Root:** Daha güçlü uygulama gizleme; root yöneticisi sıradan uygulamalardan her zaman gizli
+- **USB:** Realtek yongalı Ethernet bağdaştırıcıları upstream Linux'un sürücüsünü kullanır
+- **Ekran:** "Vulkan renderer" anahtarı kaldırıldı; bazı videoların renklerini bozuyordu
+
+### Düzeltilenler
+- **Video:** YouTube ve Facebook'taki HDR videolar bütün ekranın parlaklığını sıçratıyordu
+- **Galeri:** Özel albüm çalışmıyordu
+- **Hava durumu:** Hareketli karakter yerinde duruyordu
+- **Bildirimler:** İndirme, uyarı ve eşitleme simgelerinin arkasında beyaz daire vardı
+- **Parmak izi:** Servisi, dosyalar kaydedilmeden telefonu yeniden başlatabiliyordu
+- **Always On Display:** Açıkken uygulamalar güncellemeden sonra hiç yeniden derlenmiyordu
+- **Kamera:** Güzelleştirme ayarları eksikti
+
+#### Yalnız SM-G780G
+- **Kavrama sensörü:** Kapanması parlaklığı, kilit ekranını ve uygulama açılışını 2-4 saniye bekletiyordu
+
+#### Yalnız SM-G781B
+- **Güvenli öğe:** Thales yongalı telefonlar açılıştan sonra donuyordu. Böyle bir telefonda henüz doğrulanmadı
 
 ## 2026.12.23-2
 

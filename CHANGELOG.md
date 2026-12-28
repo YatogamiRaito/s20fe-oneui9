@@ -8,60 +8,87 @@ Why the ROM changes the stock firmware at all: [CHANGES.md](CHANGES.md). Türkç
 
 _29 December 2026 · kernel [`3b4c4de95ede`](https://github.com/YatogamiRaito/s20fe-kernel/commit/3b4c4de95ede)_
 
-Everything new since 2026.12.23-2, for all four models. It replaces 1.0.0, which was withdrawn, and adds two fixes to it: the restart loop and slow charging.
+Install it with the whole ROM zip, also over 1.0.0; your data stays.
 
-> **Releases have numbers now.** 1.0.0 and 1.0.1 follow 2026.12.23-2. The last number goes up for fixes, the middle one for new things, the first one for a new Android
-> or One UI.
+### Changes in 1.0.1
+- **Kernel:** Fixed the restart loop of 1.0.0 on phones with an A96T3X6 grip sensor ([3b4c4de95e](https://github.com/YatogamiRaito/s20fe-kernel/commit/3b4c4de95ede); [#10](https://github.com/YatogamiRaito/s20fe-oneui9/issues/10) reported by [Talesz](https://github.com/Talesz), [kernel #4](https://github.com/YatogamiRaito/s20fe-kernel/pull/4) by [gagzr](https://github.com/gagzr))
+- **Charging:** Fixed slow charging while the screen is on
 
-> **Installing 1.0.1:** with the whole ROM zip, as before, also over 1.0.0; your data stays. The releases after it can come as small updates (see below).
+**From 1.0.0:**
 
 ### Added
-- **Small updates from the app:** Raito Kernel 2.5.0 downloads only what changed since the ROM you have, usually tens of megabytes instead of 7 GB, and the
-  recovery installs it with one restart. If you skipped releases, it goes through each of them in order. The packages and the list of releases are
-  signed twice, with P-256 and with ML-DSA-87, which is made to withstand quantum computers. This needs the Skyward recovery of this release.
-- **Ready for Expert RAW:** the ROM has the settings and the camera library change it needs, by gagzr (pull request #8). Thank you! The app is not
-  part of the ROM: without a root module it needs gagzr's "v3.8 rootless" build or a newer one. We have only run it together with the module.
-- **Live Caption during calls.**
-- **Pause USB Power Delivery** in the game settings: the charger feeds the phone and not the battery while you play.
-- **Battery protection:** the kernel supports the Adaptive and Maximum modes of One UI 9, with a limit between 80 and 95%, not only the older single one.
-- **Wi-Fi Target Wake Time**, which lets the phone's Wi-Fi sleep between transfers on routers that support it.
+- **Updates:** Small ROM updates in the Raito Kernel app: only what changed is downloaded. Needs the Skyward recovery of this release
+- **Camera:** Ready for Expert RAW; the app itself is not included ([#8](https://github.com/YatogamiRaito/s20fe-oneui9/pull/8) by [gagzr](https://github.com/gagzr))
+- **Calls:** Live Caption during calls
+- **Games:** Pause USB Power Delivery while playing
+- **Battery:** Adaptive and Maximum protection, with a limit between 80 and 95%
+- **Wi-Fi:** Target Wake Time, on routers that support it
 
 ### Changed
-- **Newer kernel core, up to Linux 5.15** (9,349 upstream commits): networking, memory management, the processor scheduler, BPF, ext4, F2FS and the
-  file system layer.
-- **System apps come compiled:** earlier releases left that to the phone, so the first days after an update were slow. The apps you open most are
-  compiled a few minutes after the update, the others while the phone charges with the screen off.
-- **Smoother notification panel and home screen:** in our test the slowest tenth of the frames took 25 ms instead of 34 while swiping between pages.
-  Short stutters can still happen.
-- **Phones with 8 GB of memory** may keep more unused apps open.
-- **App hiding** covers more of the ways an app can look for others, and the root manager is always hidden from ordinary apps.
-- **USB Ethernet adapters with a Realtek chip** use the driver of upstream Linux.
-- **The "Vulkan renderer" switch is gone:** it gave some videos wrong colours on this phone.
+- **Kernel:** Newer core, up to Linux 5.15 (9,349 upstream commits)
+- **Apps:** System apps come compiled, so the first days after an update are not slow
+- **One UI:** Smoother notification panel and home screen
+- **Memory:** Phones with 8 GB may keep more unused apps open
+- **Root:** Stronger app hiding; the root manager is always hidden from ordinary apps
+- **USB:** Ethernet adapters with a Realtek chip use the driver of upstream Linux
+- **Display:** The "Vulkan renderer" switch is gone; it gave some videos wrong colours
 
 ### Fixed
-- **Restart loop of 1.0.0:** on phones whose grip sensor is an A96T3X6, the kernel crashed about 21 seconds into every start. Thanks to Talesz for the report and the log
-  ([#10](https://github.com/YatogamiRaito/s20fe-oneui9/issues/10)). The driver of the sensor now reads its file the way the newer kernel core expects, and so does every other driver with the same mistake.
-- **Slow charging with the screen on:** a rule of the stock firmware cut the charging power when the surface of the phone reached 35 °C, even with a cool battery. It now goes by the battery, from 40 °C.
-- **HDR videos** on YouTube and Facebook made the whole screen jump in brightness and back.
-- **Gallery's private album** did not work.
-- **Weather:** the animated character stood still.
-- **Notifications** for downloads, warnings and sync had a white circle behind a white icon.
-- **SM-G780G:** turning the grip sensor off held up the brightness, the lock screen and starting apps for 2 to 4 seconds.
-- **Phones with a Thales secure element** (some SM-G781B) froze after the start, because a service filled the memory. Not yet confirmed on such a phone.
-- **Restarting:** the fingerprint service could reset the phone before its files were saved.
-- **Always On Display:** with it turned on, apps were never compiled again after an update.
-- **Camera:** the beauty settings of the source firmware were missing.
+- **Video:** HDR videos on YouTube and Facebook made the whole screen jump in brightness
+- **Gallery:** The private album did not work
+- **Weather:** The animated character stood still
+- **Notifications:** White circle behind the icons of downloads, warnings and sync
+- **Fingerprint:** Its service could restart the phone before files were saved
+- **Always On Display:** With it on, apps were never compiled again after an update
+- **Camera:** The beauty settings were missing
+
+#### SM-G780G specific
+- **Grip sensor:** Turning it off held up the brightness, the lock screen and starting apps for 2 to 4 seconds
+
+#### SM-G781B specific
+- **Secure element:** Phones with a Thales chip froze after the start. Not confirmed on such a phone yet
 
 ### Known
-- Our own phone does not have the A96T3X6 grip sensor. gagzr found the same fix independently ([pull request #4](https://github.com/YatogamiRaito/s20fe-kernel/pull/4)) and ran it on an SM-G781B that has it: the phone starts and stays on. Thank you! The 1.0.1 build itself has not been tried on such a phone yet; please report how it goes.
-- The new charging rule has not been measured with a fast charger yet.
-- Expert RAW: a click from the lens when changing between 1x and 3x. A fix is being tested for a later release.
+- **Expert RAW:** The lens clicks when changing between 1x and 3x
+- **Not tried yet:** This build on a phone with the A96T3X6 sensor, and the charging fix with a fast charger. Please report how it goes
 
 ## 1.0.0
 
 _28 December 2026 · kernel [`9881966d54ad`](https://github.com/YatogamiRaito/s20fe-kernel/commit/9881966d54ad)_
 
-**Withdrawn on 28 December 2026:** it restarts again and again on phones whose grip sensor is an A96T3X6 ([#10](https://github.com/YatogamiRaito/s20fe-oneui9/issues/10)). Everything in it is part of 1.0.1.
+> **Withdrawn:** phones with an A96T3X6 grip sensor restart again and again ([#10](https://github.com/YatogamiRaito/s20fe-oneui9/issues/10)). Use 1.0.1.
+
+### Added
+- **Updates:** Small ROM updates in the Raito Kernel app: only what changed is downloaded. Needs the Skyward recovery of this release
+- **Camera:** Ready for Expert RAW; the app itself is not included ([#8](https://github.com/YatogamiRaito/s20fe-oneui9/pull/8) by [gagzr](https://github.com/gagzr))
+- **Calls:** Live Caption during calls
+- **Games:** Pause USB Power Delivery while playing
+- **Battery:** Adaptive and Maximum protection, with a limit between 80 and 95%
+- **Wi-Fi:** Target Wake Time, on routers that support it
+
+### Changed
+- **Kernel:** Newer core, up to Linux 5.15 (9,349 upstream commits)
+- **Apps:** System apps come compiled, so the first days after an update are not slow
+- **One UI:** Smoother notification panel and home screen
+- **Memory:** Phones with 8 GB may keep more unused apps open
+- **Root:** Stronger app hiding; the root manager is always hidden from ordinary apps
+- **USB:** Ethernet adapters with a Realtek chip use the driver of upstream Linux
+- **Display:** The "Vulkan renderer" switch is gone; it gave some videos wrong colours
+
+### Fixed
+- **Video:** HDR videos on YouTube and Facebook made the whole screen jump in brightness
+- **Gallery:** The private album did not work
+- **Weather:** The animated character stood still
+- **Notifications:** White circle behind the icons of downloads, warnings and sync
+- **Fingerprint:** Its service could restart the phone before files were saved
+- **Always On Display:** With it on, apps were never compiled again after an update
+- **Camera:** The beauty settings were missing
+
+#### SM-G780G specific
+- **Grip sensor:** Turning it off held up the brightness, the lock screen and starting apps for 2 to 4 seconds
+
+#### SM-G781B specific
+- **Secure element:** Phones with a Thales chip froze after the start. Not confirmed on such a phone yet
 
 ## 2026.12.23-2
 
