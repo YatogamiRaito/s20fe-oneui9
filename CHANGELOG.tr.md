@@ -4,6 +4,53 @@ Galaxy S20 FE için Raito ROM'un bütün sürümleri, en yenisi üstte. İndirme
 Önceki herhangi bir sürümden güncellemek verilerinizi korur: [Güncelleme](README.tr.md#bu-rom-zaten-kurulu-mu-güncelleme).
 ROM'un stok yazılımı neden değiştirdiği: [CHANGES.md](CHANGES.md) (İngilizce). English: [CHANGELOG.md](CHANGELOG.md).
 
+## 1.0.0
+
+_28 Aralık 2026 · çekirdek [`9881966d54ad`](https://github.com/YatogamiRaito/s20fe-kernel/commit/9881966d54ad)_
+
+> **Sürümlerin artık numarası var.** 1.0.0, 2026.12.23-2'den sonra gelir. Son sayı düzeltmelerde, ortadaki yeniliklerde, ilki yeni Android ya da One UI
+> sürümünde artar.
+
+> **1.0.0'ı kurmak:** bir kez daha, eskisi gibi ROM zip'inin tamamıyla; verileriniz korunur. Sonraki sürümler küçük güncelleme olarak gelebilir (aşağıda).
+
+### Eklenenler
+- **Uygulamadan küçük güncellemeler:** Raito Kernel 2.5.0 yalnız telefonunuzdaki ROM'dan sonra değişen kısmı indirir; 7 GB yerine genellikle onlarca
+  megabayt. Recovery bunu tek yeniden başlatmayla kurar. Sürüm atladıysanız hepsini sırayla kurar. Paketler ve sürüm listesi iki kez imzalıdır:
+  P-256 ve kuantum bilgisayarlara dayanacak biçimde tasarlanan ML-DSA-87. Bunun için bu sürümün Skyward recovery'si gerekir.
+- **Expert RAW'a hazır:** gereken ayar ve kamera kitaplığı değişikliği artık ROM'da; gagzr yazdı (pull request #8). Teşekkürler! Uygulama ROM'un içinde
+  değildir: root modülü olmadan gagzr'ın "v3.8 rootless" sürümünü ya da yenisini ister. Biz yalnız modülle birlikte çalıştırdık.
+- **Aramalarda Canlı Altyazı.**
+- Oyun ayarlarında **USB Power Delivery'yi duraklatma:** oynarken şarj aleti pili değil telefonu besler.
+- **Pil koruma:** çekirdek artık yalnız eski tek seviyeyi değil, One UI 9'un Uyarlamalı ve En yüksek kiplerini de %80-95 arası sınırla destekliyor.
+- **Wi-Fi Target Wake Time:** destekleyen yönlendiricilerde telefonun Wi-Fi'ı aktarımlar arasında uyuyabilir.
+
+### Değişenler
+- **Daha yeni çekirdek altyapısı, Linux 5.15'e kadar** (9.349 upstream commit): ağ, bellek yönetimi, işlemci zamanlayıcısı, BPF, ext4, F2FS ve dosya
+  sistemi katmanı.
+- **Sistem uygulamaları derlenmiş olarak gelir:** önceki sürümler bunu telefona bırakıyordu, bu yüzden güncellemeden sonraki ilk günler yavaş geçiyordu.
+  En çok açtığınız uygulamalar güncellemeden birkaç dakika sonra, kalanlar telefon şarjdayken ve ekranı kapalıyken derlenir.
+- **Daha akıcı bildirim paneli ve ana ekran:** denememizde sayfalar arasında kaydırırken karelerin en yavaş onda biri 34 yerine 25 ms sürdü. Kısa
+  takılmalar yine olabilir.
+- **8 GB bellekli telefonlar** kullanılmayan uygulamaların daha fazlasını açık tutabilir.
+- **Uygulama gizleme**, bir uygulamanın diğerlerini arama yollarının daha fazlasını kapatır; root yöneticisi sıradan uygulamalardan her zaman gizlidir.
+- **Realtek yongalı USB Ethernet bağdaştırıcıları** upstream Linux'un sürücüsünü kullanır.
+- **"Vulkan renderer" anahtarı kaldırıldı:** bu telefonda bazı videoların renklerini bozuyordu.
+
+### Düzeltilenler
+- YouTube ve Facebook'taki **HDR videolar** bütün ekranın parlaklığını bir anda artırıp geri düşürüyordu.
+- **Galeri'nin özel albümü** çalışmıyordu.
+- **Hava durumu:** hareketli karakter yerinde duruyordu.
+- İndirme, uyarı ve eşitleme **bildirimlerinde** beyaz simgenin arkasında beyaz daire vardı.
+- **SM-G780G:** kavrama sensörünün kapanması parlaklığı, kilit ekranını ve uygulama açılışını 2-4 saniye bekletiyordu.
+- **Thales güvenli öğeli telefonlar** (bazı SM-G781B) açılıştan sonra donuyordu; bir servis belleği dolduruyordu. Böyle bir telefonda henüz doğrulanmadı.
+- **Yeniden başlatma:** parmak izi servisi, dosyalar kaydedilmeden telefonu sıfırlayabiliyordu.
+- **Always On Display** açıkken uygulamalar güncellemeden sonra hiç yeniden derlenmiyordu.
+- **Kamera:** kaynak yazılımın güzelleştirme ayarları eksikti.
+
+### Bilinenler
+- Bu sürümü SM-G780G'de denedik. Bu çekirdek 5G modellerde (SM-G781B, SM-G7810, SM-G781N) henüz denenmedi; sonucu lütfen bildirin.
+- Expert RAW: 1x ile 3x arasında geçerken lensten klik sesi gelir. Düzeltmesi sonraki bir sürüm için deneniyor.
+
 ## 2026.12.23-2
 
 _23 Aralık 2026 · çekirdek [`cdf3a55c5dc7`](https://github.com/YatogamiRaito/s20fe-kernel/commit/cdf3a55c5dc7)_

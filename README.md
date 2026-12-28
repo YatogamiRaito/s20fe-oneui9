@@ -31,23 +31,19 @@ with a heavily updated custom kernel.
 | **Kernel** | Linux 4.19.325-cip137 with large backports (see below) |
 | **Root** | BakaSU (a KernelSU fork), built in; off until you grant it |
 | **Status** | Daily-driven on one device. See [Known issues](#known-issues) |
-| **Latest release** | [2026.12.23-2](../../releases/latest) |
+| **Latest release** | [1.0.0](../../releases/latest) |
 | **Telegram group** | [t.me/raitoproject](https://t.me/raitoproject) |
 
 ---
 
-## What's new in 2026.12.23-2
+## What's new in 1.0.0
 
-- **Fixed:** the wallpaper picker showed only one wallpaper of each kind; the added interactive wallpapers did not play; the camera of face recognition could
-  fail to start; a memory leak in the protected camera buffers.
-
-And in 2026.12.23:
-
-- **SM-G7810 and SM-G781N** are accepted (not tested on a phone by us).
-- **BakaSU v1.0.0** (UAPI 7). Root users: modules stay off on the first start; open BakaSU once, then restart the phone.
-- **Wallpapers** of the Galaxy S20 FE, S24 Ultra and S26 Ultra, the interactive ones included.
-- **Raito Kernel 2.4.0**: new design, problem report, daily check, return to the previous kernel, change of the recovery.
-- **Fixed:** freezes of up to a minute under heavy storage load; black pictures in Photo Remaster; "Hi Bixby"; the secure element of the SM-G781B.
+- **Releases have numbers.** 1.0.0 follows 2026.12.23-2 and is installed once more with the whole zip; your data stays.
+- **Small updates:** from this release on, the Raito Kernel app can download only what changed since the ROM you have. Needs the Skyward of this release.
+- **Newer kernel core, up to Linux 5.15:** networking, memory management, scheduler, BPF, ext4, F2FS and the file system layer.
+- **System apps come compiled**, for a smoother phone right after an update.
+- **New:** Live Caption during calls, Pause USB Power Delivery, Wi-Fi Target Wake Time, support for Expert RAW.
+- **Fixed:** brightness jumps with HDR videos, Gallery's private album, the Weather character, notification icons, delays from the grip sensor (SM-G780G).
 
 Every release and what changed in it: **[CHANGELOG.md](CHANGELOG.md)**. Why the ROM changes the stock firmware: [CHANGES.md](CHANGES.md).
 
@@ -81,6 +77,7 @@ Every release and what changed in it: **[CHANGELOG.md](CHANGELOG.md)**. Why the 
 | SuSFS (hide root from chosen apps) | ✅ | Kernel side built in; install the SuSFS module v2.4.0 from the release |
 | NoMount (module files without mounts) | ✅ | Kernel side built in; used by the [NoMount](https://github.com/maxsteeel/nomount) module |
 | Face recognition | ✅ | Camera preview while registering a face fixed |
+| Small ROM updates (only what changed) | ✅ | "Raito Kernel" app 2.5.0 with the Skyward of 1.0.0 or newer; from 1.0.0 on |
 | Kernel-only updates | ✅ | "Raito Kernel" app; it can also return to the previous kernel and change the recovery |
 | Now Brief | ✅ | From Galaxy S26 |
 | Always-on photo HDR switch | ✅ | UN1CA settings → Extra settings |
@@ -96,14 +93,17 @@ forward. Android sees it as a 5.10 kernel.
 | Area | Stock | This kernel |
 |---|---|---|
 | Base / security fixes | 4.19.113 | **4.19.325-cip137** (Civil Infrastructure Platform long-term fixes) plus newer Qualcomm driver fixes |
-| Memory management | 4.19 | **Largely upstream 5.10** |
+| Memory management | 4.19 | **Brought forward towards upstream 5.15** |
 | Memory reclaim | Classic LRU | **Multi-Gen LRU** (upstream 7.3 level) |
 | Memory map | rbtree VMAs | **Maple tree + per-VMA locking** (6.x design) |
 | RCU, locking, timekeeping/timers/vDSO, signals | 4.19 | **Upstream 5.15** |
 | Binder (Android IPC) | C binder 4.19 | **Rust binder** from Android common kernel 6.18, the only binder driver (C binder removed) |
 | Rust in kernel | — | **Rust support**, rustc 1.100 |
 | File notifications | inotify 4.19 | **fanotify / inotify v7.4** |
-| BPF | 4.19 | Verifier ≈5.12, BTF, cgroup BPF 5.18 features |
+| Networking (core, IPv4/IPv6, TCP, netfilter, XDP) | 4.19 | **Brought forward towards upstream 5.15** |
+| File system layer, ext4, F2FS, FUSE, overlayfs | 4.19 | **Brought forward towards upstream 5.15**, F2FS with newer fixes |
+| Processor scheduler | 4.19 | Upstream changes up to 5.15 in load balancing, wakeup path, PELT and schedutil |
+| BPF | 4.19 | Brought forward towards upstream 5.15, BTF, cgroup BPF 5.18 features |
 | Block layer, SCSI, device mapper | 4.19 | **Brought forward towards upstream 5.15** (in progress) |
 | Storage | Legacy block path | **UFS blk-mq + SSG scheduler + HPB** |
 | EROFS (system partitions) | 4.19 | **Upstream 5.15** |
@@ -123,10 +123,11 @@ Android 11 vendor drivers.
 | Area | Status |
 |---|---|
 | RCU, timekeeping, locking/IRQ core, signals | ✅ upstream 5.15 |
-| Memory management | ✅ largely upstream 5.10 |
+| Memory management | 🔄 brought forward towards 5.15 |
 | Block layer + UFS | 🔄 brought forward towards 5.15 |
-| VFS, ext4, new mount API, `openat2` | ⏳ |
-| Networking core + netfilter | ⏳ |
+| VFS, ext4, F2FS | 🔄 brought forward towards 5.15 |
+| Networking core + netfilter | 🔄 brought forward towards 5.15 |
+| Processor scheduler | 🔄 parts of 5.15 |
 | arm64 core | ⏳ |
 | Remaining (crypto, tracing, cgroup, drivers) | ⏳ |
 | Real kernel version number (once the core areas are done) | ⏳ |
@@ -142,14 +143,14 @@ Android 11 vendor drivers.
 | Windows PC + USB-C cable | — | everything |
 | Samsung USB driver for Windows | [developer.samsung.com/android-usb-driver](https://developer.samsung.com/android-usb-driver) (official) | first install |
 | Odin3 (Samsung's download-mode flasher) | not published by Samsung; widely mirrored, check the checksum of what you download | first install only |
-| Recovery (Skyward) + vbmeta `.tar.md5` | Skyward: [its release](https://github.com/YatogamiRaito/skyward/releases/tag/r8q-2026.12.23); vbmeta: this project's [Releases](../../releases). See [Recovery](#recovery) | first install only |
+| Recovery (Skyward) + vbmeta `.tar.md5` | Skyward: [its release](https://github.com/YatogamiRaito/skyward/releases/tag/r8q-1.0.0); vbmeta: this project's [Releases](../../releases). See [Recovery](#recovery) | first install only |
 | **Raito Kernel Uploader** (`raito-kernel-uploader.exe`), the installer | [its release](https://github.com/YatogamiRaito/raito-kernel-uploader/releases/latest) | every install/update |
 | The ROM zip and its `.sha256` | [yatogami.com/s20fe](https://yatogami.com/s20fe/) (the newest version; the installer and the recovery are there too) | every install/update |
 | Android platform-tools (adb) | downloaded automatically by the installer from [Google](https://developer.android.com/tools/releases/platform-tools) | every install/update |
 
 ### Recovery
 The ROM is installed with ADB sideload from the recovery. This project's recovery is **Skyward**, published as
-[its own release](https://github.com/YatogamiRaito/skyward/releases/tag/r8q-2026.12.23) (also as a read-only image for trying it safely); the ROM release carries the `vbmeta` files for the
+[its own release](https://github.com/YatogamiRaito/skyward/releases/tag/r8q-1.0.0) (also as a read-only image for trying it safely); the ROM release carries the `vbmeta` files for the
 first install. Every command in this guide
 (the installer, `adb sideload`, `adb shell twrp sideload`) also works in OrangeFox and TWRP, so if you already use one of them
 you do not have to switch. Source and credits: [recovery/README.md](recovery/README.md).
@@ -166,7 +167,7 @@ no wipe.** Your apps, files and settings are kept. This works from any earlier r
 > A **factory reset / Format Data** in the recovery (Skyward: Wipe → Factory reset) erases everything on the phone. It is only
 > for the first install from stock or another ROM. Never use it to update.
 
-> **SM-G7810 and SM-G781N:** use this release or a newer one, with the Skyward of the same date. Older ones refuse these models. We have
+> **SM-G7810 and SM-G781N:** use this release or a newer one, with the Skyward of the same release. Older ones refuse these models. We have
 > not tried the first-time install on them; if something goes wrong, please open an issue.
 
 ### First-time install (from stock)

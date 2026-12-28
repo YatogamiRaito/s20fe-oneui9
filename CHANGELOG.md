@@ -4,6 +4,53 @@ Every release of Raito ROM for the Galaxy S20 FE, newest first. Downloads and ch
 Updating from any earlier release keeps your data: see [Updating](README.md#already-on-this-rom-updating).
 Why the ROM changes the stock firmware at all: [CHANGES.md](CHANGES.md). Türkçe: [CHANGELOG.tr.md](CHANGELOG.tr.md).
 
+## 1.0.0
+
+_28 December 2026 · kernel [`9881966d54ad`](https://github.com/YatogamiRaito/s20fe-kernel/commit/9881966d54ad)_
+
+> **Releases have numbers now.** 1.0.0 follows 2026.12.23-2. The last number goes up for fixes, the middle one for new things, the first one for a new Android
+> or One UI.
+
+> **Installing 1.0.0:** once more with the whole ROM zip, as before; your data stays. The releases after it can come as small updates (see below).
+
+### Added
+- **Small updates from the app:** Raito Kernel 2.5.0 downloads only what changed since the ROM you have, usually tens of megabytes instead of 7 GB, and the
+  recovery installs it with one restart. If you skipped releases, it goes through each of them in order. The packages and the list of releases are
+  signed twice, with P-256 and with ML-DSA-87, which is made to withstand quantum computers. This needs the Skyward recovery of this release.
+- **Ready for Expert RAW:** the ROM has the settings and the camera library change it needs, by gagzr (pull request #8). Thank you! The app is not
+  part of the ROM: without a root module it needs gagzr's "v3.8 rootless" build or a newer one. We have only run it together with the module.
+- **Live Caption during calls.**
+- **Pause USB Power Delivery** in the game settings: the charger feeds the phone and not the battery while you play.
+- **Battery protection:** the kernel supports the Adaptive and Maximum modes of One UI 9, with a limit between 80 and 95%, not only the older single one.
+- **Wi-Fi Target Wake Time**, which lets the phone's Wi-Fi sleep between transfers on routers that support it.
+
+### Changed
+- **Newer kernel core, up to Linux 5.15** (9,349 upstream commits): networking, memory management, the processor scheduler, BPF, ext4, F2FS and the
+  file system layer.
+- **System apps come compiled:** earlier releases left that to the phone, so the first days after an update were slow. The apps you open most are
+  compiled a few minutes after the update, the others while the phone charges with the screen off.
+- **Smoother notification panel and home screen:** in our test the slowest tenth of the frames took 25 ms instead of 34 while swiping between pages.
+  Short stutters can still happen.
+- **Phones with 8 GB of memory** may keep more unused apps open.
+- **App hiding** covers more of the ways an app can look for others, and the root manager is always hidden from ordinary apps.
+- **USB Ethernet adapters with a Realtek chip** use the driver of upstream Linux.
+- **The "Vulkan renderer" switch is gone:** it gave some videos wrong colours on this phone.
+
+### Fixed
+- **HDR videos** on YouTube and Facebook made the whole screen jump in brightness and back.
+- **Gallery's private album** did not work.
+- **Weather:** the animated character stood still.
+- **Notifications** for downloads, warnings and sync had a white circle behind a white icon.
+- **SM-G780G:** turning the grip sensor off held up the brightness, the lock screen and starting apps for 2 to 4 seconds.
+- **Phones with a Thales secure element** (some SM-G781B) froze after the start, because a service filled the memory. Not yet confirmed on such a phone.
+- **Restarting:** the fingerprint service could reset the phone before its files were saved.
+- **Always On Display:** with it turned on, apps were never compiled again after an update.
+- **Camera:** the beauty settings of the source firmware were missing.
+
+### Known
+- We tested this release on the SM-G780G. This kernel has not been tried on the 5G models yet (SM-G781B, SM-G7810, SM-G781N); please report how it goes.
+- Expert RAW: a click from the lens when changing between 1x and 3x. A fix is being tested for a later release.
+
 ## 2026.12.23-2
 
 _23 December 2026 · kernel [`cdf3a55c5dc7`](https://github.com/YatogamiRaito/s20fe-kernel/commit/cdf3a55c5dc7)_

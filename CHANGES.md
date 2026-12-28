@@ -52,12 +52,22 @@ changes are **required** just to boot and keep hardware working. Others are fixe
 | Photo Remaster | Small pictures came out black or crashed the app, because the upscaler model the S23 configuration names was missing. The models already in the ROM are used. |
 | Status bar size | A preference, not a fix: the clock, network speed, battery and notification icons are 15% larger. |
 | Wallpapers | The wallpapers of the Galaxy S20 FE, S24 Ultra and S26 Ultra are added to the list of the S23's wallpaper package. The interactive ones run on the Samsung wallpaper app that is already in the ROM; their videos are re-encoded for this phone's screen. The picker of One UI 9 shows only the first wallpaper of each kind; this limit is removed. |
-| Raito Kernel app (formerly "Kernel updates") | Installs kernel-only update packages without a full ROM flash. It can also record a problem report, with personal data removed, for you to share. It checks the signed list once a day and notifies, can put back the kernel the last update replaced, and can replace the recovery with Skyward or OrangeFox. Source: [s20fe-updates](https://github.com/YatogamiRaito/s20fe-updates). |
+| Expert RAW | The app asks the ROM for its platform version, and needs one more value in the frames the camera library hands over, or some pictures come out dark. Both are in the ROM (by gagzr, pull request #8). The app itself is not. |
+| HDR video brightness | The S23 framework raises the brightness of the whole screen for HDR video. This panel cannot dim the rest in return, so the raise is off. |
+| Gallery's private album, Weather character | UN1CA turned the storage of the private album off; the animation of the character was not started on the SM8250. |
+| Live Caption during calls, Pause USB Power Delivery, Wi-Fi Target Wake Time | Settings of One UI 9 this phone can serve; the pause needs kernel support that is new in 1.0.0. |
+| Battery protection modes | The Adaptive and Maximum modes write to a battery driver interface the stock kernel does not have. It comes from Samsung's S23 driver, with the temperature and charging conditions of this phone kept. |
+| Grip sensor (SM-G780G) | The sensor library slept for 2 seconds while it held the lock every other sensor needs. |
+| Secure element daemon (Thales chips) | `sem_daemon` filled the memory on phones with this chip. |
+| Fingerprint service at shutdown | It is stopped first; before, it could reset the phone while files were still being saved. |
+| Raito Kernel app (formerly "Kernel updates") | Installs kernel-only update packages without a full ROM flash. It can also record a problem report, with personal data removed, for you to share. It installs ROM updates that hold only what changed. It checks the signed list once a day and notifies, can put back the kernel the last update replaced, and can replace the recovery with Skyward or OrangeFox. Source: [s20fe-updates](https://github.com/YatogamiRaito/s20fe-updates). |
 
 ## Memory and storage
 
 | Change | Why |
 |---|---|
+| System apps compiled at build time | The compiled code of the source firmware does not fit the changed framework, so it was removed and the phone had to compile everything again. The build now compiles the finished ROM with the ROM's own compiler, following the layout of the source firmware. |
+| Compiling after an update | A Play system update of ART makes the code in the ROM invalid. The most used apps are compiled a few minutes after the start, the rest while charging with the screen off. |
 | Dalvik heap for 6–8 GB RAM | The vendor shipped low-RAM values. |
 | ART code target `cortex-a55` (64-bit) | The stock value `kryo300` enables no ARMv8.2 feature, so compiled app code did not use the CPU's CRC32, LSE atomics, FP16 or dot product instructions. ART has no entry for the S20 FE's Kryo 585; `cortex-a55` matches what both of its core types support. |
 | lmkd tuning from S23 | Matches the ported memory killer. 8 GB phones use the S23 values; 6 GB phones keep the stock S20 FE limits. |
@@ -72,6 +82,7 @@ changes are **required** just to boot and keep hardware working. Others are fixe
 | BakaSU (formerly ReSukiSU, a KernelSU fork) in the kernel, manual hooks | Root that apps only get when the user grants it in the manager. Replaces KernelSU Next (legacy branch), whose bundled manager the 2026.12.12 kernel rejected: its certificate is larger than the 1 KiB the upstream code accepted; the limit is now 4 KiB. |
 | Bundled manager, allowed as a system preload | One UI skips system apps that are not in its preload allow list; a sysconfig entry allows the manager. |
 | NoMount in the kernel | Lets the NoMount module (a BakaSU metamodule) place module files by path redirection in the kernel instead of mounts, which apps can see. Imported by Shiroyura (s20fe-kernel pull request #2) from [maxsteeel/nomount](https://github.com/maxsteeel/nomount). |
+| App hiding | Launcher, intent and permission queries went around the filter of UN1CA. They are covered now, and the root manager is always hidden from ordinary apps. |
 | Manager signature | The kernel accepts only the bundled manager, signed with this ROM's key; other manager builds, including the official ones, are not recognised. |
 | Manager: update check off, no "unofficial" notice | The bundled manager is BakaSU v1.0.0 (35341, commit `5a0e8dd6`, GPL-3.0; UAPI 7, the same as the kernel part: the two are updated together). Official managers cannot work with this kernel, so the manager does not offer updates and does not warn that it is not the official build. Only these two code paths were changed. |
 

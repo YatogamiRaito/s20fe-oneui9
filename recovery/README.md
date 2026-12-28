@@ -7,8 +7,8 @@ TWRP, so if you already use one of them you do not have to switch.
 
 | File | What |
 |---|---|
-| `Skyward-r8q-<commit>-<date>-AP.tar.md5` | Skyward. Flash in the Odin **AP** slot. |
-| `Skyward-r8q-<commit>-<date>-readonly-AP.tar.md5` | The same Skyward in read-only mode: it never writes a partition, so it installs nothing. For trying Skyward safely first. |
+| `Skyward-r8q-<commit>-<version>-AP.tar.md5` | Skyward. Flash in the Odin **AP** slot. |
+| `Skyward-r8q-<commit>-<version>-readonly-AP.tar.md5` | The same Skyward in read-only mode: it never writes a partition, so it installs nothing. For trying Skyward safely first. |
 | `vbmeta-disabled-SM-G780G.tar.md5`, `vbmeta-disabled-SM-G781B.tar.md5` | The stock `vbmeta` of each model with verification turned off. Flash the one of your model in the Odin **USERDATA** slot together with the recovery, otherwise a custom recovery does not boot on a stock phone. Only for the first install: if you already run this ROM, your vbmeta is already disabled. |
 
 SHA-256 checksums are listed in the release notes.
@@ -23,7 +23,9 @@ SHA-256 checksums are listed in the release notes.
 - does the factory reset of the first install (Wipe → Factory reset → Keep nothing): it makes the data partition afresh and
   the ROM encrypts it on its first start. Before erasing it checks that the tools, the partitions and the charge are ready.
   We have not run it on an S20 FE ourselves; releases before 2026.12.15 used OrangeFox for this step.
-- installs its own updates from the Skyward releases. This is new in 2026.12.23 and has not been tried on a phone yet.
+- installs ROM updates that hold only what changed, several in one restart, and can take the last one back. Tried on the SM-G780G;
+- installs its own updates from the Skyward releases. This has not been tried on a phone yet;
+- reads USB drives in the phone's port. New in 1.0.0 and not tried on a phone yet.
 
 Like other recoveries for this ROM, Skyward cannot decrypt the data partition. It does not need to: it sideloads and resets.
 
