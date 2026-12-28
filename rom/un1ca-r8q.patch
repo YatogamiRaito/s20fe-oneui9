@@ -288447,7 +288447,7 @@ index 01102c8e6f62d295a06116fd1e495d366c474a5e..3fb87cc1198e68ba2ad68d9c409c5219
 diff --git a/target/r8q/patches/camera/customize.sh b/target/r8q/patches/camera/customize.sh
 old mode 100755
 new mode 100644
-index d359c77bf609c6e88eb99b44ae27da8c87923362..5cc4e2acbf3c4d794f894be22032261ad500e8bb
+index d359c77bf609c6e88eb99b44ae27da8c87923362..2857d1425dc92fc99231788527cefeb3d6694bfe
 --- a/target/r8q/patches/camera/customize.sh
 +++ b/target/r8q/patches/camera/customize.sh
 @@ -1,32 +1,108 @@
@@ -288582,7 +288582,7 @@ index d359c77bf609c6e88eb99b44ae27da8c87923362..5cc4e2acbf3c4d794f894be22032261a
  
  # Force disable ScenarioManager::IsSupported3rdPartyYuvCapture()
  # Before: [bne #0xdabb8]
-@@ -45,3 +121,41 @@ HEX_PATCH "$WORK_DIR/vendor/lib/libshotsuggestion_engines.so" "0ddb" "0de0"
+@@ -45,3 +121,47 @@ HEX_PATCH "$WORK_DIR/vendor/lib/libshotsuggestion_engines.so" "0ddb" "0de0"
  # Before: [b.lt 0x40dedc]
  # After: [b 0x40dedc]
  HEX_PATCH "$WORK_DIR/vendor/lib64/libshotsuggestion_engines.so" "eb010054" "0f000014"
@@ -288596,6 +288596,12 @@ index d359c77bf609c6e88eb99b44ae27da8c87923362..5cc4e2acbf3c4d794f894be22032261a
 +# After: [ldr w0, [x23, #0x2dc]; b 0x2327c0; ldr w2, [x27]; orr w2, w2, w1; cbz w2, 0x2327c0]
 +HEX_PATCH "$WORK_DIR/vendor/lib64/hw/com.qti.chi.override.so" \
 +    "3f04007180000054620340b95f040071c11b0054" "e0de42b9e1000014620340b94200012ac21b0034"
++
++# Expert RAW: emit samsung.android.sensor.multiFrameEv = round(AecExposure[15]) in
++# OfflineBayerToYuvSessionProcessResult to fix dark reference frames.
++LOG "- Patching multiFrameEv in /vendor/lib64/hw/com.qti.chi.override.so"
++python3 -I "$MODPATH/patch_chi_mfev.py" --allow-already-patched \
++    "$WORK_DIR/vendor/lib64/hw/com.qti.chi.override.so" || ABORT "multiFrameEv patch failed"
 +
 +# Photos and videos name the phone by ro.product.model, which is the source model in this ROM
 +# "ro.product.model" -> "ro.boot.em.model"
@@ -288636,6 +288642,291 @@ index eb7ea65b90fda57ce53c7c38e28db11976d2fe20..cd2c6a7e5929ded1b8dda397753ebd1c
 +name=Camera
 +author=local, salvogiangri
 +description=Samsung Camera 17.5 fitted to the Galaxy S20 FE, with the libraries and data its camera HAL needs.
+diff --git a/target/r8q/patches/camera/patch_chi_mfev.py b/target/r8q/patches/camera/patch_chi_mfev.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..26702c31e8fdef904d8816ce876ec709889174d6
+--- /dev/null
++++ b/target/r8q/patches/camera/patch_chi_mfev.py
+@@ -0,0 +1,279 @@
++#!/usr/bin/env python3
++"""Patch vendor com.qti.chi.override.so to emit samsung.android.sensor.multiFrameEv.
++
++Injects round(AecExposure[15]) into OfflineBayerToYuvSessionProcessResult via an
++AArch64 trampoline placed in the zero-padded tail of the RX PT_LOAD segment,
++using dynamic string/segment/instruction-signature lookup (no fixed offsets).
++
++Exit codes:
++  0  patched (or already patched when --allow-already-patched is given)
++  2  already patched (without --allow-already-patched)
++  1  aborted without writing output
++"""
++
++from __future__ import annotations
++
++import argparse
++import hashlib
++import os
++import struct
++import sys
++from pathlib import Path
++
++HOOK_PREFIX = (
++    0xF94016D7,  # ldr x23, [x22, #0x28]
++    0xF94002C0,  # ldr x0,  [x22]
++    0xD63F02E0,  # blr x23
++    0xF94063EA,  # ldr x10, [sp, #0xc0]
++    0xB400006A,  # cbz x10, +0xc
++    0xBD403D40,  # ldr s0,  [x10, #0x3c]
++)
++HOOK_ORIG_BRANCH = 0x1400000C  # b +0x30
++TRAMP_SIZE = 100  # 25 * 4 bytes
++
++
++def enc_b(src: int, dst: int) -> int:
++    diff = dst - src
++    if diff % 4 != 0 or not (-0x8000000 <= diff < 0x8000000):
++        raise ValueError(f"b out of range: {src:#x} -> {dst:#x}")
++    return 0x14000000 | ((diff >> 2) & 0x03FFFFFF)
++
++
++def enc_adrp(pc: int, rd: int, target_va: int) -> int:
++    page_diff = ((target_va & ~0xFFF) - (pc & ~0xFFF)) >> 12
++    if not (-0x100000 <= page_diff < 0x100000):
++        raise ValueError(f"adrp out of range: {pc:#x} -> {target_va:#x}")
++    imm = page_diff & 0x1FFFFF
++    immlo = imm & 0x3
++    immhi = (imm >> 2) & 0x7FFFF
++    return 0x90000000 | (immlo << 29) | (immhi << 5) | rd
++
++
++def enc_add_imm(rd: int, rn: int, imm12: int) -> int:
++    if not (0 <= imm12 < 0x1000):
++        raise ValueError(f"add imm12 out of range: {imm12:#x}")
++    return 0x91000000 | (imm12 << 10) | (rn << 5) | rd
++
++
++def enc_cbz_x(rt: int, src: int, dst: int) -> int:
++    diff = dst - src
++    if diff % 4 != 0 or not (-0x100000 <= diff < 0x100000):
++        raise ValueError(f"cbz x out of range: {src:#x} -> {dst:#x}")
++    return 0xB4000000 | (((diff >> 2) & 0x7FFFF) << 5) | rt
++
++
++def enc_cbz_w(rt: int, src: int, dst: int) -> int:
++    diff = dst - src
++    if diff % 4 != 0 or not (-0x100000 <= diff < 0x100000):
++        raise ValueError(f"cbz w out of range: {src:#x} -> {dst:#x}")
++    return 0x34000000 | (((diff >> 2) & 0x7FFFF) << 5) | rt
++
++
++def enc_cbnz_w(rt: int, src: int, dst: int) -> int:
++    diff = dst - src
++    if diff % 4 != 0 or not (-0x100000 <= diff < 0x100000):
++        raise ValueError(f"cbnz w out of range: {src:#x} -> {dst:#x}")
++    return 0x35000000 | (((diff >> 2) & 0x7FFFF) << 5) | rt
++
++
++def find_unique_cstring_va(buf: bytes, ro_off: int, ro_va: int, ro_fs: int, text: bytes) -> int:
++    needle = b"\x00" + text + b"\x00"
++    region = buf[ro_off : ro_off + ro_fs]
++    hits = []
++    start = 0
++    if region.startswith(text + b"\x00"):
++        hits.append(0)
++    while True:
++        idx = region.find(needle, start)
++        if idx == -1:
++            break
++        hits.append(idx + 1)
++        start = idx + 1
++    if len(hits) != 1:
++        raise ValueError(f"expected 1 exact cstring match for {text.decode()!r}, found {len(hits)}")
++    return ro_va + hits[0]
++
++
++def patch_elf(data: bytearray) -> tuple[str, dict[str, int]]:
++    if len(data) < 64 or data[:4] != b"\x7fELF":
++        raise ValueError("not an ELF file")
++    if data[4] != 2 or data[5] != 1:
++        raise ValueError("not ELF64 little-endian")
++    e_machine = struct.unpack_from("<H", data, 18)[0]
++    if e_machine != 183:
++        raise ValueError(f"not AArch64 (e_machine={e_machine})")
++
++    e_phoff = struct.unpack_from("<Q", data, 32)[0]
++    e_phentsize, e_phnum = struct.unpack_from("<HH", data, 54)
++    if e_phentsize < 56 or e_phnum < 2:
++        raise ValueError(f"invalid program header table: ent={e_phentsize}, num={e_phnum}")
++
++    ro_seg = None
++    tx_seg = None
++    load_offsets = []
++    for i in range(e_phnum):
++        off = e_phoff + i * e_phentsize
++        p_type, p_flags = struct.unpack_from("<II", data, off)
++        p_offset, p_vaddr, _p_paddr, p_filesz, p_memsz, _p_align = struct.unpack_from("<QQQQQQ", data, off + 8)
++        if p_type == 1:  # PT_LOAD
++            load_offsets.append(p_offset)
++            if p_flags == 4 and ro_seg is None:
++                ro_seg = (i, p_offset, p_vaddr, p_filesz, p_memsz)
++            elif p_flags == 5 and tx_seg is None:
++                tx_seg = (i, p_offset, p_vaddr, p_filesz, p_memsz)
++
++    if ro_seg is None:
++        raise ValueError("missing RO PT_LOAD segment")
++    if tx_seg is None:
++        raise ValueError("missing RX PT_LOAD segment")
++
++    _ro_idx, ro_off, ro_va, ro_fs, _ro_ms = ro_seg
++    tx_idx, tx_off, tx_va, tx_fs, _tx_ms = tx_seg
++    next_offs = [o for o in load_offsets if o > tx_off]
++    if not next_offs:
++        raise ValueError("no PT_LOAD segment after RX segment")
++    next_off = min(next_offs)
++
++    if tx_off % 4096 != 0 or tx_fs % 4 != 0:
++        raise ValueError("RX segment offset/size not aligned")
++
++    sec_va = find_unique_cstring_va(data, ro_off, ro_va, ro_fs, b"samsung.android.sensor")
++    tag_va = find_unique_cstring_va(data, ro_off, ro_va, ro_fs, b"multiFrameEv")
++
++    tx_words = struct.unpack_from(f"<{tx_fs // 4}I", data, tx_off)
++    max_tramp = ((tx_fs + 15) // 16) * 16 + 16
++    matches = []
++    already = 0
++    for n in range(6, len(tx_words)):
++        if tx_words[n - 6 : n] == HOOK_PREFIX:
++            w6 = tx_words[n]
++            if w6 == HOOK_ORIG_BRANCH:
++                fvt_word = None
++                end_i = n - 6
++                for k in range(end_i - 1, max(-1, end_i - 61), -1):
++                    if tx_words[k] == 0xD63F0120:  # blr x9
++                        for j in range(k - 1, max(-1, k - 9), -1):
++                            if (tx_words[j] & 0xFFE003FF) == 0xF84003A9:  # ldur x9, [x29, #imm9]
++                                fvt_word = tx_words[j]
++                                break
++                        if fvt_word is not None:
++                            break
++                if fvt_word is None:
++                    raise ValueError(f"could not locate FindVendorTag slot before hook word {n}")
++                matches.append((n * 4, fvt_word))
++            elif (w6 >> 26) == 0x05:  # b imm26
++                imm = w6 & 0x03FFFFFF
++                if imm >= 0x02000000:
++                    imm -= 0x04000000
++                target = n * 4 + imm * 4
++                if tx_fs - 256 <= target <= max_tramp:
++                    already += 1
++
++    if already >= 1 and not matches:
++        return "already_patched", {}
++    if len(matches) != 1:
++        raise ValueError(f"expected 1 hook site, found {len(matches)} (already={already})")
++
++    hook_rel, fvt_word = matches[0]
++    hook_off = tx_off + hook_rel
++    hook_va = tx_va + hook_rel
++    ret_va = hook_va + 0x30
++
++    align16 = ((tx_off + tx_fs + 15) // 16) * 16
++    tramp_off = align16 + 16 if align16 + 16 + TRAMP_SIZE <= next_off else align16
++    if tramp_off + TRAMP_SIZE > next_off:
++        raise ValueError("insufficient zero-padding space in RX PT_LOAD tail")
++    if any(data[tramp_off : tramp_off + TRAMP_SIZE]):
++        raise ValueError("RX PT_LOAD tail trampoline area is not zeroed")
++
++    tramp_va = tx_va + (tramp_off - tx_off)
++    new_tx_sz = tramp_off + TRAMP_SIZE - tx_off
++    skip_va = tramp_va + 22 * 4
++
++    tramp_words = [
++        0xA9BD7BF3,                                     # stp x19, x30, [sp, #-0x30]!
++        0x3D8007E0,                                     # str q0, [sp, #0x10]
++        0xB90023FF,                                     # str wzr, [sp, #0x20]
++        0x1E240008,                                     # fcvtas w8, s0
++        0xB90027E8,                                     # str w8, [sp, #0x24]
++        fvt_word,                                       # ldur x9, [x29, #imm9]
++        enc_cbz_x(9, tramp_va + 6 * 4, skip_va),        # cbz x9, skip
++        enc_adrp(tramp_va + 7 * 4, 0, sec_va),          # adrp x0, sec_page
++        enc_add_imm(0, 0, sec_va & 0xFFF),              # add x0, x0, #sec_off
++        enc_adrp(tramp_va + 9 * 4, 1, tag_va),          # adrp x1, tag_page
++        enc_add_imm(1, 1, tag_va & 0xFFF),              # add x1, x1, #tag_off
++        enc_add_imm(2, 31, 32),                         # add x2, sp, #0x20
++        0xD63F0120,                                     # blr x9
++        enc_cbnz_w(0, tramp_va + 13 * 4, skip_va),      # cbnz w0, skip
++        0xB94023E1,                                     # ldr w1, [sp, #0x20]
++        enc_cbz_w(1, tramp_va + 15 * 4, skip_va),       # cbz w1, skip
++        0xF94026C8,                                     # ldr x8, [x22, #0x48]
++        enc_cbz_x(8, tramp_va + 17 * 4, skip_va),       # cbz x8, skip
++        0xF94002C0,                                     # ldr x0, [x22]
++        enc_add_imm(2, 31, 36),                         # add x2, sp, #0x24
++        0x52800023,                                     # mov w3, #1
++        0xD63F0100,                                     # blr x8
++        0x3DC007E0,                                     # ldr q0, [sp, #0x10]
++        0xA8C37BF3,                                     # ldp x19, x30, [sp], #0x30
++        enc_b(tramp_va + 24 * 4, ret_va),               # b ret_va
++    ]
++    assert len(tramp_words) * 4 == TRAMP_SIZE
++
++    struct.pack_into("<I", data, hook_off, enc_b(hook_va, tramp_va))
++    struct.pack_into(f"<{len(tramp_words)}I", data, tramp_off, *tramp_words)
++    phsz_off = e_phoff + tx_idx * e_phentsize + 32
++    struct.pack_into("<QQ", data, phsz_off, new_tx_sz, new_tx_sz)
++
++    return "patched", {
++        "hook": hook_off,
++        "tramp": tramp_off,
++        "sec": sec_va,
++        "tag": tag_va,
++        "fvt": fvt_word,
++        "new_tx_sz": new_tx_sz,
++    }
++
++
++def main() -> int:
++    ap = argparse.ArgumentParser(description=__doc__)
++    ap.add_argument("target", type=Path, help="Path to com.qti.chi.override.so (patched in place)")
++    ap.add_argument("--allow-already-patched", action="store_true", help="Exit 0 if already patched")
++    args = ap.parse_args()
++
++    if not args.target.is_file():
++        print(f"ERROR: file not found: {args.target}", file=sys.stderr)
++        return 1
++
++    orig = args.target.read_bytes()
++    data = bytearray(orig)
++    try:
++        status, info = patch_elf(data)
++    except Exception as exc:
++        print(f"ERROR: {exc}", file=sys.stderr)
++        return 1
++
++    if status == "already_patched":
++        print(f"Already patched: {args.target}")
++        return 0 if args.allow_already_patched else 2
++
++    if len(data) != len(orig):
++        print("ERROR: output size changed unexpectedly", file=sys.stderr)
++        return 1
++
++    tmp = args.target.with_name(args.target.name + f".tmp.{os.getpid()}")
++    tmp.write_bytes(data)
++    os.chmod(tmp, args.target.stat().st_mode & 0o777)
++    os.replace(tmp, args.target)
++
++    sha = hashlib.sha256(data).hexdigest()
++    print(
++        f"Patched multiFrameEv in {args.target}: "
++        f"hook=0x{info['hook']:x} tramp=0x{info['tramp']:x} "
++        f"sec=0x{info['sec']:x} tag=0x{info['tag']:x} "
++        f"fvt=0x{info['fvt']:08x} new_tx_sz=0x{info['new_tx_sz']:x} sha256={sha}"
++    )
++    return 0
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
 diff --git a/target/r8q/patches/cas64/LICENSE.NOTICE b/target/r8q/patches/cas64/LICENSE.NOTICE
 new file mode 100644
 index 0000000000000000000000000000000000000000..3ea45483ae15c94df48d223d078f0e50f9289668
@@ -647980,10 +648271,10 @@ index 0000000000000000000000000000000000000000..40d9d486467f9797b7b293fe2313ae17
 +;; This file can't be empty
 +;; This file can't be empty
 diff --git a/target/r8q/sff.sh b/target/r8q/sff.sh
-index 06f048f41f3fe677d503f1d432df5a80dde49cff..ffb6f1b88cf2c01d1d30df10e909a38042b7292d 100644
+index 06f048f41f3fe677d503f1d432df5a80dde49cff..f127703d053d5a785dfe3dfdd475d4efbfb8a965 100644
 --- a/target/r8q/sff.sh
 +++ b/target/r8q/sff.sh
-@@ -5,3 +5,32 @@
+@@ -5,3 +5,34 @@
  
  # Enable extra brightness feature
  SEC_FLOATING_FEATURE_LCD_SUPPORT_EXTRA_BRIGHTNESS=TRUE
@@ -648016,6 +648307,8 @@ index 06f048f41f3fe677d503f1d432df5a80dde49cff..ffb6f1b88cf2c01d1d30df10e909a380
 +# Document scan (local): on SM8250 only AI dewarping (saiv deep_dewarp ONNX) has all its models. Shadow
 +# removal also opens the object segmentation model, which only exists for newer chipsets.
 +SEC_FLOATING_FEATURE_CAMERA_DOCUMENTSCAN_SOLUTIONS=AI_DEWARPING
++# Expert RAW (local): platform version read by Galaxy RAW 6.0.x on One UI 9.x / SDK 37
++SEC_FLOATING_FEATURE_CAMERA_CONFIG_GALAXYRAW_PLATFORM_VERSION=17.06.01
 diff --git a/target/r8q/vintf/compatibility_matrix.5.xml b/target/r8q/vintf/compatibility_matrix.5.xml
 new file mode 100644
 index 0000000000000000000000000000000000000000..c68ad6983119e015851cf21620eb7edcf05947a1
