@@ -49,6 +49,7 @@ _28 December 2026 · kernel [`9881966d54ad`](https://github.com/YatogamiRaito/s2
 
 ### Known
 - We tested this release on the SM-G780G. This kernel has not been tried on the 5G models yet (SM-G781B, SM-G7810, SM-G781N); please report how it goes.
+- Charging can slow down to about 5 to 6 W while the screen is on and the phone is warm. We are looking into it for a later release.
 - Expert RAW: a click from the lens when changing between 1x and 3x. A fix is being tested for a later release.
 
 ## 2026.12.23-2
