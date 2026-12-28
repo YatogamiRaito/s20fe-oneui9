@@ -48,7 +48,7 @@ _28 Aralık 2026 · çekirdek [`9881966d54ad`](https://github.com/YatogamiRaito/
 - **Kamera:** kaynak yazılımın güzelleştirme ayarları eksikti.
 
 ### Bilinenler
-- Bu sürümü SM-G780G'de denedik. Bu çekirdek 5G modellerde (SM-G781B, SM-G7810, SM-G781N) henüz denenmedi; sonucu lütfen bildirin.
+- Bu sürümü SM-G780G'de denedik; kullanıcılar 5G modelde de çalıştığını bildiriyor.
 - Ekran açıkken ve telefon ılıkken şarj yaklaşık 5–6 W'a yavaşlayabiliyor. Sonraki bir sürüm için inceliyoruz.
 - Expert RAW: 1x ile 3x arasında geçerken lensten klik sesi gelir. Düzeltmesi sonraki bir sürüm için deneniyor.
 
