@@ -38,11 +38,11 @@ with a heavily updated custom kernel.
 
 ## What's new in 1.0.1
 
-Changes in 1.0.1: fixed the restart loop of 1.0.0 on phones with an A96T3X6 grip sensor ([#10](../../issues/10)) and slow charging while the screen is on.
+Changes in 1.0.1: fixed the restart loop of 1.0.0 on phones with an A96T3X6 grip sensor ([#10](../../issues/10)) and slow charging while the screen is on. Skyward 1.0.1 has the same kernel fix.
 
 New since 2026.12.23-2:
 
-- **Releases have numbers.** 1.0.0 follows 2026.12.23-2. 1.0.0 and 1.0.1 are installed with the whole zip; your data stays.
+- **Releases have numbers.** 1.0.1 follows 2026.12.23-2 and is installed with the whole zip; your data stays.
 - **Small updates:** from this release on, the Raito Kernel app can download only what changed since the ROM you have. Needs the Skyward of this release.
 - **Newer kernel core, up to Linux 5.15:** networking, memory management, scheduler, BPF, ext4, F2FS and the file system layer.
 - **System apps come compiled**, for a smoother phone right after an update.
@@ -81,7 +81,7 @@ Every release and what changed in it: **[CHANGELOG.md](CHANGELOG.md)**. Why the 
 | SuSFS (hide root from chosen apps) | ✅ | Kernel side built in; install the SuSFS module v2.4.0 from the release |
 | NoMount (module files without mounts) | ✅ | Kernel side built in; used by the [NoMount](https://github.com/maxsteeel/nomount) module |
 | Face recognition | ✅ | Camera preview while registering a face fixed |
-| Small ROM updates (only what changed) | ✅ | "Raito Kernel" app 2.5.0 with the Skyward of 1.0.0 or newer; from 1.0.0 on |
+| Small ROM updates (only what changed) | ✅ | "Raito Kernel" app 2.5.0 with the Skyward of 1.0.1 or newer; from 1.0.1 on |
 | Kernel-only updates | ✅ | "Raito Kernel" app; it can also return to the previous kernel and change the recovery |
 | Now Brief | ✅ | From Galaxy S26 |
 | Always-on photo HDR switch | ✅ | UN1CA settings → Extra settings |
@@ -147,14 +147,14 @@ Android 11 vendor drivers.
 | Windows PC + USB-C cable | — | everything |
 | Samsung USB driver for Windows | [developer.samsung.com/android-usb-driver](https://developer.samsung.com/android-usb-driver) (official) | first install |
 | Odin3 (Samsung's download-mode flasher) | not published by Samsung; widely mirrored, check the checksum of what you download | first install only |
-| Recovery (Skyward) + vbmeta `.tar.md5` | Skyward: [its release](https://github.com/YatogamiRaito/skyward/releases/tag/r8q-1.0.0); vbmeta: this project's [Releases](../../releases). See [Recovery](#recovery) | first install only |
+| Recovery (Skyward) + vbmeta `.tar.md5` | Skyward: [its release](https://github.com/YatogamiRaito/skyward/releases/tag/r8q-1.0.1); vbmeta: this project's [Releases](../../releases). See [Recovery](#recovery) | first install only |
 | **Raito Kernel Uploader** (`raito-kernel-uploader.exe`), the installer | [its release](https://github.com/YatogamiRaito/raito-kernel-uploader/releases/latest) | every install/update |
 | The ROM zip and its `.sha256` | [yatogami.com/s20fe](https://yatogami.com/s20fe/) (the newest version; the installer and the recovery are there too) | every install/update |
 | Android platform-tools (adb) | downloaded automatically by the installer from [Google](https://developer.android.com/tools/releases/platform-tools) | every install/update |
 
 ### Recovery
 The ROM is installed with ADB sideload from the recovery. This project's recovery is **Skyward**, published as
-[its own release](https://github.com/YatogamiRaito/skyward/releases/tag/r8q-1.0.0) (also as a read-only image for trying it safely); the ROM release carries the `vbmeta` files for the
+[its own release](https://github.com/YatogamiRaito/skyward/releases/tag/r8q-1.0.1) (also as a read-only image for trying it safely); the ROM release carries the `vbmeta` files for the
 first install. Every command in this guide
 (the installer, `adb sideload`, `adb shell twrp sideload`) also works in OrangeFox and TWRP, so if you already use one of them
 you do not have to switch. Source and credits: [recovery/README.md](recovery/README.md).

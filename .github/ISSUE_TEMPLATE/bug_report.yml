@@ -25,8 +25,8 @@ body:
     id: rom
     attributes:
       label: ROM build
-      description: The version you have now, for example 1.0.0 (the Raito Kernel app shows it), or the name of the zip you installed.
-      placeholder: 1.0.0
+      description: The version you have now, for example 1.0.1 (the Raito Kernel app shows it), or the name of the zip you installed.
+      placeholder: 1.0.1
     validations:
       required: true
   - type: input

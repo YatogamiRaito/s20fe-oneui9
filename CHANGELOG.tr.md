@@ -12,6 +12,7 @@ _29 Aralık 2026 · çekirdek [`3b4c4de95ede`](https://github.com/YatogamiRaito/
 
 ### 1.0.1'de yapılanlar
 - **Çekirdek:** A96T3X6 kavrama sensörlü telefonlarda 1.0.0'ın açılış döngüsü düzeltildi ([3b4c4de95e](https://github.com/YatogamiRaito/s20fe-kernel/commit/3b4c4de95ede); [#10](https://github.com/YatogamiRaito/s20fe-oneui9/issues/10), bildiren [Talesz](https://github.com/Talesz); [çekirdek #4](https://github.com/YatogamiRaito/s20fe-kernel/pull/4), [gagzr](https://github.com/gagzr))
+- **Recovery:** Aynı çekirdek düzeltmesi artık Skyward'da da var; 1.0.0'ın Skyward'ı o telefonlarda her açılıştan yaklaşık 21 saniye sonra yeniden başlıyordu
 - **Şarj:** Ekran açıkken yavaş şarj düzeltildi
 
 **1.0.0 ile gelenler:**

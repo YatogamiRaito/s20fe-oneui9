@@ -39,11 +39,11 @@ tabanlıdır ve büyük ölçüde güncellenmiş özel bir çekirdekle gelir.
 
 ## 1.0.1 sürümünde neler var
 
-1.0.1'de yapılanlar: 1.0.0'ın A96T3X6 kavrama sensörlü telefonlardaki açılış döngüsü ([#10](../../issues/10)) ve ekran açıkken yavaş şarj düzeltildi.
+1.0.1'de yapılanlar: 1.0.0'ın A96T3X6 kavrama sensörlü telefonlardaki açılış döngüsü ([#10](../../issues/10)) ve ekran açıkken yavaş şarj düzeltildi. Skyward 1.0.1'de de aynı çekirdek düzeltmesi var.
 
 2026.12.23-2'den sonraki yenilikler:
 
-- **Sürümlerin numarası var.** 1.0.0, 2026.12.23-2'den sonra gelir. 1.0.0 ve 1.0.1 zip'in tamamıyla kurulur; verileriniz korunur.
+- **Sürümlerin numarası var.** 1.0.1, 2026.12.23-2'den sonra gelir ve zip'in tamamıyla kurulur; verileriniz korunur.
 - **Küçük güncellemeler:** bu sürümden sonra Raito Kernel uygulaması yalnız telefonunuzdaki ROM'dan sonra değişeni indirebilir. Bu sürümün Skyward'ı gerekir.
 - **Daha yeni çekirdek altyapısı, Linux 5.15'e kadar:** ağ, bellek yönetimi, işlemci zamanlayıcısı, BPF, ext4, F2FS ve dosya sistemi katmanı.
 - **Sistem uygulamaları derlenmiş gelir**; telefon güncellemeden hemen sonra daha akıcıdır.
@@ -81,7 +81,7 @@ Bütün sürümler ve değişiklikleri: **[CHANGELOG.tr.md](CHANGELOG.tr.md)**.
 | Samsung Kamera 17.0 | ✅ | One UI 9 kamerası, S20 FE'ye uyarlandı: EXIF modeli, 0,5x mercek bozulması düzeltmesi, hareketli fotoğraf |
 | Yüz tanıma | ✅ | Yüz kaydederken kamera önizlemesi düzeltildi |
 | Çekirdekte yalnız Rust Binder | ✅ | C Binder sürücüsü çıkarıldı |
-| Küçük ROM güncellemeleri (yalnız değişen kısım) | ✅ | "Raito Kernel" uygulaması 2.5.0 ve 1.0.0'ın ya da daha yeni bir sürümün Skyward'ı; 1.0.0'dan sonra |
+| Küçük ROM güncellemeleri (yalnız değişen kısım) | ✅ | "Raito Kernel" uygulaması 2.5.0 ve 1.0.1'in ya da daha yeni bir sürümün Skyward'ı; 1.0.1'den sonra |
 | Yalnız çekirdek güncellemeleri | ✅ | "Raito Kernel" uygulaması; önceki çekirdeğe dönebilir ve recovery'yi değiştirebilir |
 | Now Brief | ✅ | Galaxy S26'dan |
 | Fotoğraflarda her zaman HDR anahtarı | ✅ | UN1CA ayarları → Ek ayarlar |
@@ -102,12 +102,12 @@ Bütün sürümler ve değişiklikleri: **[CHANGELOG.tr.md](CHANGELOG.tr.md)**.
 | Windows bilgisayar ve USB-C kablo | | Her zaman |
 | Samsung USB sürücüsü | [developer.samsung.com/android-usb-driver](https://developer.samsung.com/android-usb-driver) (resmî) | İlk kurulum |
 | Odin3 | Samsung yayınlamıyor, birçok sitede var; indirdiğiniz dosyanın sağlama toplamını kontrol edin | Yalnız ilk kurulum |
-| Recovery (Skyward) ve vbmeta `.tar.md5` dosyaları | Skyward: [kendi sürümü](https://github.com/YatogamiRaito/skyward/releases/tag/r8q-1.0.0); vbmeta: [Releases](../../releases) | Yalnız ilk kurulum |
+| Recovery (Skyward) ve vbmeta `.tar.md5` dosyaları | Skyward: [kendi sürümü](https://github.com/YatogamiRaito/skyward/releases/tag/r8q-1.0.1); vbmeta: [Releases](../../releases) | Yalnız ilk kurulum |
 | Kurulum uygulaması **Raito Kernel Uploader** (`raito-kernel-uploader.exe`) | [Kendi sürümü](https://github.com/YatogamiRaito/raito-kernel-uploader/releases/latest) | Her kurulum ve güncelleme |
 | ROM zip'i ve `.sha256` dosyası | [yatogami.com/s20fe](https://yatogami.com/s20fe/?lang=tr) (en yeni sürüm; kurulum uygulaması ve recovery de orada) | Her kurulum ve güncelleme |
 | Android platform-tools (adb) | Kurulum uygulaması Google'dan kendisi indirir | Her kurulum ve güncelleme |
 
-ROM recovery'den ADB sideload ile kurulur. Projenin recovery'si **Skyward** [kendi sürümüyle](https://github.com/YatogamiRaito/skyward/releases/tag/r8q-1.0.0) yayımlanır (güvenle
+ROM recovery'den ADB sideload ile kurulur. Projenin recovery'si **Skyward** [kendi sürümüyle](https://github.com/YatogamiRaito/skyward/releases/tag/r8q-1.0.1) yayımlanır (güvenle
 denemek için salt okunur imajıyla); ilk kurulum için `vbmeta` dosyaları ROM sürümündedir. Bu rehberdeki her yol (kurulum uygulaması, `adb sideload`,
 `adb shell twrp sideload`) OrangeFox ve TWRP'de de çalışır; bunlardan birini kullanıyorsanız değiştirmeniz gerekmez.
 Kaynak ve emeği geçenler: [recovery/README.md](recovery/README.md).

@@ -12,6 +12,7 @@ Install it with the whole ROM zip, also over 1.0.0; your data stays.
 
 ### Changes in 1.0.1
 - **Kernel:** Fixed the restart loop of 1.0.0 on phones with an A96T3X6 grip sensor ([3b4c4de95e](https://github.com/YatogamiRaito/s20fe-kernel/commit/3b4c4de95ede); [#10](https://github.com/YatogamiRaito/s20fe-oneui9/issues/10) reported by [Talesz](https://github.com/Talesz), [kernel #4](https://github.com/YatogamiRaito/s20fe-kernel/pull/4) by [gagzr](https://github.com/gagzr))
+- **Recovery:** Skyward has the same kernel fix now; the Skyward of 1.0.0 restarted about 21 seconds after every start on those phones
 - **Charging:** Fixed slow charging while the screen is on
 
 **From 1.0.0:**
