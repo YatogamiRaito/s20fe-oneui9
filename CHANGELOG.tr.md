@@ -4,6 +4,70 @@ Galaxy S20 FE için Raito ROM'un bütün sürümleri, en yenisi üstte. İndirme
 Önceki herhangi bir sürümden güncellemek verilerinizi korur: [Güncelleme](README.tr.md#bu-rom-zaten-kurulu-mu-güncelleme).
 ROM'un stok yazılımı neden değiştirdiği: [CHANGES.md](CHANGES.md) (İngilizce). English: [CHANGELOG.md](CHANGELOG.md).
 
+## 1.0.3
+
+_30 Aralık 2026 · çekirdek [`bb6375542848`](https://github.com/YatogamiRaito/s20fe-kernel/commit/bb6375542848)_
+
+Hangi sürümden olursa olsun ROM zip'inin tamamıyla kurulur; verileriniz korunur. 1.0.1'den küçük güncelleme, telefonda denendikten sonra Raito Kernel uygulamasında
+gelecek. 1.0.2 yayımlanmadı.
+
+### 1.0.3'te yapılanlar
+- **microSD kart:** Kart takılıyken telefonun yeniden başlaması düzeldi (1.0.0 ve 1.0.1'de vardı) (çekirdek [#5](https://github.com/YatogamiRaito/s20fe-kernel/pull/5), bildiren ve düzelten [panehesy](https://github.com/panehesy))
+- **Güncelleme:** Küçük ROM güncellemeleri artık OrangeFox ve TWRP ile de, doğrudan 1.0.1'den kuruluyor; Raito Kernel uygulaması hangi recovery'nin kurulu olduğunu ve güncellemeyi kurup kuramayacağını gösterir (uygulama 2.6.0)
+- **Kilit ekranı:** Açık renkli duvar kâğıdında bildirim simgeleri yeniden koyu; "Simgeler" görünümünde beyaz kalıyordu
+- **Hızlı ayarlar:** Isınmış telefonda panel, ısı nedeniyle konan hız sınırı olmadan açılır; her seferinde birkaç saniye ve en çok 45 °C'ye kadar
+- **Ses Silgisi:** Galeri, Samsung Video ve Ses Kaydedici'nin oynatırken çökmesi düzeltildi; özellik artık çalışıyor
+- **Galeri widget'ı:** Android widget'ı arka planda kapattığında ayarlarının kendiliğinden kapanması düzeltildi
+- **Açılış:** Güvenli öğesi NXP olmayan daha çok telefonda açılıştan sonraki donma düzeltildi
+- **Açılış:** İlk üç dakikada donan çekirdek, ekran karanlık kalmadan recovery'ye yeniden başlar
+- **Açılış:** Sorunsuz bir açılıştan kısa süre sonraki çökme artık telefonu recovery'ye göndermiyor
+- **Kamera:** Pro, Pro Video ve Portre'de 3x lens, 120 fps'ye kadar 4K (ana kamera), 120 ve 240 fps 1080p ([#9](https://github.com/YatogamiRaito/s20fe-oneui9/pull/9), [gagzr](https://github.com/gagzr))
+- **Kamera:** Expert RAW'da 1x ile 3x arasında geçerken lens artık tık sesi çıkarmaz ([çekirdek #3](https://github.com/YatogamiRaito/s20fe-kernel/pull/3), [gagzr](https://github.com/gagzr))
+- **BakaSU:** Başka bir dosya yöneticisi uygulamasından seçilen modül zip'i artık kuruluyor; önceden BakaSU dosyaya erişemiyordu
+- **Uygulama kilidi:** Samsung'un uygulama kilidi artık Ayarlar → Gelişmiş özellikler'de; Samsung bunu yalnız Çin modellerinde gösteriyor
+- **Smart View:** Samsung olmayan televizyonlarda telefon döndürülünce ya da "Bağlı cihazda tam ekran" seçilince bağlantı kopuyordu
+- **Ayarlar:** Arama, bir ayarı yalnız adından değil, ne demek istediğinden de bulur (Almanca, İngilizce, İspanyolca, Fransızca, İtalyanca, Japonca, Korece, Portekizce, Çince)
+- **Ekran:** Hareket akıcılığı, stok S20 FE'deki gibi 60 ve 120 Hz sunar. Uyarlanabilir mod kaldırıldı; karanlık ekranda titreme yapıyordu
+- **Çekirdek:** Yeni Linux'tan 150'den fazla düzeltme; biri, diskin sıfırlanan bölümünden eski verinin okunması
+- **Root:** NoMount 2.4.1
+- **Kurulum:** Verified Boot hâlâ açıksa ROM zip'i hiçbir şey yazmadan durur
+
+**1.0.0 ve 1.0.1 ile gelenler:**
+
+### Eklenenler
+- **Güncelleme:** Raito Kernel uygulamasında küçük ROM güncellemeleri: yalnız değişen kısım iner
+- **Kamera:** Expert RAW'a hazır; uygulamanın kendisi ROM'da yok ([#8](https://github.com/YatogamiRaito/s20fe-oneui9/pull/8), [gagzr](https://github.com/gagzr))
+- **Arama:** Aramalarda Canlı Altyazı
+- **Oyun:** Oynarken USB Power Delivery'yi duraklatma
+- **Pil:** Uyarlamalı ve En yüksek koruma, %80-95 arası sınırla
+- **Wi-Fi:** Destekleyen yönlendiricilerde Target Wake Time
+
+### Değişenler
+- **Çekirdek:** Daha yeni altyapı, Linux 5.15'e kadar (9.349 upstream commit)
+- **Uygulamalar:** Sistem uygulamaları derlenmiş gelir; güncellemeden sonraki ilk günler yavaş geçmez
+- **One UI:** Daha akıcı bildirim paneli ve ana ekran
+- **Bellek:** 8 GB bellekli telefonlar kullanılmayan uygulamaların daha fazlasını açık tutabilir
+- **Root:** Daha güçlü uygulama gizleme; root yöneticisi sıradan uygulamalardan her zaman gizli
+- **USB:** Realtek yongalı Ethernet bağdaştırıcıları upstream Linux'un sürücüsünü kullanır
+- **Ekran:** "Vulkan renderer" anahtarı kaldırıldı; bazı videoların renklerini bozuyordu
+
+### Düzeltilenler
+- **Çekirdek:** A96T3X6 kavrama sensörlü telefonlarda 1.0.0'ın açılış döngüsü ([3b4c4de95e](https://github.com/YatogamiRaito/s20fe-kernel/commit/3b4c4de95ede); [#10](https://github.com/YatogamiRaito/s20fe-oneui9/issues/10), bildiren [Talesz](https://github.com/Talesz); [çekirdek #4](https://github.com/YatogamiRaito/s20fe-kernel/pull/4), [gagzr](https://github.com/gagzr))
+- **Şarj:** Ekran açıkken yavaş şarj
+- **Video:** YouTube ve Facebook'taki HDR videolar bütün ekranın parlaklığını sıçratıyordu
+- **Galeri:** Özel albüm çalışmıyordu
+- **Hava durumu:** Hareketli karakter yerinde duruyordu
+- **Bildirimler:** İndirme, uyarı ve eşitleme simgelerinin arkasında beyaz daire vardı
+- **Parmak izi:** Servisi, dosyalar kaydedilmeden telefonu yeniden başlatabiliyordu
+- **Always On Display:** Açıkken uygulamalar güncellemeden sonra hiç yeniden derlenmiyordu
+- **Kamera:** Güzelleştirme ayarları eksikti
+
+#### Yalnız SM-G780G
+- **Kavrama sensörü:** Kapanması parlaklığı, kilit ekranını ve uygulama açılışını 2-4 saniye bekletiyordu
+
+### Bilinenler
+- **Henüz denenmedi:** OrangeFox ve TWRP ile küçük güncelleme, telefonda; Ses Silgisi, widget ve açılış düzeltmeleri SM-G781B'de; bu derleme A96T3X6 sensörlü bir telefonda; şarj düzeltmesi hızlı şarj aletiyle. Sonucu lütfen bildirin
+
 ## 1.0.1
 
 _29 Aralık 2026 · çekirdek [`3b4c4de95ede`](https://github.com/YatogamiRaito/s20fe-kernel/commit/3b4c4de95ede)_

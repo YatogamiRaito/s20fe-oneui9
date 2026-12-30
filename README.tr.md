@@ -32,23 +32,22 @@ tabanlıdır ve büyük ölçüde güncellenmiş özel bir çekirdekle gelir.
 | **Çekirdek** | Linux 4.19.325-cip137 ve yeni sürümlerden taşınan çok sayıda bileşen |
 | **Root** | BakaSU (KernelSU tabanlı), gömülü; siz izin verene kadar kapalı |
 | **Durum** | Tek bir cihazda günlük kullanılıyor. [Bilinen sorunlara](#bilinen-sorunlar) bakın |
-| **Son sürüm** | [1.0.1](../../releases/latest) |
+| **Son sürüm** | [1.0.3](../../releases/latest) |
 | **Telegram grubu** | [t.me/raitoproject](https://t.me/raitoproject) |
 
 ---
 
-## 1.0.1 sürümünde neler var
+## 1.0.3 sürümünde neler var
 
-1.0.1'de yapılanlar: 1.0.0'ın A96T3X6 kavrama sensörlü telefonlardaki açılış döngüsü ([#10](../../issues/10)) ve ekran açıkken yavaş şarj düzeltildi. Skyward 1.0.1'de de aynı çekirdek düzeltmesi var.
-
-2026.12.23-2'den sonraki yenilikler:
-
-- **Sürümlerin numarası var.** 1.0.1, 2026.12.23-2'den sonra gelir ve zip'in tamamıyla kurulur; verileriniz korunur.
-- **Küçük güncellemeler:** bu sürümden sonra Raito Kernel uygulaması yalnız telefonunuzdaki ROM'dan sonra değişeni indirebilir. Bu sürümün Skyward'ı gerekir.
-- **Daha yeni çekirdek altyapısı, Linux 5.15'e kadar:** ağ, bellek yönetimi, işlemci zamanlayıcısı, BPF, ext4, F2FS ve dosya sistemi katmanı.
-- **Sistem uygulamaları derlenmiş gelir**; telefon güncellemeden hemen sonra daha akıcıdır.
-- **Yeni:** aramalarda Canlı Altyazı, USB Power Delivery'yi duraklatma, Wi-Fi Target Wake Time, Expert RAW desteği.
-- **Düzeltildi:** HDR videolarda parlaklık sıçraması, Galeri'nin özel albümü, Hava durumu karakteri, bildirim simgeleri, kavrama sensörü beklemeleri (SM-G780G).
+- **ROM zip'inin tamamını kurun**, 1.0.1'den de; verileriniz korunur. 1.0.1'den küçük güncelleme, telefonda denendikten sonra Raito Kernel uygulamasında gelecek.
+- **Düzeltilenler:** microSD kart takılıyken yeniden başlama, Galeri, Samsung Video ve Ses Kaydedici'nin çökmesi, açık renkli kilit ekranında beyaz kalan bildirim simgeleri, Galeri widget'ının ayarları, BakaSU'da modül zip'leri, bazı telefonlarda açılıştan sonraki donma.
+- **Daha akıcı hızlı ayarlar**, telefon ısınmışken.
+- **Kamera:** Pro, Pro Video ve Portre'de 3x lens, 120 fps'ye kadar 4K (ana kamera), 120 ve 240 fps 1080p.
+- **Uygulama kilidi**, Ayarlar → Gelişmiş özellikler'de.
+- **Smart View** Samsung olmayan televizyonlarda kopmuyor.
+- **Ayarlar araması**, bir ayarı ne demek istediğinizden de bulur.
+- **Çekirdek:** yeni Linux'tan 150'den fazla düzeltme; açılışta donan çekirdek recovery'ye yeniden başlar.
+- **Hareket akıcılığı** 60 ve 120 Hz sunar; uyarlanabilir mod kaldırıldı, karanlık ekranda titreme yapıyordu.
 
 Bütün sürümler ve değişiklikleri: **[CHANGELOG.tr.md](CHANGELOG.tr.md)**.
 
@@ -81,7 +80,7 @@ Bütün sürümler ve değişiklikleri: **[CHANGELOG.tr.md](CHANGELOG.tr.md)**.
 | Samsung Kamera 17.0 | ✅ | One UI 9 kamerası, S20 FE'ye uyarlandı: EXIF modeli, 0,5x mercek bozulması düzeltmesi, hareketli fotoğraf |
 | Yüz tanıma | ✅ | Yüz kaydederken kamera önizlemesi düzeltildi |
 | Çekirdekte yalnız Rust Binder | ✅ | C Binder sürücüsü çıkarıldı |
-| Küçük ROM güncellemeleri (yalnız değişen kısım) | ✅ | "Raito Kernel" uygulaması 2.5.0 ve 1.0.1'in ya da daha yeni bir sürümün Skyward'ı; 1.0.1'den sonra |
+| Küçük ROM güncellemeleri (yalnız değişen kısım) | ✅ | "Raito Kernel" uygulaması 2.6.0 ve Skyward, OrangeFox ya da TWRP; 1.0.1'den sonra |
 | Yalnız çekirdek güncellemeleri | ✅ | "Raito Kernel" uygulaması; önceki çekirdeğe dönebilir ve recovery'yi değiştirebilir |
 | Now Brief | ✅ | Galaxy S26'dan |
 | Fotoğraflarda her zaman HDR anahtarı | ✅ | UN1CA ayarları → Ek ayarlar |
@@ -102,15 +101,18 @@ Bütün sürümler ve değişiklikleri: **[CHANGELOG.tr.md](CHANGELOG.tr.md)**.
 | Windows bilgisayar ve USB-C kablo | | Her zaman |
 | Samsung USB sürücüsü | [developer.samsung.com/android-usb-driver](https://developer.samsung.com/android-usb-driver) (resmî) | İlk kurulum |
 | Odin3 | Samsung yayınlamıyor, birçok sitede var; indirdiğiniz dosyanın sağlama toplamını kontrol edin | Yalnız ilk kurulum |
-| Recovery (Skyward) ve vbmeta `.tar.md5` dosyaları | Skyward: [kendi sürümü](https://github.com/YatogamiRaito/skyward/releases/tag/r8q-1.0.1); vbmeta: [Releases](../../releases) | Yalnız ilk kurulum |
+| Recovery (Skyward) ve vbmeta `.tar.md5` dosyaları | Skyward: [kendi sürümü](https://github.com/YatogamiRaito/skyward/releases/latest); vbmeta: [Releases](../../releases) | Yalnız ilk kurulum |
 | Kurulum uygulaması **Raito Kernel Uploader** (`raito-kernel-uploader.exe`) | [Kendi sürümü](https://github.com/YatogamiRaito/raito-kernel-uploader/releases/latest) | Her kurulum ve güncelleme |
 | ROM zip'i ve `.sha256` dosyası | [yatogami.com/s20fe](https://yatogami.com/s20fe/?lang=tr) (en yeni sürüm; kurulum uygulaması ve recovery de orada) | Her kurulum ve güncelleme |
 | Android platform-tools (adb) | Kurulum uygulaması Google'dan kendisi indirir | Her kurulum ve güncelleme |
 
-ROM recovery'den ADB sideload ile kurulur. Projenin recovery'si **Skyward** [kendi sürümüyle](https://github.com/YatogamiRaito/skyward/releases/tag/r8q-1.0.1) yayımlanır (güvenle
+ROM recovery'den ADB sideload ile kurulur. Projenin recovery'si **Skyward** [kendi sürümüyle](https://github.com/YatogamiRaito/skyward/releases/latest) yayımlanır (güvenle
 denemek için salt okunur imajıyla); ilk kurulum için `vbmeta` dosyaları ROM sürümündedir. Bu rehberdeki her yol (kurulum uygulaması, `adb sideload`,
 `adb shell twrp sideload`) OrangeFox ve TWRP'de de çalışır; bunlardan birini kullanıyorsanız değiştirmeniz gerekmez.
 Kaynak ve emeği geçenler: [recovery/README.md](recovery/README.md).
+
+**Bu ROM'da OrangeFox R12.0_4 ve sonrasını ya da TWRP 3.7.1_12-9'u açmadan önce yedek alın.** Verilerinizin şifresini çözmeye çalışırlar. Bunu bu ROM'la
+denemedik ve kodlarına bakarak verilerin kalıcı olarak okunamaz hâle gelmeyeceğini söyleyemiyoruz. Skyward, S20 FE'de verilerin şifresini çözmez.
 
 ### Bu ROM zaten kurulu mu? Güncelleme
 Yalnız yeni sürümün zip'i, `.sha256` dosyası ve kurulum uygulaması `raito-kernel-uploader.exe` gerekir. **Odin yok, stok yazılım yok, Format Data yok,

@@ -35,7 +35,6 @@ changes are **required** just to boot and keep hardware working. Others are fixe
 | GPS (`loc_launcher`) | Starts the location launcher with the rights it needs on Android 17. |
 | GPU driver packages | One UI 9 skipped the S20 FE GPU driver packages as "not allowed" preloads. |
 | Battery information page | Shows health/cycle count without the battery authentication chip the S23 has. |
-| Adaptive refresh rate | Adds the 60/120 Hz idle timers for the S20 FE panel. |
 | Power HAL with hint sessions | Lets apps and SurfaceFlinger use performance hint sessions (smoother frames). |
 | Samsung Camera 17.0 from the source firmware | The camera of the S23 One UI 9 firmware this ROM is built from (UN1CA put an older 16.x build over it). Fitted to the S20 FE by a script that changes only what does not fit this phone: |
 | &nbsp;· EXIF model | Pictures the app encodes itself named the S23 (SM-S911B): the app targets Android 17, where the ROM's model override does not reach it, so the two places that name the phone for EXIF read the real model. |

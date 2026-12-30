@@ -31,23 +31,22 @@ with a heavily updated custom kernel.
 | **Kernel** | Linux 4.19.325-cip137 with large backports (see below) |
 | **Root** | BakaSU (a KernelSU fork), built in; off until you grant it |
 | **Status** | Daily-driven on one device. See [Known issues](#known-issues) |
-| **Latest release** | [1.0.1](../../releases/latest) |
+| **Latest release** | [1.0.3](../../releases/latest) |
 | **Telegram group** | [t.me/raitoproject](https://t.me/raitoproject) |
 
 ---
 
-## What's new in 1.0.1
+## What's new in 1.0.3
 
-Changes in 1.0.1: fixed the restart loop of 1.0.0 on phones with an A96T3X6 grip sensor ([#10](../../issues/10)) and slow charging while the screen is on. Skyward 1.0.1 has the same kernel fix.
-
-New since 2026.12.23-2:
-
-- **Releases have numbers.** 1.0.1 follows 2026.12.23-2 and is installed with the whole zip; your data stays.
-- **Small updates:** from this release on, the Raito Kernel app can download only what changed since the ROM you have. Needs the Skyward of this release.
-- **Newer kernel core, up to Linux 5.15:** networking, memory management, scheduler, BPF, ext4, F2FS and the file system layer.
-- **System apps come compiled**, for a smoother phone right after an update.
-- **New:** Live Caption during calls, Pause USB Power Delivery, Wi-Fi Target Wake Time, support for Expert RAW.
-- **Fixed:** brightness jumps with HDR videos, Gallery's private album, the Weather character, notification icons, delays from the grip sensor (SM-G780G).
+- **Install the whole ROM zip**, also from 1.0.1; your data stays. The small update from 1.0.1 follows in the Raito Kernel app once it is tried on a phone.
+- **Fixed:** restarts with a microSD card in the phone, crashes of Gallery, Samsung Video and Voice Recorder, white notification icons on a light lock screen, settings of the Gallery widget, module zips in BakaSU, a freeze after the start on some phones.
+- **Smoother quick settings** on a warm phone.
+- **Camera:** 3x lens in Pro, Pro Video and Portrait, 4K at up to 120 fps (main camera), 1080p at 120 and 240 fps.
+- **App lock** of Samsung, in Settings → Advanced features.
+- **Smart View** stays connected to TVs that are not Samsung.
+- **Settings search** finds a setting by what you mean.
+- **Kernel:** more than 150 fixes from newer Linux; a kernel that hangs at the start restarts into the recovery.
+- **Motion smoothness** offers 60 and 120 Hz; the adaptive mode is gone, it made dark screens flicker.
 
 Every release and what changed in it: **[CHANGELOG.md](CHANGELOG.md)**. Why the ROM changes the stock firmware: [CHANGES.md](CHANGES.md).
 
@@ -81,7 +80,7 @@ Every release and what changed in it: **[CHANGELOG.md](CHANGELOG.md)**. Why the 
 | SuSFS (hide root from chosen apps) | ✅ | Kernel side built in; install the SuSFS module v2.4.0 from the release |
 | NoMount (module files without mounts) | ✅ | Kernel side built in; used by the [NoMount](https://github.com/maxsteeel/nomount) module |
 | Face recognition | ✅ | Camera preview while registering a face fixed |
-| Small ROM updates (only what changed) | ✅ | "Raito Kernel" app 2.5.0 with the Skyward of 1.0.1 or newer; from 1.0.1 on |
+| Small ROM updates (only what changed) | ✅ | "Raito Kernel" app 2.6.0 with Skyward, OrangeFox or TWRP; from 1.0.1 on |
 | Kernel-only updates | ✅ | "Raito Kernel" app; it can also return to the previous kernel and change the recovery |
 | Now Brief | ✅ | From Galaxy S26 |
 | Always-on photo HDR switch | ✅ | UN1CA settings → Extra settings |
@@ -147,17 +146,20 @@ Android 11 vendor drivers.
 | Windows PC + USB-C cable | — | everything |
 | Samsung USB driver for Windows | [developer.samsung.com/android-usb-driver](https://developer.samsung.com/android-usb-driver) (official) | first install |
 | Odin3 (Samsung's download-mode flasher) | not published by Samsung; widely mirrored, check the checksum of what you download | first install only |
-| Recovery (Skyward) + vbmeta `.tar.md5` | Skyward: [its release](https://github.com/YatogamiRaito/skyward/releases/tag/r8q-1.0.1); vbmeta: this project's [Releases](../../releases). See [Recovery](#recovery) | first install only |
+| Recovery (Skyward) + vbmeta `.tar.md5` | Skyward: [its release](https://github.com/YatogamiRaito/skyward/releases/latest); vbmeta: this project's [Releases](../../releases). See [Recovery](#recovery) | first install only |
 | **Raito Kernel Uploader** (`raito-kernel-uploader.exe`), the installer | [its release](https://github.com/YatogamiRaito/raito-kernel-uploader/releases/latest) | every install/update |
 | The ROM zip and its `.sha256` | [yatogami.com/s20fe](https://yatogami.com/s20fe/) (the newest version; the installer and the recovery are there too) | every install/update |
 | Android platform-tools (adb) | downloaded automatically by the installer from [Google](https://developer.android.com/tools/releases/platform-tools) | every install/update |
 
 ### Recovery
 The ROM is installed with ADB sideload from the recovery. This project's recovery is **Skyward**, published as
-[its own release](https://github.com/YatogamiRaito/skyward/releases/tag/r8q-1.0.1) (also as a read-only image for trying it safely); the ROM release carries the `vbmeta` files for the
+[its own release](https://github.com/YatogamiRaito/skyward/releases/latest) (also as a read-only image for trying it safely); the ROM release carries the `vbmeta` files for the
 first install. Every command in this guide
 (the installer, `adb sideload`, `adb shell twrp sideload`) also works in OrangeFox and TWRP, so if you already use one of them
 you do not have to switch. Source and credits: [recovery/README.md](recovery/README.md).
+
+**Back up before you start OrangeFox R12.0_4 or newer, or TWRP 3.7.1_12-9, with this ROM.** They try to decrypt your data. We have not tried that with this
+ROM, and from their code we cannot rule out that your data becomes unreadable for good. Skyward does not decrypt data on the S20 FE.
 
 ### Already on this ROM? Updating
 You need only the new release zip, its `.sha256` and the installer, `raito-kernel-uploader.exe`. **No Odin, no stock firmware, no Format Data,
@@ -264,6 +266,8 @@ The kernel is licensed under **GPL-2.0** and the build system under **GPL-3.0**.
   The Galaxy S26 Now Brief apps are Samsung binaries and are not in the patch: copy `system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk`
   and `system/priv-app/Moments/Moments.apk` from the SM-S948B firmware `S948BXXS7BZL3` into `target/r8q/patches/nowbrief_s26/`
   (same paths) before building.
+  The Audio eraser files of the Galaxy S24 Ultra are not in the patch either: copy the files that `prebuilts/samsung/e3qxxx/file_context-system` names from the
+  SM-S928B firmware `S928BXXS6EZK1` into `prebuilts/samsung/e3qxxx/system/` (same paths, without the leading `/system`) before building.
   The wallpapers in `target/r8q/patches/wallpapers/res` are Samsung's and are not in the patch either.
 - **BakaSU manager:** the bundled APK is the [BakaSU](https://github.com/ReSukiSU/ReSukiSU) manager v1.0.0 (35341,
   commit `5a0e8dd6`, GPL-3.0), arm64 release build, with two changes in its code: the update checks default to off,

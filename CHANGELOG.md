@@ -4,6 +4,70 @@ Every release of Raito ROM for the Galaxy S20 FE, newest first. Downloads and ch
 Updating from any earlier release keeps your data: see [Updating](README.md#already-on-this-rom-updating).
 Why the ROM changes the stock firmware at all: [CHANGES.md](CHANGES.md). Türkçe: [CHANGELOG.tr.md](CHANGELOG.tr.md).
 
+## 1.0.3
+
+_30 December 2026 · kernel [`bb6375542848`](https://github.com/YatogamiRaito/s20fe-kernel/commit/bb6375542848)_
+
+Install the whole ROM zip, from any release; your data stays. The small update from 1.0.1 follows in the Raito Kernel app once it is tried on a phone.
+There was no public 1.0.2.
+
+### Changes in 1.0.3
+- **microSD card:** Fixed restarts with a card in the phone, which 1.0.0 and 1.0.1 have (kernel [#5](https://github.com/YatogamiRaito/s20fe-kernel/pull/5), reported and fixed by [panehesy](https://github.com/panehesy))
+- **Updates:** Small ROM updates now also install with OrangeFox and TWRP, straight from 1.0.1; the Raito Kernel app shows which recovery you have and whether it can install them (app 2.6.0)
+- **Lock screen:** Notification icons are dark on a light wallpaper again; with the "Icons" style they stayed white
+- **Quick settings:** On a warm phone the panel opens without the thermal speed limit, for a few seconds at a time and up to 45 °C
+- **Audio eraser:** Fixed crashes of Gallery, Samsung Video and Voice Recorder while playing; the feature now works
+- **Gallery widget:** Fixed its settings, which closed themselves when Android had stopped the widget in the background
+- **Startup:** Fixed the freeze after the start on more phones with a secure element that is not from NXP
+- **Startup:** A kernel that hangs in its first three minutes restarts into the recovery instead of staying dark
+- **Startup:** A crash shortly after a good start no longer sends the phone to the recovery
+- **Camera:** 3x lens in Pro, Pro Video and Portrait, 4K at up to 120 fps (main camera), and 1080p at 120 and 240 fps ([#9](https://github.com/YatogamiRaito/s20fe-oneui9/pull/9) by [gagzr](https://github.com/gagzr))
+- **Camera:** The lens no longer clicks when Expert RAW changes between 1x and 3x ([kernel #3](https://github.com/YatogamiRaito/s20fe-kernel/pull/3) by [gagzr](https://github.com/gagzr))
+- **BakaSU:** A module zip picked through another file manager app now installs; before, BakaSU was refused access to the file
+- **App lock:** Samsung's App lock is in Settings → Advanced features; Samsung shows it on Chinese models only
+- **Smart View:** The connection dropped on TVs that are not Samsung when the phone rotated or "Full screen on connected device" was chosen
+- **Settings:** Search finds a setting by what you mean, not only by its name (German, English, Spanish, French, Italian, Japanese, Korean, Portuguese, Chinese)
+- **Display:** Motion smoothness offers 60 and 120 Hz, as on the stock S20 FE. The adaptive mode is gone; it made dark screens flicker
+- **Kernel:** More than 150 fixes from newer Linux, among them old data read back from a zeroed part of a disk
+- **Root:** NoMount 2.4.1
+- **Install:** The ROM zip stops, before writing anything, when Verified Boot is still on
+
+**From 1.0.0 and 1.0.1:**
+
+### Added
+- **Updates:** Small ROM updates in the Raito Kernel app: only what changed is downloaded
+- **Camera:** Ready for Expert RAW; the app itself is not included ([#8](https://github.com/YatogamiRaito/s20fe-oneui9/pull/8) by [gagzr](https://github.com/gagzr))
+- **Calls:** Live Caption during calls
+- **Games:** Pause USB Power Delivery while playing
+- **Battery:** Adaptive and Maximum protection, with a limit between 80 and 95%
+- **Wi-Fi:** Target Wake Time, on routers that support it
+
+### Changed
+- **Kernel:** Newer core, up to Linux 5.15 (9,349 upstream commits)
+- **Apps:** System apps come compiled, so the first days after an update are not slow
+- **One UI:** Smoother notification panel and home screen
+- **Memory:** Phones with 8 GB may keep more unused apps open
+- **Root:** Stronger app hiding; the root manager is always hidden from ordinary apps
+- **USB:** Ethernet adapters with a Realtek chip use the driver of upstream Linux
+- **Display:** The "Vulkan renderer" switch is gone; it gave some videos wrong colours
+
+### Fixed
+- **Kernel:** Restart loop of 1.0.0 on phones with an A96T3X6 grip sensor ([3b4c4de95e](https://github.com/YatogamiRaito/s20fe-kernel/commit/3b4c4de95ede); [#10](https://github.com/YatogamiRaito/s20fe-oneui9/issues/10) reported by [Talesz](https://github.com/Talesz), [kernel #4](https://github.com/YatogamiRaito/s20fe-kernel/pull/4) by [gagzr](https://github.com/gagzr))
+- **Charging:** Slow charging while the screen is on
+- **Video:** HDR videos on YouTube and Facebook made the whole screen jump in brightness
+- **Gallery:** The private album did not work
+- **Weather:** The animated character stood still
+- **Notifications:** White circle behind the icons of downloads, warnings and sync
+- **Fingerprint:** Its service could restart the phone before files were saved
+- **Always On Display:** With it on, apps were never compiled again after an update
+- **Camera:** The beauty settings were missing
+
+#### SM-G780G specific
+- **Grip sensor:** Turning it off held up the brightness, the lock screen and starting apps for 2 to 4 seconds
+
+### Known
+- **Not tried yet:** Small updates with OrangeFox and TWRP on a phone; Audio eraser, the widget and the start on an SM-G781B; this build on a phone with the A96T3X6 sensor; the charging fix with a fast charger. Please report how it goes
+
 ## 1.0.1
 
 _29 December 2026 · kernel [`3b4c4de95ede`](https://github.com/YatogamiRaito/s20fe-kernel/commit/3b4c4de95ede)_
