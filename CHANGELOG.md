@@ -66,7 +66,7 @@ There was no public 1.0.2.
 - **Grip sensor:** Turning it off held up the brightness, the lock screen and starting apps for 2 to 4 seconds
 
 ### Known
-- **Not tried yet:** Small updates with OrangeFox and TWRP on a phone; Audio eraser, the widget and the start on an SM-G781B; this build on a phone with the A96T3X6 sensor; the charging fix with a fast charger. Please report how it goes
+- **Not tried yet:** Small updates with OrangeFox and TWRP on a phone; Smart View on a TV that lost the connection; Audio eraser, the widget and the start on an SM-G781B; this build on a phone with the A96T3X6 sensor; the charging fix with a fast charger. Please report how it goes
 
 ## 1.0.1
 

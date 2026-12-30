@@ -66,7 +66,7 @@ gelecek. 1.0.2 yayımlanmadı.
 - **Kavrama sensörü:** Kapanması parlaklığı, kilit ekranını ve uygulama açılışını 2-4 saniye bekletiyordu
 
 ### Bilinenler
-- **Henüz denenmedi:** OrangeFox ve TWRP ile küçük güncelleme, telefonda; Ses Silgisi, widget ve açılış düzeltmeleri SM-G781B'de; bu derleme A96T3X6 sensörlü bir telefonda; şarj düzeltmesi hızlı şarj aletiyle. Sonucu lütfen bildirin
+- **Henüz denenmedi:** OrangeFox ve TWRP ile küçük güncelleme, telefonda; bağlantısı kopan TV'de Smart View; Ses Silgisi, widget ve açılış düzeltmeleri SM-G781B'de; bu derleme A96T3X6 sensörlü bir telefonda; şarj düzeltmesi hızlı şarj aletiyle. Sonucu lütfen bildirin
 
 ## 1.0.1
 
