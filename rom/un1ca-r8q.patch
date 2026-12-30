@@ -289040,10 +289040,10 @@ index 0000000000000000000000000000000000000000..0e6f7841889d5d1944715177c16407cf
 +if __name__ == "__main__":
 +    sys.exit(main(*sys.argv[1:3]) if len(sys.argv) == 3 else print(__doc__) or 2)
 diff --git a/target/r8q/camera/camera-feature.xml b/target/r8q/patches/camera/camera-feature.xml
-similarity index 97%
+similarity index 94%
 rename from target/r8q/camera/camera-feature.xml
 rename to target/r8q/patches/camera/camera-feature.xml
-index 01102c8e6f62d295a06116fd1e495d366c474a5e..a869f0af79aac2c404e618e3d557dfe1aee43fb9 100644
+index 01102c8e6f62d295a06116fd1e495d366c474a5e..2dc5e33ebac80786b5cb1bfac2832b6f0fd61d04 100644
 --- a/target/r8q/camera/camera-feature.xml
 +++ b/target/r8q/patches/camera/camera-feature.xml
 @@ -1,7 +1,7 @@
@@ -289055,15 +289055,30 @@ index 01102c8e6f62d295a06116fd1e495d366c474a5e..a869f0af79aac2c404e618e3d557dfe1
      <local name="SHOOTING_MODE_PHOTO" back="PHOTO" front="PHOTO" enable="true" more="false" order="2"/>
      <local name="SHOOTING_MODE_VIDEO" back="VIDEO" front="VIDEO" enable="true" more="false" order="3"/>
  
-@@ -71,6 +71,7 @@
+@@ -68,9 +68,12 @@
+     <local name="BACK_CAMCORDER_RESOLUTION_FEATURE_MAP_3840X2160" value="true" hdr="true" hdr10="true" preview-size="3840x2160" snapshot-support="true" snapshot-size="4032x2268" uw-snapshot-size="4000x2256" vdis="true" super-vdis="false" effect="false" object-tracking="false" seamless-zoom-support="true" external-storage-support="true" touch-af="true" supported-mode="video,pro_video,pro_video-uw"/>
+     <local name="BACK_CAMCORDER_RESOLUTION_FEATURE_MAP_3840X2160_24FPS" value="true" hdr="true" hdr10="true" preview-size="3840x2160" snapshot-support="true" snapshot-size="4032x2268" uw-snapshot-size="4000x2256" vdis="true" super-vdis="false" effect="false" object-tracking="true" seamless-zoom-support="true" external-storage-support="true" supported-mode="pro_video,pro_video-uw"/>
+     <local name="BACK_CAMCORDER_RESOLUTION_FEATURE_MAP_3840X2160_60FPS" value="true" hdr="true" hdr10="false" preview-size="3840x2160" snapshot-support="true" snapshot-size="4032x2268" vdis="true" super-vdis="false" effect="false" object-tracking="false" seamless-zoom-support="false" external-storage-support="false" touch-af="true" supported-mode="video,pro_video"/>
++    <local name="BACK_CAMCORDER_RESOLUTION_FEATURE_MAP_3840X2160_120FPS" value="true" hdr="false" hdr10="false" preview-size="3840x2160" snapshot-support="false" vdis="false" super-vdis="false" effect="false" object-tracking="false" seamless-zoom-support="false" external-storage-support="false" touch-af="true" supported-mode="video,pro_video,slow_motion"/>
      <local name="BACK_CAMCORDER_RESOLUTION_FEATURE_MAP_1920X1080" value="true" hdr="true" hdr10="true" preview-size="1920x1080" snapshot-support="true" snapshot-size="4032x2268" uw-snapshot-size="4000x2256" vdis="true" super-vdis="true" effect="true" object-tracking="true" seamless-zoom-support="true" external-storage-support="true" touch-af="true" supported-mode="video,pro_video,pro_video-uw"/>
      <local name="BACK_CAMCORDER_RESOLUTION_FEATURE_MAP_1920X1080_24FPS" value="true" hdr="true" hdr10="true" preview-size="1920x1080" snapshot-support="true" snapshot-size="4032x2268"  uw-snapshot-size="4000x2256" vdis="true" super-vdis="false" effect="true" object-tracking="true" seamless-zoom-support="true" external-storage-support="true" supported-mode="pro_video,pro_video-uw"/>
      <local name="BACK_CAMCORDER_RESOLUTION_FEATURE_MAP_1920X1080_60FPS" value="true" hdr="true" hdr10="false" preview-size="1920x1080" snapshot-support="true" snapshot-size="4032x2268" vdis="true" super-vdis="false" effect="false" object-tracking="false" seamless-zoom-support="false" external-storage-support="true" touch-af="true" supported-mode="video,pro_video"/>
-+    <local name="BACK_CAMCORDER_RESOLUTION_FEATURE_MAP_1920X1080_120FPS" value="true" hdr="false" hdr10="false" preview-size="1920x1080" snapshot-support="false" vdis="false" super-vdis="false" effect="false" object-tracking="false" seamless-zoom-support="false" external-storage-support="false" touch-af="true" supported-mode="video,pro_video"/>
++    <local name="BACK_CAMCORDER_RESOLUTION_FEATURE_MAP_1920X1080_120FPS" value="true" hdr="false" hdr10="false" preview-size="1920x1080" snapshot-support="false" vdis="false" super-vdis="false" effect="false" object-tracking="false" seamless-zoom-support="false" external-storage-support="false" touch-af="true" supported-mode="video,pro_video,slow_motion"/>
++    <local name="BACK_CAMCORDER_RESOLUTION_FEATURE_MAP_1920X1080_240FPS" value="true" hdr="false" hdr10="false" preview-size="1920x1080" snapshot-support="false" vdis="false" super-vdis="false" effect="false" object-tracking="false" seamless-zoom-support="false" external-storage-support="false" touch-af="true" supported-mode="slow_motion"/>
      <local name="BACK_CAMCORDER_RESOLUTION_FEATURE_MAP_1280X720" value="true" hdr="true" hdr10="true" preview-size="1280x720" snapshot-support="true" snapshot-size="4032x2268" uw-snapshot-size="4000x2256" vdis="true" super-vdis="false" effect="true" object-tracking="true" seamless-zoom-support="true" external-storage-support="true" touch-af="true" supported-mode="video,pro_video,pro_video-uw"/>
      <local name="BACK_CAMCORDER_RESOLUTION_FEATURE_MAP_3840X1644" value="true" hdr="true" hdr10="true" preview-size="3840x1644" snapshot-support="true" snapshot-size="4032x1728"  uw-snapshot-size="4000x1716" vdis="true" super-vdis="false" effect="false" object-tracking="true" seamless-zoom-support="true" external-storage-support="true" supported-mode="pro_video,pro_video-uw"/>
      <local name="BACK_CAMCORDER_RESOLUTION_FEATURE_MAP_3840X1644_24FPS" value="true" hdr="true" hdr10="true" preview-size="3840x1644" snapshot-support="true" snapshot-size="4032x1728" uw-snapshot-size="4000x1716" vdis="true" super-vdis="false" effect="false" object-tracking="true" seamless-zoom-support="false" external-storage-support="false" supported-mode="pro_video,pro_video-uw"/>
-@@ -173,6 +174,7 @@
+@@ -111,6 +114,9 @@
+     <local name="SUPPORT_SINGLE_BOKEH_EFFECT" value="true"/>
+     <local name="SUPPORT_BACK_WIDE_NORMAL_DUAL_PORTRAIT" value="true"/>
+     <local name="SUPPORT_DUAL_BOKEH_EFFECT" value="true"/>
++    <local name="SUPPORT_LIVE_FOCUS_LENS_TYPE_CHANGE" value="true"/>
++    <local name="SUPPORT_BACK_DUAL_PORTRAIT" value="true"/>
++    <local name="SUPPORT_BACK_WIDE_NORMAL_DUAL_PORTRAIT_VIDEO" value="true"/>
+ 
+     <!-- Photo features -->
+     <local name="MOTION_PHOTO_RECORDING_FPS" value="30"/>
+@@ -173,6 +179,7 @@
      <!-- Multi-camera features -->
      <local name="BACK_WIDE_CAMERA_ID" value="2"/>
      <local name="BACK_TELE_CAMERA_ID" value="52"/>
@@ -289071,7 +289086,7 @@ index 01102c8e6f62d295a06116fd1e495d366c474a5e..a869f0af79aac2c404e618e3d557dfe1
  
      <!-- Zoom features -->
      <local name="BACK_TELE_CAMERA_ZOOM_LEVEL" value="3.0"/>
-@@ -192,6 +194,7 @@
+@@ -192,6 +199,7 @@
      <!-- Special Features -->
      <local name="SUPPORT_TAP_AND_HOLD_CAMERA_BUTTON" value="true"/>
      <local name="SUPPORT_CAMERA_ASSISTANT" value="true"/>
@@ -289217,7 +289232,7 @@ index d359c77bf609c6e88eb99b44ae27da8c87923362..e03e29eff46c694b7679079e3fe47ea1
  
  # Force disable ScenarioManager::IsSupported3rdPartyYuvCapture()
  # Before: [bne #0xdabb8]
-@@ -45,3 +121,55 @@ HEX_PATCH "$WORK_DIR/vendor/lib/libshotsuggestion_engines.so" "0ddb" "0de0"
+@@ -45,3 +121,57 @@ HEX_PATCH "$WORK_DIR/vendor/lib/libshotsuggestion_engines.so" "0ddb" "0de0"
  # Before: [b.lt 0x40dedc]
  # After: [b 0x40dedc]
  HEX_PATCH "$WORK_DIR/vendor/lib64/libshotsuggestion_engines.so" "eb010054" "0f000014"
@@ -289238,11 +289253,13 @@ index d359c77bf609c6e88eb99b44ae27da8c87923362..e03e29eff46c694b7679079e3fe47ea1
 +python3 -I "$MODPATH/patch_chi_mfev.py" --allow-already-patched \
 +    "$WORK_DIR/vendor/lib64/hw/com.qti.chi.override.so" || ABORT "multiFrameEv patch failed"
 +
-+# Enable 3x Telephoto (Camera 52, CAM_REAR_TELE) in Pro Photo & Pro Video (24/30 fps):
-+#   1) availableMinDigitalZoomList[5..6] = 3.0f (avoid collision with Main 1.0f)
-+#   2) "Special supported size" filter allows ChiCameraType == 4 (expose 4032x3024 JPEG)
-+#   3) ANDROID_JPEG_MAX_SIZE = 36440436 (matches ProYuv2Jpeg TotalSize; avoids crash & zero padding)
-+LOG "- Patching tele Pro/ProVideo metadata in /vendor/lib64/hw/com.qti.chi.override.so"
++# Enable r8q multi-camera unlocks in com.qti.chi.override.so (v6):
++#   1) availableMinDigitalZoomList[5..6] = 1.0015f on Cam 52 (no 3x over-zoom) / 3.0f on Cam 21 (Portrait 3x)
++#   2) "Special supported size" filter allows ChiCameraType 4 & 14 (expose 4032x3024 JPEG)
++#   3) ANDROID_JPEG_MAX_SIZE = 36440436 on types 4 & 14 (matches ProYuv2Jpeg TotalSize)
++#   4) FindBestSensorMode() redirects HI847 modeIndex 1 -> 0 (fixes Portrait Video 3x crash)
++#   5) Appends (33, 3264, 2448, 0) to 80720004 for Cam 52 (fixes Expert RAW T preview/capture)
++LOG "- Patching r8q camera metadata (v6) in /vendor/lib64/hw/com.qti.chi.override.so"
 +python3 -I "$MODPATH/patch_chi_tele.py" --allow-already-patched \
 +    "$WORK_DIR/vendor/lib64/hw/com.qti.chi.override.so" || ABORT "tele Pro/ProVideo patch failed"
 +
@@ -289572,40 +289589,49 @@ index 0000000000000000000000000000000000000000..26702c31e8fdef904d8816ce876ec709
 +    raise SystemExit(main())
 diff --git a/target/r8q/patches/camera/patch_chi_tele.py b/target/r8q/patches/camera/patch_chi_tele.py
 new file mode 100644
-index 0000000000000000000000000000000000000000..6f4562a3f7e52cf0caf9462f17c8881e2608f514
+index 0000000000000000000000000000000000000000..7f785f6a40402b370e12b133634909c79ea98885
 --- /dev/null
 +++ b/target/r8q/patches/camera/patch_chi_tele.py
-@@ -0,0 +1,388 @@
+@@ -0,0 +1,598 @@
 +#!/usr/bin/env python3
-+"""Patch vendor com.qti.chi.override.so for 3x Telephoto in Pro / Pro Video.
++"""Patch vendor com.qti.chi.override.so for r8q multi-camera unlocks (v6).
 +
-+On r8q (SM-G781B), Camera 52 (CAM_REAR_TELE, ChiCameraType == 4, HI847 3264x2448)
-+needs three static-metadata fixes for Stock Camera 17.x Pro & Pro Video:
++On r8q (SM-G781B), applies four dynamic, offset-free patches for Stock Camera
++17.x and Expert RAW 6.x:
 +
-+1. availableMinDigitalZoomList:
-+   Camera 52 emits [1, 1, 1, 1, 1, 1.0, 1.0]. Samsung Camera 17.x deduplicates
-+   Pro / Pro Video lens buttons by zoom level, so Tele (1.0) collides with Main
-+   (1.0) and is silently dropped.
-+   -> Sets indices [5] and [6] to 3.0f when ChiCameraType == 4 and len >= 0x1c.
++1. availableMinDigitalZoomList + ANDROID_JPEG_MAX_SIZE (T1, 112 B):
++   - ChiCameraType == 4 (Camera 52, Pro / Pro Video T & Expert RAW T):
++     Sets indices [5..6] to 1.0015f (0x3F803127) so Tele avoids dedup against
++     Main (1.0f) without applying a 3x digital crop on top of the 3x optical
++     lens (SCALER_CROP_REGION = Rect(2, 1 - 3262, 2447), ~0.12% crop).
++   - ChiCameraType == 14 (Camera 21, Portrait Photo 3x):
++     Sets indices [5..6] to 3.0f (0x40400000) to preserve the '1 | 3x' button
++     and ARCSOFT_DUAL_CAMERA zoomRatio = 3.0.
++   - Both types 4 and 14: sets ANDROID_JPEG_MAX_SIZE (0x00070008) = 36440436
++     (exact TotalSize used by CamX ProYuv2Jpeg_JPEG_Aggregator0).
 +
-+2. availablePictureStreamConfigurations ("Special supported size" filter):
-+   Pro Photo requests BACK_CAMERA_RESOLUTION (4032x3024) on Camera 52, but the
-+   HAL filter only doubles the sensor bounds (3264x2448 -> 6528x4896) for
-+   ChiCameraType == 5 (CAM_REAR_TELE_BINNING), dropping all 4032/4000 JPEG entries
-+   and causing PrepareMakerRequest to throw IllegalArgumentException (hang).
-+   -> Allows ChiCameraType == 4 in addition to 5 (leaving Camera 21 untouched).
++2. "Special supported size" filter (T2, 24 B):
++   - Allows ChiCameraType 4 and 14 alongside 5 (CAM_REAR_TELE_BINNING),
++     doubling sensor bounds (3264x2448 -> 6528x4896) so 4032x3024 JPEG is
++     exposed for Pro T and Portrait 3x.
 +
-+3. ANDROID_JPEG_MAX_SIZE (0x00070008):
-+   Camera 52's static android.jpeg.maxSize stays at 23970824 (3264x2448*3 + 8),
-+   while CamX's ProYuv2Jpeg_JPEG_Aggregator0 uses TotalSize = 36440436 for
-+   4032x3024. That mismatch first fails ValidateBufferSize() ("Camera failed"),
-+   and if set to 36578312 instead of 36440436, ImageReader misses the
-+   camera3_jpeg_blob_t trailer and saves ~34 MB of trailing zeros (~36.5 MB JPG).
-+   -> Calls SetMetadata(meta, 0x00070008, &36440436, 4) for ChiCameraType == 4.
++3. FindBestSensorMode() HI847 redirect (T3, 76 B):
++   - On Camera 52 Portrait Video 3x, redirects HI847 modeIndex:1 (3264x1836,
++     prev 3264x2448) -> modeIndex:0 (3264x2448) to prevent frame error: type 3
++     -> SIGABRT under Pipeline[VideoBeauty].
++
++4. availablePictureStreamConfigurations Expert RAW fix (T4, 48 B):
++   - Expert RAW's ScalerCapability.a() skips its SCALER_STREAM_CONFIGURATION_MAP
++     fallback for 3264x2448 once 4032x3024/4000x3000 appear in 80720004, then
++     rejects its own firstPicCbImgSize(3264x2448) request.
++   - For ChiCameraType == 4 only, runs one extra loop iteration pushing
++     (33, 3264, 2448, 0) via the function's own std::vector<int>::push_back
++     path, leaving Camera 0, 2, and 21 untouched.
 +
 +Uses dynamic RO cstring / ADRP+ADD / instruction-signature lookup (no fixed
-+offsets), validates zero-padding, and composes cleanly with patch_chi_mfev.py
-+in either order.
++offsets), validates zero-padding, and composes cleanly when run after
++patch_chi_mfev.py (UN1CA / ROM build-time integration). Note: re-running
++patch_chi_mfev.py after v6 exceeds mfev's 256-byte tail window check.
 +
 +Exit codes:
 +  0  patched (or already patched when --allow-already-patched is given)
@@ -289625,10 +289651,14 @@ index 0000000000000000000000000000000000000000..6f4562a3f7e52cf0caf9462f17c8881e
 +SECTION_NAME = b"samsung.android.scaler"
 +TAG_MIN_ZOOM = b"availableMinDigitalZoomList"
 +TAG_SPECIAL_SIZE = b"[OFFLINE_DBG][ID:%d] Special supported size(%dx%d -> %dx%d)"
++TAG_FIND_BEST_SENSOR_MODE = b"FindBestSensorMode"
 +
 +# Exact TotalSize used by CamX ProYuv2Jpeg_JPEG_Aggregator0 for Camera 52 4032x3024.
 +TELE_JPEG_MAX_SIZE = 36440436  # 0x022C0974
 +ANDROID_JPEG_MAX_SIZE_TAG = 0x00070008
++MIN_ZOOM_TELE_BITS = 0x3F803127  # 1.0015f (Cam 52, avoids 1.0f dedup & 3x over-zoom)
++MIN_ZOOM_P3X_BITS = 0x40400000   # 3.0f    (Cam 21, keeps Portrait '1 | 3x')
++ERAW_NATIVE_ENTRY = (33, 3264, 2448, 0)  # HAL_PIXEL_FORMAT_BLOB, 3264x2448, OUTPUT
 +
 +# Hook 1 signature (availableMinDigitalZoomList updateMetadata call):
 +#   ldr x22, [x20, #0x8]
@@ -289645,7 +289675,7 @@ index 0000000000000000000000000000000000000000..6f4562a3f7e52cf0caf9462f17c8881e
 +    0xF9402FE0,
 +    0xD63F02C0,
 +)
-+TRAMP1_SIZE = 84  # 21 * 4 bytes
++TRAMP1_SIZE = 112  # 28 * 4 bytes
 +
 +# Hook 2 signature (availablePictureStreamConfigurations "Special supported size"):
 +#   ldr  w15, [sp, #0x6c]   (ChiCameraType)
@@ -289655,7 +289685,41 @@ index 0000000000000000000000000000000000000000..6f4562a3f7e52cf0caf9462f17c8881e
 +HOOK2_PREV = 0xB9406FEF
 +HOOK2_ORIG = 0x710015FF
 +HOOK2_NEXT_LDR = 0xB9406BF6
-+TRAMP2_SIZE = 16  # 4 * 4 bytes
++TRAMP2_SIZE = 24  # 6 * 4 bytes
++
++# Hook 3 signature (FindBestSensorMode epilogue, HI847 modeIndex 1 -> 0):
++#   bl   <log/helper>
++#   mov  x0, x27            <-- replaced with `b tramp3`
++#   ldp  x20, x19, [sp, #0x100]
++#   ldp  x22, x21, [sp, #0xf0]
++#   ldp  x24, x23, [sp, #0xe0]
++#   ldp  x26, x25, [sp, #0xd0]
++#   ldp  x28, x27, [sp, #0xc0]
++#   ldp  x29, x30, [sp, #0xb0]
++HOOK3_ORIG = 0xAA1B03E0
++HOOK3_NEXT = (
++    0xA9504FF4,
++    0xA94F57F6,
++    0xA94E5FF8,
++    0xA94D67FA,
++    0xA94C6FFC,
++    0xA94B7BFD,
++)
++TRAMP3_SIZE = 76  # 19 * 4 bytes
++
++# Hook 4 signature (0xa2c70 picture-stream table loop exit, after Hook 2):
++#   add  x21, x21, #1
++#   add  x26, x26, #0x10
++#   cmp  x21, #0x12         <-- replaced with `b tramp4`
++#   b.eq exit_va
++#   ldur w20, [x26, #-0x8]
++HOOK4_PREV = (
++    0x910006B5,
++    0x9100435A,
++)
++HOOK4_ORIG = 0xF1004ABF
++HOOK4_BODY_LDR = 0xB85F8354
++TRAMP4_SIZE = 48  # 8 insns (32 B) + 4 u32 literal (16 B)
 +
 +
 +def enc_b(src: int, dst: int) -> int:
@@ -289672,12 +289736,32 @@ index 0000000000000000000000000000000000000000..6f4562a3f7e52cf0caf9462f17c8881e
 +    return 0x54000000 | (((diff >> 2) & 0x7FFFF) << 5) | (cond & 0xF)
 +
 +
++def enc_adr(src: int, dst: int, rd: int) -> int:
++    diff = dst - src
++    if not (-0x100000 <= diff < 0x100000):
++        raise ValueError(f"adr out of range: {src:#x} -> {dst:#x}")
++    immlo = diff & 0x3
++    immhi = (diff >> 2) & 0x7FFFF
++    return (immlo << 29) | (0x10 << 24) | (immhi << 5) | (rd & 0x1F)
++
++
 +def decode_b_target(pc: int, ins: int) -> int | None:
 +    if (ins >> 26) != 0x05:
 +        return None
 +    imm = ins & 0x03FFFFFF
 +    if imm >= 0x02000000:
 +        imm -= 0x04000000
++    return pc + imm * 4
++
++
++def decode_bcond_target(pc: int, ins: int, cond: int | None = None) -> int | None:
++    if (ins & 0xFF000010) != 0x54000000:
++        return None
++    if cond is not None and (ins & 0xF) != cond:
++        return None
++    imm = (ins >> 5) & 0x7FFFF
++    if imm >= 0x40000:
++        imm -= 0x80000
 +    return pc + imm * 4
 +
 +
@@ -289734,8 +289818,12 @@ index 0000000000000000000000000000000000000000..6f4562a3f7e52cf0caf9462f17c8881e
 +
 +
 +def make_tramp1_words(tramp_va: int, ret_va: int) -> list[int]:
-+    skip_minzoom_va = tramp_va + 8 * 4
-+    skip_all_va = tramp_va + 19 * 4
++    tele_va = tramp_va + 9 * 4
++    store_va = tramp_va + 13 * 4
++    skip_minzoom_va = tramp_va + 15 * 4
++    skip_all_va = tramp_va + 26 * 4
++    tele_lo = MIN_ZOOM_TELE_BITS & 0xFFFF
++    tele_hi = (MIN_ZOOM_TELE_BITS >> 16) & 0xFFFF
 +    jmax_lo = TELE_JPEG_MAX_SIZE & 0xFFFF
 +    jmax_hi = (TELE_JPEG_MAX_SIZE >> 16) & 0xFFFF
 +    tag_lo = ANDROID_JPEG_MAX_SIZE_TAG & 0xFFFF
@@ -289743,27 +289831,36 @@ index 0000000000000000000000000000000000000000..6f4562a3f7e52cf0caf9462f17c8881e
 +    return [
 +        0xB9406FF0,                                      # 00: ldr  w16, [sp, #0x6c]  (ChiCameraType)
 +        0x7100121F,                                      # 04: cmp  w16, #4           (CAM_REAR_TELE)
-+        enc_bcond(tramp_va + 0x08, skip_all_va, 0x1),    # 08: b.ne skip_all
-+        0xF100733F,                                      # 0c: cmp  x25, #0x1c        (>= 7 floats)
-+        enc_bcond(tramp_va + 0x10, skip_minzoom_va, 0x3),# 10: b.lo skip_minzoom
-+        0x52A80810,                                      # 14: mov  w16, #0x40400000  (3.0f)
-+        0xB90016F0,                                      # 18: str  w16, [x23, #0x14] (index 5)
-+        0xB9001AF0,                                      # 1c: str  w16, [x23, #0x18] (index 6)
++        enc_bcond(tramp_va + 0x08, tele_va, 0x0),        # 08: b.eq tele
++        0x71003A1F,                                      # 0c: cmp  w16, #14          (BACK_TELE_DUAL_PORTRAIT)
++        enc_bcond(tramp_va + 0x10, skip_all_va, 0x1),    # 10: b.ne skip_all
++        0xF100733F,                                      # 14: cmp  x25, #0x1c        (>= 7 floats)
++        enc_bcond(tramp_va + 0x18, skip_minzoom_va, 0x3),# 18: b.lo skip_minzoom
++        0x52800010 | (((MIN_ZOOM_P3X_BITS >> 16) & 0xFFFF) << 5) | 0x00200000,  # 1c: mov w16, #0x40400000 (3.0f)
++        enc_b(tramp_va + 0x20, store_va),                # 20: b    store
++        # tele: 1.0015f (0x3F803127)
++        0xF100733F,                                      # 24: cmp  x25, #0x1c        (>= 7 floats)
++        enc_bcond(tramp_va + 0x28, skip_minzoom_va, 0x3),# 28: b.lo skip_minzoom
++        0x52800010 | (tele_lo << 5),                     # 2c: movz w16, #0x3127
++        0x72A00010 | (tele_hi << 5),                     # 30: movk w16, #0x3f80, lsl #16
++        # store:
++        0xB90016F0,                                      # 34: str  w16, [x23, #0x14] (index 5)
++        0xB9001AF0,                                      # 38: str  w16, [x23, #0x18] (index 6)
 +        # skip_minzoom: update ANDROID_JPEG_MAX_SIZE = 36440436
-+        0xF9402FE0,                                      # 20: ldr  x0, [sp, #0x58]
-+        0xD10043FF,                                      # 24: sub  sp, sp, #0x10
-+        0x52800010 | (jmax_lo << 5),                     # 28: movz w16, #jmax_lo
-+        0x72A00010 | (jmax_hi << 5),                     # 2c: movk w16, #jmax_hi, lsl #16
-+        0xB90003F0,                                      # 30: str  w16, [sp]
-+        0x52800001 | (tag_lo << 5),                      # 34: movz w1, #tag_lo
-+        0x72A00001 | (tag_hi << 5),                      # 38: movk w1, #tag_hi, lsl #16
-+        0x910003E2,                                      # 3c: mov  x2, sp
-+        0x52800083,                                      # 40: movz w3, #4
-+        0xD63F02C0,                                      # 44: blr  x22
-+        0x910043FF,                                      # 48: add  sp, sp, #0x10
++        0xF9402FE0,                                      # 3c: ldr  x0, [sp, #0x58]
++        0xD10043FF,                                      # 40: sub  sp, sp, #0x10
++        0x52800010 | (jmax_lo << 5),                     # 44: movz w16, #jmax_lo
++        0x72A00010 | (jmax_hi << 5),                     # 48: movk w16, #jmax_hi, lsl #16
++        0xB90003F0,                                      # 4c: str  w16, [sp]
++        0x52800001 | (tag_lo << 5),                      # 50: movz w1, #tag_lo
++        0x72A00001 | (tag_hi << 5),                      # 54: movk w1, #tag_hi, lsl #16
++        0x910003E2,                                      # 58: mov  x2, sp
++        0x52800083,                                      # 5c: movz w3, #4
++        0xD63F02C0,                                      # 60: blr  x22
++        0x910043FF,                                      # 64: add  sp, sp, #0x10
 +        # skip_all: resume original instruction sequence
-+        HOOK1_ORIG,                                      # 4c: mov  x2, x23
-+        enc_b(skip_all_va + 4, ret_va),                  # 50: b    hook1_va + 4
++        HOOK1_ORIG,                                      # 68: mov  x2, x23
++        enc_b(skip_all_va + 4, ret_va),                  # 6c: b    hook1_va + 4
 +    ]
 +
 +
@@ -289773,8 +289870,51 @@ index 0000000000000000000000000000000000000000..6f4562a3f7e52cf0caf9462f17c8881e
 +    return [
 +        0x710011FF,                                # 00: cmp  w15, #4     (CAM_REAR_TELE)
 +        enc_bcond(tramp_va + 0x04, double_va, 0x0),# 04: b.eq double_va
-+        HOOK2_ORIG,                                # 08: cmp  w15, #5     (CAM_REAR_TELE_BINNING)
-+        enc_b(tramp_va + 0x0C, bne_va),            # 0c: b    hook2_va + 4 (original b.ne skip_va)
++        0x710039FF,                                # 08: cmp  w15, #14    (BACK_TELE_DUAL_PORTRAIT)
++        enc_bcond(tramp_va + 0x0C, double_va, 0x0),# 0c: b.eq double_va
++        HOOK2_ORIG,                                # 10: cmp  w15, #5     (CAM_REAR_TELE_BINNING)
++        enc_b(tramp_va + 0x14, bne_va),            # 14: b    hook2_va + 4 (original b.ne skip_va)
++    ]
++
++
++def make_tramp3_words(tramp_va: int, ret_va: int) -> list[int]:
++    skip_va = tramp_va + 17 * 4
++    return [
++        0xB9400769,                               # 00: ldr  w9, [x27, #0x4]
++        0x7100053F,                               # 04: cmp  w9, #1          (modeIndex == 1)
++        enc_bcond(tramp_va + 0x08, skip_va, 0x1), # 08: b.ne skip
++        0x2942AB69,                               # 0c: ldp  w9, w10, [x27, #0x14]
++        0x5281980B,                               # 10: mov  w11, #3264
++        0x6B0B013F,                               # 14: cmp  w9, w11
++        enc_bcond(tramp_va + 0x18, skip_va, 0x1), # 18: b.ne skip
++        0x5280E58C,                               # 1c: mov  w12, #1836
++        0x6B0C015F,                               # 20: cmp  w10, w12
++        enc_bcond(tramp_va + 0x24, skip_va, 0x1), # 24: b.ne skip
++        0xD104836D,                               # 28: sub  x13, x27, #0x120
++        0x2942A9A9,                               # 2c: ldp  w9, w10, [x13, #0x14]
++        0x6B0B013F,                               # 30: cmp  w9, w11
++        enc_bcond(tramp_va + 0x34, skip_va, 0x1), # 34: b.ne skip
++        0x5281320C,                               # 38: mov  w12, #2448
++        0x6B0C015F,                               # 3c: cmp  w10, w12
++        0x9A9B01BB,                               # 40: csel x27, x13, x27, eq (modeIndex 1 -> 0)
++        # skip:
++        HOOK3_ORIG,                               # 44: mov  x0, x27
++        enc_b(skip_va + 4, ret_va),               # 48: b    hook3_va + 4
++    ]
++
++
++def make_tramp4_words(tramp_va: int, body_va: int, exit_va: int) -> list[int]:
++    lit_dir_va = tramp_va + 0x2C
++    return [
++        HOOK4_ORIG,                               # 00: cmp  x21, #0x12
++        enc_bcond(tramp_va + 0x04, body_va, 0xB), # 04: b.lt body_va  (entries 0..17)
++        enc_bcond(tramp_va + 0x08, exit_va, 0xC), # 08: b.gt exit_va  (after extra entry x21==19)
++        0xB9406FF6,                               # 0c: ldr  w22, [sp, #0x6c]  (ChiCameraType)
++        0x710012DF,                               # 10: cmp  w22, #4           (CAM_REAR_TELE only)
++        enc_bcond(tramp_va + 0x14, exit_va, 0x1), # 14: b.ne exit_va
++        enc_adr(tramp_va + 0x18, lit_dir_va, 26), # 18: adr  x26, lit+12
++        enc_b(tramp_va + 0x1C, body_va),          # 1c: b    body_va
++        *ERAW_NATIVE_ENTRY,                       # 20..2c: (33, 3264, 2448, 0)
 +    ]
 +
 +
@@ -289823,6 +289963,7 @@ index 0000000000000000000000000000000000000000..6f4562a3f7e52cf0caf9462f17c8881e
 +    sec_va = find_unique_cstring_va(data, ro_off, ro_va, ro_fs, SECTION_NAME)
 +    tag_va = find_unique_cstring_va(data, ro_off, ro_va, ro_fs, TAG_MIN_ZOOM)
 +    spec_va = find_unique_cstring_va(data, ro_off, ro_va, ro_fs, TAG_SPECIAL_SIZE)
++    fbsm_va = find_unique_cstring_va(data, ro_off, ro_va, ro_fs, TAG_FIND_BEST_SENSOR_MODE)
 +
 +    tx_words = struct.unpack_from(f"<{tx_fs // 4}I", data, tx_off)
 +
@@ -289849,9 +289990,9 @@ index 0000000000000000000000000000000000000000..6f4562a3f7e52cf0caf9462f17c8881e
 +                if bytes(data[tgt_off : tgt_off + TRAMP1_SIZE]) == expected:
 +                    h1_already += 1
 +
-+    # Locate Hook 2 (Special supported size filter: allow ChiCameraType 4 and 5)
++    # Locate Hook 2 (Special supported size filter: allow ChiCameraType 4, 14, and 5)
 +    h2_matches = []
-+    h2_already = 0
++    h2_already_idxs = []
 +    for n in range(1, len(tx_words) - 3):
 +        if tx_words[n - 1] != HOOK2_PREV or not is_bcond_ne(tx_words[n + 1]) or tx_words[n + 2] != HOOK2_NEXT_LDR:
 +            continue
@@ -289867,25 +290008,94 @@ index 0000000000000000000000000000000000000000..6f4562a3f7e52cf0caf9462f17c8881e
 +                tgt_off = tx_off + (tgt - tx_va)
 +                expected = struct.pack(f"<{TRAMP2_SIZE // 4}I", *make_tramp2_words(tgt, hook_va))
 +                if bytes(data[tgt_off : tgt_off + TRAMP2_SIZE]) == expected:
-+                    h2_already += 1
++                    h2_already_idxs.append(n)
 +
-+    if h1_already == 1 and h2_already == 1 and not h1_matches and not h2_matches:
++    # Locate Hook 3 (FindBestSensorMode epilogue: HI847 modeIndex 1 -> 0)
++    h3_matches = []
++    h3_already = 0
++    for n in range(1, len(tx_words) - len(HOOK3_NEXT)):
++        if tx_words[n + 1 : n + 1 + len(HOOK3_NEXT)] != HOOK3_NEXT:
++            continue
++        if (tx_words[n - 1] & 0xFC000000) != 0x94000000:  # bl <log/helper>
++            continue
++        if not has_adrp_add_ref(tx_words, tx_va, n - 24, n, fbsm_va, 3):
++            continue
++        w = tx_words[n]
++        hook_va = tx_va + n * 4
++        if w == HOOK3_ORIG:
++            h3_matches.append(n * 4)
++        else:
++            tgt = decode_b_target(hook_va, w)
++            if tgt is not None and tx_va <= tgt <= tx_va + tx_fs - TRAMP3_SIZE:
++                tgt_off = tx_off + (tgt - tx_va)
++                expected = struct.pack(f"<{TRAMP3_SIZE // 4}I", *make_tramp3_words(tgt, hook_va + 4))
++                if bytes(data[tgt_off : tgt_off + TRAMP3_SIZE]) == expected:
++                    h3_already += 1
++
++    # Locate Hook 4 (0xa2c70 picture-stream table loop exit right after Hook 2)
++    h4_matches = []
++    h4_already = 0
++    h2_anchor_idxs = [m // 4 for m in h2_matches] + h2_already_idxs
++    for h2_idx in h2_anchor_idxs:
++        for n in range(h2_idx + 12, min(len(tx_words) - 3, h2_idx + 80)):
++            if tx_words[n - 2 : n] != HOOK4_PREV or tx_words[n + 2] != HOOK4_BODY_LDR:
++                continue
++            hook_va = tx_va + n * 4
++            exit_va = decode_bcond_target(hook_va + 4, tx_words[n + 1], cond=0x0)  # b.eq
++            if exit_va is None:
++                continue
++            body_va = hook_va + 8
++            w = tx_words[n]
++            if w == HOOK4_ORIG:
++                h4_matches.append((n * 4, body_va, exit_va))
++            else:
++                tgt = decode_b_target(hook_va, w)
++                if tgt is not None and tx_va <= tgt <= tx_va + tx_fs - TRAMP4_SIZE:
++                    tgt_off = tx_off + (tgt - tx_va)
++                    expected = struct.pack(f"<{TRAMP4_SIZE // 4}I", *make_tramp4_words(tgt, body_va, exit_va))
++                    if bytes(data[tgt_off : tgt_off + TRAMP4_SIZE]) == expected:
++                        h4_already += 1
++
++    h2_already = len(h2_already_idxs)
++    if (
++        h1_already == 1
++        and h2_already == 1
++        and h3_already == 1
++        and h4_already == 1
++        and not (h1_matches or h2_matches or h3_matches or h4_matches)
++    ):
 +        return "already_patched", {}
-+    if len(h1_matches) != 1 or len(h2_matches) != 1:
++    if (
++        len(h1_matches) != 1
++        or len(h2_matches) != 1
++        or len(h3_matches) != 1
++        or len(h4_matches) != 1
++    ):
 +        raise ValueError(
-+            f"unexpected hook counts: h1={len(h1_matches)} (already={h1_already}), "
-+            f"h2={len(h2_matches)} (already={h2_already})"
++            f"unexpected hook counts: "
++            f"h1={len(h1_matches)}(already={h1_already}) "
++            f"h2={len(h2_matches)}(already={h2_already}) "
++            f"h3={len(h3_matches)}(already={h3_already}) "
++            f"h4={len(h4_matches)}(already={h4_already})"
 +        )
 +
 +    h1_off = tx_off + h1_matches[0]
 +    h1_va = tx_va + h1_matches[0]
 +    h2_off = tx_off + h2_matches[0]
 +    h2_va = tx_va + h2_matches[0]
++    h3_off = tx_off + h3_matches[0]
++    h3_va = tx_va + h3_matches[0]
++    h4_rel, h4_body_va, h4_exit_va = h4_matches[0]
++    h4_off = tx_off + h4_rel
++    h4_va = tx_va + h4_rel
 +
 +    align16 = ((tx_off + tx_fs + 15) // 16) * 16
-+    tramp1_off = align16 + 16 if align16 + 16 + TRAMP1_SIZE + 16 + TRAMP2_SIZE <= next_off else align16
++    total_need = TRAMP1_SIZE + 16 + TRAMP2_SIZE + 16 + TRAMP3_SIZE + 16 + TRAMP4_SIZE
++    tramp1_off = align16 + 16 if align16 + 16 + total_need <= next_off else align16
 +    tramp2_off = ((tramp1_off + TRAMP1_SIZE + 15) // 16) * 16
-+    total_end = tramp2_off + TRAMP2_SIZE
++    tramp3_off = ((tramp2_off + TRAMP2_SIZE + 15) // 16) * 16
++    tramp4_off = ((tramp3_off + TRAMP3_SIZE + 15) // 16) * 16
++    total_end = tramp4_off + TRAMP4_SIZE
 +    if total_end > next_off:
 +        raise ValueError("insufficient zero-padding space in RX PT_LOAD tail")
 +    if any(data[tramp1_off:total_end]):
@@ -289893,17 +290103,27 @@ index 0000000000000000000000000000000000000000..6f4562a3f7e52cf0caf9462f17c8881e
 +
 +    tramp1_va = tx_va + (tramp1_off - tx_off)
 +    tramp2_va = tx_va + (tramp2_off - tx_off)
++    tramp3_va = tx_va + (tramp3_off - tx_off)
++    tramp4_va = tx_va + (tramp4_off - tx_off)
 +    new_tx_sz = total_end - tx_off
 +
 +    t1_words = make_tramp1_words(tramp1_va, h1_va + 4)
 +    t2_words = make_tramp2_words(tramp2_va, h2_va)
++    t3_words = make_tramp3_words(tramp3_va, h3_va + 4)
++    t4_words = make_tramp4_words(tramp4_va, h4_body_va, h4_exit_va)
 +    assert len(t1_words) * 4 == TRAMP1_SIZE
 +    assert len(t2_words) * 4 == TRAMP2_SIZE
++    assert len(t3_words) * 4 == TRAMP3_SIZE
++    assert len(t4_words) * 4 == TRAMP4_SIZE
 +
 +    struct.pack_into("<I", data, h1_off, enc_b(h1_va, tramp1_va))
 +    struct.pack_into("<I", data, h2_off, enc_b(h2_va, tramp2_va))
++    struct.pack_into("<I", data, h3_off, enc_b(h3_va, tramp3_va))
++    struct.pack_into("<I", data, h4_off, enc_b(h4_va, tramp4_va))
 +    struct.pack_into(f"<{len(t1_words)}I", data, tramp1_off, *t1_words)
 +    struct.pack_into(f"<{len(t2_words)}I", data, tramp2_off, *t2_words)
++    struct.pack_into(f"<{len(t3_words)}I", data, tramp3_off, *t3_words)
++    struct.pack_into(f"<{len(t4_words)}I", data, tramp4_off, *t4_words)
 +
 +    phsz_off = e_phoff + tx_idx * e_phentsize + 32
 +    struct.pack_into("<QQ", data, phsz_off, new_tx_sz, new_tx_sz)
@@ -289913,9 +290133,14 @@ index 0000000000000000000000000000000000000000..6f4562a3f7e52cf0caf9462f17c8881e
 +        "t1": tramp1_off,
 +        "h2": h2_off,
 +        "t2": tramp2_off,
++        "h3": h3_off,
++        "t3": tramp3_off,
++        "h4": h4_off,
++        "t4": tramp4_off,
 +        "sec": sec_va,
 +        "tag": tag_va,
 +        "spec": spec_va,
++        "fbsm": fbsm_va,
 +        "new_tx_sz": new_tx_sz,
 +    }
 +
@@ -289953,10 +290178,12 @@ index 0000000000000000000000000000000000000000..6f4562a3f7e52cf0caf9462f17c8881e
 +
 +    sha = hashlib.sha256(data).hexdigest()
 +    print(
-+        f"Patched tele Pro/ProVideo in {args.target}: "
++        f"Patched r8q CHI v6 in {args.target}: "
 +        f"h1=0x{info['h1']:x}->0x{info['t1']:x} "
 +        f"h2=0x{info['h2']:x}->0x{info['t2']:x} "
-+        f"sec=0x{info['sec']:x} tag=0x{info['tag']:x} spec=0x{info['spec']:x} "
++        f"h3=0x{info['h3']:x}->0x{info['t3']:x} "
++        f"h4=0x{info['h4']:x}->0x{info['t4']:x} "
++        f"sec=0x{info['sec']:x} tag=0x{info['tag']:x} spec=0x{info['spec']:x} fbsm=0x{info['fbsm']:x} "
 +        f"new_tx_sz=0x{info['new_tx_sz']:x} sha256={sha}"
 +    )
 +    return 0
