@@ -828167,12 +828167,18 @@ new file mode 100644
 index 0000000000000000000000000000000000000000..44224a87ad0d0824be2b817de0dc5990108cb89f
 --- /dev/null
 +++ b/target/r8q/patches/camera/app/DeviceCompat.smali.in
-@@ -0,0 +1,619 @@
+@@ -0,0 +1,1020 @@
 +.class public final Lcom/sec/android/app/camera/raito/DeviceCompat;
 +.super Ljava/lang/Object;
 +
 +# S20 FE behaviour that Samsung Camera 17 no longer has. adapt.py fills in the names between @ signs, which
 +# differ in every release, and inserts the calls. See the docstring of each step there for the reasons.
++
++.field private static teleInfoLoaded:Z
++
++.field private static teleMinZoom:F
++
++.field private static teleActiveArray:Landroid/graphics/Rect;
 +
 +
 +# Icons for the 32 MP front picture size, in the quick setting list and in its indicator row.
@@ -828787,12 +828793,407 @@ index 0000000000000000000000000000000000000000..44224a87ad0d0824be2b817de0dc5990
 +    :have
 +    return-object v0
 +.end method
++
++# Native 3264x2448 JPEG on BACK_TELE (Cam 52) when 4:3 is selected (matches Expert RAW).
++# Leaves non-4:3 ratios and all other cameras (including Cam 21 Portrait 3x) untouched.
++.method public static teleResolution(I@CAM_ID_ENUM@)I
++    .locals 1
++
++    sget-object v0, @CAM_ID_ENUM@->BACK_TELE:@CAM_ID_ENUM@
++
++    if-ne p1, v0, :keep
++
++    const v0, @TELE_RES_4032@
++
++    if-eq p0, v0, :native
++
++    const v0, @TELE_RES_4000@
++
++    if-ne p0, v0, :keep
++
++    :native
++    const v0, @TELE_RES_NATIVE@
++
++    return v0
++
++    :keep
++    return p0
++.end method
++
++# Cache Cam 52 availableMinDigitalZoomList[5] and SENSOR_INFO_ACTIVE_ARRAY_SIZE once.
++.method private static loadTeleInfo(@CAM_CAPABILITY@)V
++    .locals 4
++
++    sget-boolean v0, @HELPER@->teleInfoLoaded:Z
++
++    if-eqz v0, :load
++
++    return-void
++
++    :load
++    const/4 v0, 0x1
++
++    sput-boolean v0, @HELPER@->teleInfoLoaded:Z
++
++    :try_start_0
++    iget-object v0, p0, @CAM_CAPABILITY@->@CAMCAP_CM_FIELD@:Landroid/hardware/camera2/CameraManager;
++
++    if-nez v0, :have_cm
++
++    return-void
++
++    :have_cm
++    const-string v1, "52"
++
++    invoke-virtual {v0, v1}, Landroid/hardware/camera2/CameraManager;->getCameraCharacteristics(Ljava/lang/String;)Landroid/hardware/camera2/CameraCharacteristics;
++
++    move-result-object v0
++
++    sget-object v1, Landroid/hardware/camera2/CameraCharacteristics;->SENSOR_INFO_ACTIVE_ARRAY_SIZE:Landroid/hardware/camera2/CameraCharacteristics$Key;
++
++    invoke-virtual {v0, v1}, Landroid/hardware/camera2/CameraCharacteristics;->get(Landroid/hardware/camera2/CameraCharacteristics$Key;)Ljava/lang/Object;
++
++    move-result-object v1
++
++    check-cast v1, Landroid/graphics/Rect;
++
++    if-eqz v1, :no_active
++
++    new-instance v2, Landroid/graphics/Rect;
++
++    invoke-direct {v2, v1}, Landroid/graphics/Rect;-><init>(Landroid/graphics/Rect;)V
++
++    sput-object v2, @HELPER@->teleActiveArray:Landroid/graphics/Rect;
++
++    :no_active
++    sget-object v1, @MIN_ZOOM_LIST_KEY@
++
++    invoke-virtual {v0, v1}, Landroid/hardware/camera2/CameraCharacteristics;->get(Landroid/hardware/camera2/CameraCharacteristics$Key;)Ljava/lang/Object;
++
++    move-result-object v0
++
++    check-cast v0, [F
++
++    if-eqz v0, :done
++
++    array-length v1, v0
++
++    const/4 v2, 0x5
++
++    if-le v1, v2, :done
++
++    aget v0, v0, v2
++
++    sput v0, @HELPER@->teleMinZoom:F
++    :try_end_0
++    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
++
++    :done
++    :catch_0
++    return-void
++.end method
++
++# Normalize outgoing zoomRatio on Cam 52 only (never touches Cam 21 Portrait 3x):
++# - minZoom ~1.0015f (patch_chi_tele.py v6): clamp 1.0f..1.005f -> 1.0f for 0% crop.
++# - minZoom >= 2.9f (clean 3.0f CHI): divide by 3.0f.
++.method public static teleZoomRatio(Ljava/lang/Float;@CAPABILITY@)Ljava/lang/Float;
++    .locals 4
++
++    if-eqz p0, :keep
++
++    if-nez p1, :have_args
++
++    goto :keep
++
++    :have_args
++    iget-object v0, p1, @CAPABILITY@->@CAMCAP_FIELD@:@CAM_CAPABILITY@
++
++    if-nez v0, :have_cap
++
++    return-object p0
++
++    :have_cap
++    invoke-virtual {v0}, @CAM_CAPABILITY@->@CAMCAP_GET_ID@()Ljava/lang/String;
++
++    move-result-object v1
++
++    const-string v2, "52"
++
++    invoke-virtual {v2, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v1
++
++    if-nez v1, :is_52
++
++    return-object p0
++
++    :is_52
++    invoke-static {v0}, @HELPER@->loadTeleInfo(@CAM_CAPABILITY@)V
++
++    sget v0, @HELPER@->teleMinZoom:F
++
++    const/4 v1, 0x0
++
++    cmpg-float v1, v0, v1
++
++    if-gtz v1, :have_min
++
++    return-object p0
++
++    :have_min
++    invoke-virtual {p0}, Ljava/lang/Float;->floatValue()F
++
++    move-result v1
++
++    const v2, 0x3f7d70a4    # 0.99f
++
++    cmpl-float v2, v0, v2
++
++    if-lez v2, :check_abs
++
++    const v2, 0x3fc00000    # 1.5f
++
++    cmpg-float v2, v0, v2
++
++    if-gez v2, :check_abs
++
++    const/high16 v2, 0x3f800000    # 1.0f
++
++    cmpl-float v3, v1, v2
++
++    if-ltz v3, :keep
++
++    const v3, 0x3f80a3d7    # 1.005f
++
++    cmpg-float v1, v1, v3
++
++    if-gtz v1, :keep
++
++    invoke-static {v2}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
++
++    move-result-object v0
++
++    return-object v0
++
++    :check_abs
++    const v2, 0x4039999a    # 2.9f
++
++    cmpl-float v0, v0, v2
++
++    if-ltz v0, :keep
++
++    const/high16 v0, 0x40400000    # 3.0f
++
++    div-float/2addr v1, v0
++
++    const/high16 v0, 0x3f800000    # 1.0f
++
++    invoke-static {v0, v1}, Ljava/lang/Math;->max(FF)F
++
++    move-result v0
++
++    invoke-static {v0}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
++
++    move-result-object v0
++
++    return-object v0
++
++    :keep
++    return-object p0
++.end method
++
++# Restore full SENSOR_INFO_ACTIVE_ARRAY_SIZE on Cam 52 when relative minZoom (~1.0015f)
++# triggers a tiny 0.12% crop (e.g. Rect(2, 1 - 3262, 2447) -> Rect(0, 0 - 3264, 2448)).
++.method public static teleCropRegion(Landroid/graphics/Rect;@CAPABILITY@)Landroid/graphics/Rect;
++    .locals 4
++
++    if-eqz p0, :keep
++
++    if-nez p1, :have_args
++
++    goto :keep
++
++    :have_args
++    iget-object v0, p1, @CAPABILITY@->@CAMCAP_FIELD@:@CAM_CAPABILITY@
++
++    if-nez v0, :have_cap
++
++    return-object p0
++
++    :have_cap
++    invoke-virtual {v0}, @CAM_CAPABILITY@->@CAMCAP_GET_ID@()Ljava/lang/String;
++
++    move-result-object v1
++
++    const-string v2, "52"
++
++    invoke-virtual {v2, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v1
++
++    if-nez v1, :is_52
++
++    return-object p0
++
++    :is_52
++    invoke-static {v0}, @HELPER@->loadTeleInfo(@CAM_CAPABILITY@)V
++
++    sget v0, @HELPER@->teleMinZoom:F
++
++    sget-object v1, @HELPER@->teleActiveArray:Landroid/graphics/Rect;
++
++    if-nez v1, :have_active
++
++    return-object p0
++
++    :have_active
++    const v2, 0x3f7d70a4    # 0.99f
++
++    cmpl-float v2, v0, v2
++
++    if-lez v2, :keep
++
++    const v2, 0x3fc00000    # 1.5f
++
++    cmpg-float v0, v0, v2
++
++    if-gez v0, :keep
++
++    invoke-virtual {p0}, Landroid/graphics/Rect;->width()I
++
++    move-result v0
++
++    invoke-virtual {v1}, Landroid/graphics/Rect;->width()I
++
++    move-result v2
++
++    add-int/lit8 v2, v2, -0xc
++
++    if-lt v0, v2, :keep
++
++    invoke-virtual {p0}, Landroid/graphics/Rect;->height()I
++
++    move-result v0
++
++    invoke-virtual {v1}, Landroid/graphics/Rect;->height()I
++
++    move-result v2
++
++    add-int/lit8 v2, v2, -0xc
++
++    if-lt v0, v2, :keep
++
++    new-instance v0, Landroid/graphics/Rect;
++
++    invoke-direct {v0, v1}, Landroid/graphics/Rect;-><init>(Landroid/graphics/Rect;)V
++
++    return-object v0
++
++    :keep
++    return-object p0
++.end method
++
++# Rewrite relative Telephoto caption (e.g. "1.0" -> "3.0") while preserving Samsung's bold span,
++# LTR mark, suffix, and accessibility contentDescription. Leaves absolute "3.0" unchanged.
++.method public static teleCaption(Ljava/lang/String;Ljava/lang/Integer;)Ljava/lang/String;
++    .locals 5
++
++    if-eqz p0, :keep
++
++    if-nez p1, :have_args
++
++    goto :keep
++
++    :have_args
++    invoke-virtual {p1}, Ljava/lang/Integer;->intValue()I
++
++    move-result v0
++
++    const v1, @TELE_ZOOM_RES_ID@
++
++    if-eq v0, v1, :is_tele
++
++    return-object p0
++
++    :is_tele
++    :try_start_0
++    invoke-static {p0}, Ljava/lang/Float;->parseFloat(Ljava/lang/String;)F
++
++    move-result v0
++
++    const/4 v1, 0x0
++
++    cmpl-float v1, v0, v1
++
++    if-lez v1, :keep
++
++    const/high16 v1, 0x40000000    # 2.0f
++
++    cmpg-float v1, v0, v1
++
++    if-gez v1, :keep
++
++    sget-object v1, Ljava/util/Locale;->UK:Ljava/util/Locale;
++
++    const-string v2, "%.1f"
++
++    const/high16 v3, 0x40400000    # 3.0f
++
++    mul-float/2addr v0, v3
++
++    invoke-static {v0}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
++
++    move-result-object v0
++
++    const/4 v3, 0x1
++
++    new-array v3, v3, [Ljava/lang/Object;
++
++    const/4 v4, 0x0
++
++    aput-object v0, v3, v4
++
++    invoke-static {v1, v2, v3}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
++
++    move-result-object v0
++    :try_end_0
++    .catch Ljava/lang/NumberFormatException; {:try_start_0 .. :try_end_0} :catch_0
++
++    return-object v0
++
++    :catch_0
++    :keep
++    return-object p0
++.end method
++
++# Keep Portrait Video telephoto button label at 3x (3000) when Cam 52 uses relative minZoom (1001),
++# without changing the button's stored zoomValue so clicks still request uncropped 1.0f.
++.method public static teleButtonZoom(I@CMD_ID_ENUM@)I
++    .locals 2
++
++    sget-object v0, @CMD_ID_ENUM@->BACK_CAMERA_VIDEO_BOKEH_LENS_TYPE_TELE:@CMD_ID_ENUM@
++
++    if-ne p1, v0, :keep
++
++    if-lez p0, :keep
++
++    const/16 v0, 0x7d0
++
++    if-ge p0, v0, :keep
++
++    const/16 v0, 0xbb8
++
++    return v0
++
++    :keep
++    return p0
++.end method
 diff --git a/target/r8q/patches/camera/app/adapt.py b/target/r8q/patches/camera/app/adapt.py
 new file mode 100644
 index 0000000000000000000000000000000000000000..6ec3337475b04ad1bc36dedf5b2a010a5707c2c5
 --- /dev/null
 +++ b/target/r8q/patches/camera/app/adapt.py
-@@ -0,0 +1,1168 @@
+@@ -0,0 +1,1325 @@
 +#!/usr/bin/env python3
 +"""Fit the One UI 9 Samsung Camera app (S23 "hal3-release" build) to the Galaxy S20 FE.
 +
@@ -829135,6 +829536,11 @@ index 0000000000000000000000000000000000000000..6ec3337475b04ad1bc36dedf5b2a010a
 +        "TextDetectionInfoCallbackForwarder;",
 +        "/sum/core/filter/EncoderFilter;",
 +        "Landroid/util/SparseIntArray;->put(II)V",
++        '"samsung.android.scaler.zoomRatio"',
++        '"samsung.android.scaler.availableMinDigitalZoomList"',
++        '"getCameraId : "',
++        "ZoomLensNameButton;->getPrefixName()I",
++        "Lcom/sec/android/app/camera/layer/keyscreen/zoom/widget/ZoomLensTextButton;",
 +    ]
 +
 +    def __init__(self, root, xml, vendor_libs, system, device):
@@ -829900,11 +830306,163 @@ index 0000000000000000000000000000000000000000..6ec3337475b04ad1bc36dedf5b2a010a
 +        need(not lost, "unknown mode names in camera-feature.xml: %s" % lost)
 +        return "%d mode names known" % len(self.modes)
 +
++    def telephoto_pro(self):
++        """Fix Stock Pro/Pro Video 3x Telephoto (Cam 52) on r8q without touching Cam 21 Portrait 3x:
++        1) Return native 3264x2448 JPEG for BACK_TELE when BACK_CAMERA_RESOLUTION is 4:3 (matches Expert RAW).
++        2) Normalize outgoing zoomRatio (1.001f -> 1.0f for 1.0015f minZoom, or /3.0f for 3.0f minZoom) and
++           restore full activeArraySize crop (0% crop).
++        3) Rewrite relative 'Telephoto 1.0' caption to 'Telephoto 3.0' while preserving Samsung spans & suffix."""
++        app, n = self.app, self.names
++        res = app.cls(n["RES"])
++        res_ids = self.resolution_ids(res)
++        for key, name in (("TELE_RES_NATIVE", "3264x2448"), ("TELE_RES_4032", "4032x3024"), ("TELE_RES_4000", "4000x3000")):
++            need(name in res_ids, "missing %s in %s" % (name, res.name))
++            n[key] = hex(res_ids[name])
++
++        cam_enum = app.only("enum BACK_WIDE:", "enum BACK_TELE:", "enum BACK_TELE_DUAL_PORTRAIT:")
++        n["CAM_ID_ENUM"] = cam_enum.name
++        n["CAM_CAPABILITY"] = CAM_CAPABILITY
++
++        camcap = app.cls(CAM_CAPABILITY)
++        cm_fields = re.findall(r"^\.field [^\n]*?(\w+):Landroid/hardware/camera2/CameraManager;", camcap.text, re.M)
++        need(len(cm_fields) == 1, "CamCapability CameraManager field: %s" % cm_fields)
++        n["CAMCAP_CM_FIELD"] = cm_fields[0]
++        gid = [m for m in camcap.methods() if '"getCameraId : "' in m.group(2)]
++        need(len(gid) == 1 and gid[0].group(1).split(" ")[-1].endswith("()Ljava/lang/String;"),
++             "CamCapability getCameraId method: %d" % len(gid))
++        n["CAMCAP_GET_ID"] = gid[0].group(1).split(" ")[-1][:-len("()Ljava/lang/String;")]
++
++        sem_char = app.only('"samsung.android.scaler.availableMinDigitalZoomList"')
++        mc = re.search(
++            r'const-string(?:/jumbo)? (%s), "samsung\.android\.scaler\.availableMinDigitalZoomList"(?:(?!const-string).)*?'
++            r'sput-object [^,]+, (%s->\w+:Landroid/hardware/camera2/CameraCharacteristics\$Key;)'
++            % (REG, esc(sem_char.name)), sem_char.text, re.S)
++        need(mc, "SemCameraCharacteristics availableMinDigitalZoomList key")
++        n["MIN_ZOOM_LIST_KEY"] = mc.group(2)
++
++        sem_req = app.only('"samsung.android.scaler.zoomRatio"')
++        mr = re.search(
++            r'const-string(?:/jumbo)? %s, "samsung\.android\.scaler\.zoomRatio"(?:(?!const-string).)*?'
++            r'sput-object [^,]+, (%s->\w+:Landroid/hardware/camera2/CaptureRequest\$Key;)'
++            % (REG, esc(sem_req.name)), sem_req.text, re.S)
++        need(mr, "SemCaptureRequest zoomRatio key")
++        sem_zoom_key = mr.group(1)
++
++        mpk = app.only(sem_zoom_key, "Landroid/hardware/camera2/CaptureRequest;->SCALER_CROP_REGION:")
++        mw = re.search(
++            r"sget-object (%s), %s\n\n    sput-object \1, (%s->\w+:Landroid/hardware/camera2/CaptureRequest\$Key;)"
++            % (REG, esc(sem_zoom_key), esc(mpk.name)), mpk.text)
++        ms = re.search(
++            r"sget-object (%s), Landroid/hardware/camera2/CaptureRequest;->SCALER_CROP_REGION:Landroid/hardware/camera2/CaptureRequest\$Key;\n\n"
++            r"    sput-object \1, (%s->\w+:Landroid/hardware/camera2/CaptureRequest\$Key;)"
++            % (REG, esc(mpk.name)), mpk.text)
++        need(mw and ms, "MakerPublicKey zoomRatio/cropRegion fields")
++        zoom_key, crop_key = mw.group(2), ms.group(2)
++
++        public_xml = os.path.join(self.root, "res", "values", "public.xml")
++        need(os.path.isfile(public_xml), "missing res/values/public.xml")
++        with open(public_xml, encoding="utf-8") as f:
++            pub = f.read()
++        mt = re.search(r'<public\s+type="string"\s+name="tele_zoom"\s+id="(0x[0-9a-fA-F]+)"', pub)
++        need(mt, "string/tele_zoom missing from public.xml")
++        n["TELE_ZOOM_RES_ID"] = mt.group(1)
++
++        # 1) Native 3264x2448 in settings resolution resolver
++        settings = app.cls(n["SETTINGS"])
++        rm = [m for m in settings.methods()
++              if m.group(1).split(" ")[-1].endswith("(%s)I" % cam_enum.name)
++              and "->BACK_WIDE:" in m.group(2)
++              and "->BACK_CAMERA_RESOLUTION:" in m.group(2)
++              and "->FRONT_CAMERA_RESOLUTION:" in m.group(2)]
++        need(len(rm) == 1, "BACK_TELE resolution resolver: %d" % len(rm))
++        rm = rm[0]
++        tail = list(re.finditer(r"    return (%s)\n" % REG, rm.group(2)))
++        need(tail, "return in resolution resolver")
++        ret = tail[-1]
++        reg = ret.group(1)
++        pos = rm.start(2) + ret.start()
++        end = rm.start(2) + ret.end()
++        settings.edit(pos, end,
++                      "    invoke-static {%s, p1}, %s->teleResolution(I%s)I\n\n"
++                      "    move-result %s\n\n    return %s\n" % (reg, HELPER, cam_enum.name, reg, reg))
++
++        # 2) Uncropped zoomRatio & full activeArraySize crop in every setter writing both keys
++        setter_count = 0
++        for c in app.having(zoom_key, crop_key):
++            edits = []
++            for m in c.methods():
++                body = m.group(2)
++                if zoom_key not in body or crop_key not in body:
++                    continue
++                sig = m.group(1).split(" ")[-1]
++                if sig == "<clinit>()V":
++                    continue
++                params = re.findall(r"L[^;]+;|\[[A-Z]|\[L[^;]+;|[ZBCSIJFD]", sig.split("(", 1)[1].split(")", 1)[0])
++                is_static = "static" in m.group(1).split(" ")[:-1]
++                need(n["CAPABILITY"] in params, "%s.%s missing capability parameter" % (c.name, sig))
++                cap_reg = "p%d" % (params.index(n["CAPABILITY"]) + (0 if is_static else 1))
++                for key, helper_call, _ret_type in (
++                    (zoom_key, "teleZoomRatio(Ljava/lang/Float;%s)Ljava/lang/Float;" % n["CAPABILITY"], "Ljava/lang/Float;"),
++                    (crop_key, "teleCropRegion(Landroid/graphics/Rect;%s)Landroid/graphics/Rect;" % n["CAPABILITY"], "Landroid/graphics/Rect;"),
++                ):
++                    key_pat = r"sget-object (%s), %s\n(.*?)(    invoke-virtual \{%s, \1, (%s)\}, L\S+;->\w+\(Landroid/hardware/camera2/CaptureRequest\$Key;Ljava/lang/Object;\)V\n)" % (
++                        REG, esc(key), REG, REG)
++                    found = list(re.finditer(key_pat, body, re.S))
++                    need(len(found) == 1, "%s.%s: %d setter calls for %s" % (c.name, sig, len(found), key))
++                    fm = found[0]
++                    val_reg = fm.group(4)
++                    ins_at = m.start(2) + fm.start(3)
++                    edits.append((ins_at,
++                                  "    invoke-static {%s, %s}, %s->%s\n\n    move-result-object %s\n\n"
++                                  % (val_reg, cap_reg, HELPER, helper_call, val_reg)))
++                setter_count += 1
++            for ins_at, code in sorted(edits, key=lambda x: x[0], reverse=True):
++                c.edit(ins_at, ins_at, code)
++        need(setter_count == 3, "expected 3 zoomRatio/cropRegion setters, patched %d" % setter_count)
++
++        # 3) Telephoto 1.0 -> 3.0 caption in ZoomView text updater Runnable
++        cap_cls = app.only("ZoomLensNameButton;->getPrefixName()I", '"%.1f"')
++        run_m = cap_cls.method("run()V")
++        body = run_m.group(2)
++        mp = re.search(
++            r"ZoomLensNameButton;->getPrefixName\(\)I\n\n    move-result (%s)\n\n"
++            r"    invoke-static \{\1\}, Ljava/lang/Integer;->valueOf\(I\)Ljava/lang/Integer;\n\n"
++            r"    move-result-object (%s)" % (REG, REG), body)
++        mf = re.search(
++            r'const-string(?:/jumbo)? %s, "%\.1f"\n\n'
++            r"    invoke-static \{[^}]+\}, Ljava/lang/String;->format\(Ljava/util/Locale;Ljava/lang/String;\[Ljava/lang/Object;\)Ljava/lang/String;\n\n"
++            r"    move-result-object (%s)\n" % (REG, REG), body)
++        need(mp and mf, "telephoto caption format/prefix registers")
++        pref_reg, fmt_reg = mp.group(2), mf.group(1)
++        ins_at = run_m.start(2) + mf.end()
++        cap_cls.edit(ins_at, ins_at,
++                     "\n    invoke-static {%s, %s}, %s->teleCaption(Ljava/lang/String;Ljava/lang/Integer;)Ljava/lang/String;\n\n"
++                     "    move-result-object %s\n" % (fmt_reg, pref_reg, HELPER, fmt_reg))
++
++        # 4) Portrait Video telephoto pill button label (1001 -> 3000 display only)
++        cmd_enum = app.only("enum BACK_CAMERA_VIDEO_BOKEH_LENS_TYPE_TELE:", "enum BACK_CAMERA_VIDEO_BOKEH_LENS_TYPE_NORMAL:")
++        n["CMD_ID_ENUM"] = cmd_enum.name
++        btn_cls = app.cls("Lcom/sec/android/app/camera/layer/keyscreen/zoom/widget/ZoomLensTextButton;")
++        set_text = btn_cls.method("setText(I)V")
++        super_cls = app.cls(btn_cls.super_name)
++        get_cmd = [m for m in super_cls.methods() if m.group(1).split(" ")[-1].endswith("()%s" % cmd_enum.name)]
++        need(len(get_cmd) == 1, "ZoomLensTextButton parent getCommandId: %d" % len(get_cmd))
++        get_cmd_sig = get_cmd[0].group(1).split(" ")[-1]
++        st_locals = re.search(r"    \.locals (\d+)\n", set_text.group(2))
++        need(st_locals, "ZoomLensTextButton.setText locals")
++        ins_at = set_text.start(2) + st_locals.end()
++        btn_cls.edit(ins_at, ins_at,
++                     "\n    invoke-virtual {p0}, %s->%s\n\n"
++                     "    move-result-object v0\n\n"
++                     "    invoke-static {p1, v0}, %s->teleButtonZoom(I%s)I\n\n"
++                     "    move-result p1\n" % (btn_cls.name, get_cmd_sig, HELPER, cmd_enum.name))
++        return "native 3264x2448, %d zoom/crop setters, caption %s, PV 3x label" % (setter_count, cap_cls.name)
++
 +    # motion_photo_service is the last step: it renames classes the other steps look up by name
 +    STEPS = ("shooting_modes", "resolutions", "high_resolution", "icons", "second_picture", "text_detection",
 +             "photo_hdr", "front_32m_button", "back_picture_size_button", "encoder_color_format", "nodes", "settings",
 +             "framework_gaps", "media_library", "exif_model", "hidden_albums", "photo_editor_originals",
-+             "distortion_correction", "motion_photo_service")
++             "distortion_correction", "telephoto_pro", "motion_photo_service")
 +
 +    def run(self, keep_going):
 +        failed = []
