@@ -38,7 +38,7 @@ with a heavily updated custom kernel.
 
 ## What's new in 1.0.3
 
-- **Install the whole ROM zip**, also from 1.0.1; your data stays. The small update from 1.0.1 follows in the Raito Kernel app once it is tried on a phone.
+- **On 1.0.1**, the Raito Kernel app offers a small update (165 MB) with Skyward, OrangeFox or TWRP; it first updates itself to 2.6.0. From any other release, install the whole ROM zip. Your data stays either way.
 - **Fixed:** restarts with a microSD card in the phone, crashes of Gallery, Samsung Video and Voice Recorder, white notification icons on a light lock screen, settings of the Gallery widget, module zips in BakaSU, a freeze after the start on some phones.
 - **Smoother quick settings** on a warm phone.
 - **Camera:** 3x lens in Pro, Pro Video and Portrait, 4K at up to 120 fps (main camera), 1080p at 120 and 240 fps.

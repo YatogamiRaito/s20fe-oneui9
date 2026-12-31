@@ -39,7 +39,7 @@ tabanlıdır ve büyük ölçüde güncellenmiş özel bir çekirdekle gelir.
 
 ## 1.0.3 sürümünde neler var
 
-- **ROM zip'inin tamamını kurun**, 1.0.1'den de; verileriniz korunur. 1.0.1'den küçük güncelleme, telefonda denendikten sonra Raito Kernel uygulamasında gelecek.
+- **1.0.1'de** Raito Kernel uygulaması küçük güncellemeyi (165 MB) sunar; recovery Skyward, OrangeFox ya da TWRP olabilir, uygulama önce kendini 2.6.0'a günceller. Başka sürümden ROM zip'inin tamamını kurun. İki yolda da verileriniz korunur.
 - **Düzeltilenler:** microSD kart takılıyken yeniden başlama, Galeri, Samsung Video ve Ses Kaydedici'nin çökmesi, açık renkli kilit ekranında beyaz kalan bildirim simgeleri, Galeri widget'ının ayarları, BakaSU'da modül zip'leri, bazı telefonlarda açılıştan sonraki donma.
 - **Daha akıcı hızlı ayarlar**, telefon ısınmışken.
 - **Kamera:** Pro, Pro Video ve Portre'de 3x lens, 120 fps'ye kadar 4K (ana kamera), 120 ve 240 fps 1080p.

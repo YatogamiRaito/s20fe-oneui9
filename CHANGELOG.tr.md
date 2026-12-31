@@ -8,8 +8,8 @@ ROM'un stok yazılımı neden değiştirdiği: [CHANGES.md](CHANGES.md) (İngili
 
 _30 Aralık 2026 · çekirdek [`bb6375542848`](https://github.com/YatogamiRaito/s20fe-kernel/commit/bb6375542848)_
 
-Hangi sürümden olursa olsun ROM zip'inin tamamıyla kurulur; verileriniz korunur. 1.0.1'den küçük güncelleme, telefonda denendikten sonra Raito Kernel uygulamasında
-gelecek. 1.0.2 yayımlanmadı.
+1.0.1'den, Raito Kernel uygulamasında küçük güncelleme (165 MB) olarak gelir; recovery Skyward, OrangeFox ya da TWRP olabilir. Başka sürümden ROM zip'inin tamamı kurulur.
+İki yolda da verileriniz korunur. 1.0.2 yayımlanmadı.
 
 ### 1.0.3'te yapılanlar
 - **microSD kart:** Kart takılıyken telefonun yeniden başlaması düzeldi (1.0.0 ve 1.0.1'de vardı) (çekirdek [#5](https://github.com/YatogamiRaito/s20fe-kernel/pull/5), bildiren ve düzelten [panehesy](https://github.com/panehesy))
@@ -66,7 +66,7 @@ gelecek. 1.0.2 yayımlanmadı.
 - **Kavrama sensörü:** Kapanması parlaklığı, kilit ekranını ve uygulama açılışını 2-4 saniye bekletiyordu
 
 ### Bilinenler
-- **Henüz denenmedi:** OrangeFox ve TWRP ile küçük güncelleme, telefonda; bağlantısı kopan TV'de Smart View; Ses Silgisi, widget ve açılış düzeltmeleri SM-G781B'de; bu derleme A96T3X6 sensörlü bir telefonda; şarj düzeltmesi hızlı şarj aletiyle. Sonucu lütfen bildirin
+- **Henüz denenmedi:** TWRP ile küçük güncelleme (OrangeFox R12.0_3, SM-G780G'de geçti); bağlantısı kopan TV'de Smart View; Ses Silgisi, widget ve açılış düzeltmeleri SM-G781B'de; bu derleme A96T3X6 sensörlü bir telefonda; şarj düzeltmesi hızlı şarj aletiyle. Sonucu lütfen bildirin
 
 ## 1.0.1
 

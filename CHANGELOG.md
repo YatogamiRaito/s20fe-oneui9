@@ -8,8 +8,8 @@ Why the ROM changes the stock firmware at all: [CHANGES.md](CHANGES.md). Türkç
 
 _30 December 2026 · kernel [`bb6375542848`](https://github.com/YatogamiRaito/s20fe-kernel/commit/bb6375542848)_
 
-Install the whole ROM zip, from any release; your data stays. The small update from 1.0.1 follows in the Raito Kernel app once it is tried on a phone.
-There was no public 1.0.2.
+From 1.0.1 it comes as a small update (165 MB) in the Raito Kernel app, with Skyward, OrangeFox or TWRP as the recovery. From any other release install the whole ROM zip.
+Your data stays either way. There was no public 1.0.2.
 
 ### Changes in 1.0.3
 - **microSD card:** Fixed restarts with a card in the phone, which 1.0.0 and 1.0.1 have (kernel [#5](https://github.com/YatogamiRaito/s20fe-kernel/pull/5), reported and fixed by [panehesy](https://github.com/panehesy))
@@ -66,7 +66,7 @@ There was no public 1.0.2.
 - **Grip sensor:** Turning it off held up the brightness, the lock screen and starting apps for 2 to 4 seconds
 
 ### Known
-- **Not tried yet:** Small updates with OrangeFox and TWRP on a phone; Smart View on a TV that lost the connection; Audio eraser, the widget and the start on an SM-G781B; this build on a phone with the A96T3X6 sensor; the charging fix with a fast charger. Please report how it goes
+- **Not tried yet:** Small updates with TWRP (OrangeFox R12.0_3 went well on an SM-G780G); Smart View on a TV that lost the connection; Audio eraser, the widget and the start on an SM-G781B; this build on a phone with the A96T3X6 sensor; the charging fix with a fast charger. Please report how it goes
 
 ## 1.0.1
 
